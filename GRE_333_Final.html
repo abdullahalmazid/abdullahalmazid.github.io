@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Verdict — GRE 333 Vocabulary Story</title>
+<title>GRE 333 — Story Library</title>
 <style>
 :root{
-  --bg:#faf9f7;--surface:#ffffff;--surface2:#f4f3f0;--border:#e5e3de;
+  --bg:#faf9f7;--surface:#fff;--surface2:#f4f3f0;--border:#e5e3de;
   --text:#1a1a18;--text2:#5a5955;--text3:#9a9890;
   --accent:#2563eb;--accent-bg:#eff6ff;--accent-border:#bfdbfe;
   --amber-bg:#fffbeb;--amber-text:#92400e;--amber-border:#fde68a;
   --radius:8px;
+  --story-color:#2563eb;--story-bg:#eff6ff;--story-border:#bfdbfe;
 }
 @media(prefers-color-scheme:dark){
   :root{
@@ -23,225 +24,169 @@
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
 
-/* ── HEADER ── */
-.header{
-  background:var(--surface);border-bottom:1px solid var(--border);
-  padding:0 20px;display:flex;align-items:center;justify-content:space-between;
-  height:52px;position:sticky;top:0;z-index:100;
-}
+/* HEADER */
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:200;}
 .logo{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;}
-.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
-.progress{display:flex;align-items:center;gap:8px;}
-.progress-bar{width:100px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
-.progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.3s;}
-.progress-text{font-size:12px;color:var(--text3);white-space:nowrap;}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--story-color);flex-shrink:0;transition:background .3s;}
+.hamburger{width:36px;height:36px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:var(--radius);}
+.hamburger:hover{background:var(--surface2);}
+.hamburger span{display:block;width:18px;height:1.5px;background:var(--text2);border-radius:2px;transition:all .2s;}
 
-/* ── DESKTOP TABS (hidden on mobile) ── */
-.tabs{
-  display:flex;background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;
+/* SLIDE-DOWN PROGRESS PANEL */
+.progress-panel{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:0 20px;overflow:hidden;max-height:0;transition:max-height .25s ease,padding .25s ease;
 }
-.tab-btn{
-  padding:11px 20px;font-size:14px;cursor:pointer;border:none;background:none;
-  color:var(--text2);border-bottom:2px solid transparent;font-family:inherit;transition:all 0.15s;
-}
-.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500;}
-.tab-btn:hover:not(.active){color:var(--text);}
+.progress-panel.open{max-height:80px;padding:12px 20px;}
+.prog-inner{display:flex;align-items:center;gap:12px;}
+.prog-label{font-size:12px;color:var(--text3);white-space:nowrap;}
+.prog-bar{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--story-color);border-radius:2px;width:0%;transition:width .4s,background .3s;}
+.prog-count{font-size:12px;color:var(--text3);white-space:nowrap;min-width:80px;text-align:right;}
 
-/* ── MOBILE BOTTOM TAB BAR ── */
+/* TABS */
+.tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;}
+.tab-btn{padding:11px 20px;font-size:14px;cursor:pointer;border:none;background:none;color:var(--text2);border-bottom:2px solid transparent;font-family:inherit;transition:all .15s;white-space:nowrap;}
+.tab-btn.active{color:var(--story-color);border-bottom-color:var(--story-color);font-weight:500;}
+
+/* MOBILE BOTTOM TABS */
 .mobile-tabs{display:none;}
 
-/* ── MAIN ── */
+/* MAIN */
 .main{max-width:860px;margin:0 auto;padding:28px 20px;}
 .panel{display:none;}.panel.active{display:block;}
 
-/* ── CHAPTER STYLES ── */
+/* STORY PICKER */
+.picker-title{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;}
+.story-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.story-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:18px 18px 14px;cursor:pointer;transition:border-color .15s,transform .1s;}
+.story-card:hover{transform:translateY(-2px);}
+.sc-emoji{font-size:28px;margin-bottom:10px;display:block;}
+.sc-genre{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.sc-title{font-size:17px;font-weight:600;margin-bottom:4px;}
+.sc-sub{font-size:12px;color:var(--text3);margin-bottom:10px;}
+.sc-desc{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:12px;}
+.sc-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.sc-tag{font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--text3);}
+.sc-read{font-size:12px;font-weight:500;padding:5px 12px;border-radius:var(--radius);border:none;cursor:pointer;font-family:inherit;}
+
+/* READING VIEW */
+.back-btn{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer;margin-bottom:20px;border:none;background:none;font-family:inherit;padding:0;}
+.back-btn:hover{color:var(--text);}
 .chapter-header{margin-bottom:28px;}
-.chapter-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.chapter-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--story-color);margin-bottom:6px;transition:color .3s;}
 .chapter-title{font-size:26px;font-weight:600;margin-bottom:6px;}
 .chapter-sub{font-size:14px;color:var(--text2);}
-.chapter-divider{margin:40px 0 32px;border:none;border-top:2px solid var(--border);position:relative;}
-.chapter-divider-label{
-  display:inline-block;background:var(--bg);padding:0 10px;
-  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
-  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--text3);white-space:nowrap;
-}
-
-/* ── STORY ── */
+.chapter-divider{margin:36px 0 28px;border:none;border-top:2px solid var(--border);position:relative;}
+.chapter-divider-label{display:inline-block;background:var(--bg);padding:0 10px;position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);white-space:nowrap;}
 .story-body{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.9;color:var(--text);}
 .story-body p{margin-bottom:1.4em;}
-.gre-word{color:var(--accent);cursor:pointer;border-bottom:1px dashed var(--accent-border);font-weight:500;border-radius:2px;padding:0 1px;}
-.gre-word:hover{background:var(--accent-bg);}
+.gre-word{cursor:pointer;border-bottom:1px dashed;font-weight:500;border-radius:2px;padding:0 1px;color:var(--story-color);border-bottom-color:var(--story-border);}
+.gre-word:hover{background:var(--story-bg);}
 .any-word{color:var(--text2);cursor:pointer;border-bottom:1px dotted var(--border);border-radius:2px;padding:0 1px;}
 .any-word:hover{background:var(--surface2);color:var(--text);}
-.story-hint{
-  font-size:12px;color:var(--text3);margin-top:24px;padding:12px 16px;
-  background:var(--surface2);border-radius:var(--radius);
-  display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-family:-apple-system,sans-serif;
-}
-.hint-item{display:flex;align-items:center;gap:6px;}
+.story-hint{font-size:12px;color:var(--text3);margin-top:24px;padding:12px 16px;background:var(--surface2);border-radius:var(--radius);display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
 
-/* ── GLOSSARY ── */
-.glossary-search{
-  width:100%;padding:10px 14px;font-size:14px;border:1px solid var(--border);
-  border-radius:var(--radius);background:var(--surface);color:var(--text);
-  font-family:inherit;margin-bottom:16px;outline:none;
-}
-.glossary-search:focus{border-color:var(--accent);}
+/* GLOSSARY */
+.glossary-search{width:100%;padding:10px 14px;font-size:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);font-family:inherit;margin-bottom:16px;outline:none;}
+.glossary-search:focus{border-color:var(--story-color);}
 .glossary-section{margin-bottom:24px;}
-.section-title{
-  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--text3);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);
-}
-.word-row{
-  background:var(--surface);border:1px solid var(--border);border-radius:10px;
-  margin-bottom:6px;cursor:pointer;transition:border-color .15s,background .15s;
-  display:grid;grid-template-columns:150px 1fr 20px;align-items:center;padding:12px 14px;gap:10px;
-}
-.word-row:hover{border-color:var(--accent-border);background:var(--accent-bg);}
-.wr-word{font-size:15px;font-weight:600;color:var(--accent);}
+.section-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.word-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;cursor:pointer;transition:border-color .15s,background .15s;display:grid;grid-template-columns:150px 1fr 20px;align-items:center;padding:12px 14px;gap:10px;}
+.word-row:hover{border-color:var(--story-border);background:var(--story-bg);}
+.wr-word{font-size:15px;font-weight:600;color:var(--story-color);}
 .wr-pos{font-size:11px;color:var(--text3);background:var(--surface2);padding:2px 7px;border-radius:20px;display:inline-block;margin-top:2px;}
 .wr-def{font-size:13px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.wr-arrow{font-size:13px;color:var(--text3);text-align:right;}
+.wr-arrow{font-size:13px;color:var(--text3);}
 
-/* ── FULL POPUP OVERLAY ── */
-.overlay{
-  display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);
-  z-index:200;align-items:flex-end;justify-content:center;
-}
+/* POPUP OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;align-items:flex-end;justify-content:center;}
 .overlay.show{display:flex;}
-.word-popup{
-  background:var(--surface);border-radius:20px 20px 0 0;border:1px solid var(--border);
-  width:100%;max-width:600px;max-height:90vh;overflow-y:auto;
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-.popup-header{
-  background:var(--accent-bg);padding:18px 20px 14px;
-  border-bottom:1px solid var(--accent-border);
-  position:sticky;top:0;border-radius:20px 20px 0 0;
-}
-.popup-word{font-size:26px;font-weight:700;color:var(--accent);margin-bottom:4px;}
+.word-popup{background:var(--surface);border-radius:20px 20px 0 0;border:1px solid var(--border);width:100%;max-width:600px;max-height:90vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0px);}
+.popup-header{padding:18px 20px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;border-radius:20px 20px 0 0;background:var(--story-bg);transition:background .3s;}
+.popup-word{font-size:26px;font-weight:700;margin-bottom:4px;color:var(--story-color);transition:color .3s;}
 .popup-meta{display:flex;align-items:center;gap:10px;}
-.popup-pos{font-size:12px;font-weight:500;background:var(--surface);color:var(--accent);border:1px solid var(--accent-border);border-radius:20px;padding:2px 10px;}
+.popup-pos{font-size:12px;font-weight:500;background:var(--surface);border:1px solid var(--story-border);border-radius:20px;padding:2px 10px;color:var(--story-color);transition:all .3s;}
 .popup-num{font-size:13px;color:var(--text2);}
-.popup-close{
-  position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;
-  background:var(--surface);border:1px solid var(--border);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text2);
-}
+.popup-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text2);}
 .popup-close:hover{background:var(--surface2);}
 .popup-row{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--border);}
 .popup-row:last-child{border-bottom:none;}
-.popup-label{
-  padding:12px 14px;font-size:11px;font-weight:600;letter-spacing:.07em;
-  text-transform:uppercase;color:var(--text3);background:var(--surface2);
-  display:flex;align-items:flex-start;padding-top:14px;
-}
+.popup-label{padding:12px 14px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);background:var(--surface2);display:flex;align-items:flex-start;padding-top:14px;}
 .popup-val{padding:12px 14px;font-size:14px;color:var(--text);line-height:1.6;}
 .root-pill{display:inline-block;background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-border);border-radius:var(--radius);padding:3px 10px;font-size:13px;font-style:italic;}
-.hook-box{background:var(--surface2);border-left:3px solid var(--accent);padding:10px 12px;font-style:italic;font-size:13px;color:var(--text2);border-radius:0 var(--radius) var(--radius) 0;}
+.hook-box{background:var(--surface2);border-left:3px solid var(--story-color);padding:10px 12px;font-style:italic;font-size:13px;color:var(--text2);border-radius:0 var(--radius) var(--radius) 0;transition:border-color .3s;}
 .example-text{font-family:Georgia,serif;font-size:14px;line-height:1.7;}
-.example-text em{color:var(--accent);font-style:normal;font-weight:600;}
+.example-text em{font-style:normal;font-weight:600;color:var(--story-color);}
 .gre-note{display:inline-block;background:var(--amber-bg);color:var(--amber-text);border-radius:var(--radius);padding:6px 10px;font-size:13px;border:1px solid var(--amber-border);}
 .tag{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--text2);margin:2px 3px 2px 0;}
-.tag.related{color:var(--accent);border-color:var(--accent-border);background:var(--accent-bg);}
-.popup-nav{
-  display:flex;gap:8px;padding:14px 16px;border-top:1px solid var(--border);
-  justify-content:space-between;align-items:center;
-  padding-bottom:max(14px,env(safe-area-inset-bottom,14px));
-}
+.tag.related{border-color:var(--story-border);background:var(--story-bg);color:var(--story-color);}
+.popup-nav{display:flex;gap:8px;padding:14px 16px;border-top:1px solid var(--border);justify-content:space-between;align-items:center;padding-bottom:max(14px,env(safe-area-inset-bottom,14px));}
 .popup-nav-chapter{font-size:12px;color:var(--text3);}
 .nav-btns{display:flex;gap:8px;}
 .nav-btn{padding:7px 16px;font-size:13px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit;}
 .nav-btn:hover{background:var(--surface2);}
-.nav-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
-.nav-btn.primary:hover{opacity:.9;}
+.nav-btn.primary{color:#fff;border-color:var(--story-color);background:var(--story-color);}
 
-/* ── SIMPLE WORD POPUP ── */
-.simple-popup{
-  display:none;position:fixed;background:var(--surface);border:1px solid var(--border);
-  border-radius:10px;padding:14px 16px;max-width:260px;z-index:300;
-  box-shadow:0 4px 20px rgba(0,0,0,.12);
-}
+/* SIMPLE POPUP */
+.simple-popup{display:none;position:fixed;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;max-width:270px;z-index:400;box-shadow:0 4px 20px rgba(0,0,0,.12);}
 .simple-popup.show{display:block;}
-.simple-word{font-size:15px;font-weight:600;color:var(--text);margin-bottom:2px;}
-.simple-pos{font-size:11px;color:var(--text3);margin-bottom:6px;}
-.simple-def{font-size:13px;color:var(--text2);line-height:1.5;}
+.sp-word{font-size:15px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.sp-pos{font-size:11px;color:var(--text3);margin-bottom:6px;}
+.sp-def{font-size:13px;color:var(--text2);line-height:1.5;}
 
-/* ════════════════════════
-   MOBILE RESPONSIVE
-   ════════════════════════ */
+/* MOBILE */
 @media(max-width:600px){
-  /* Hide desktop top tabs */
   .tabs{display:none;}
-
-  /* Header: logo left, progress right — compact */
   .header{padding:0 14px;height:48px;}
-  .logo{font-size:14px;}
-  .progress-bar{width:70px;}
-  .progress-text{font-size:11px;}
-
-  /* Bottom tab bar */
-  .mobile-tabs{
-    display:flex;position:fixed;bottom:0;left:0;right:0;
-    background:var(--surface);border-top:1px solid var(--border);
-    z-index:150;padding-bottom:env(safe-area-inset-bottom,0px);
-  }
-  .mob-tab{
-    flex:1;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;padding:8px 4px 6px;gap:3px;
-    border:none;background:none;cursor:pointer;font-family:inherit;
-    color:var(--text3);transition:color .15s;min-height:52px;
-  }
-  .mob-tab.active{color:var(--accent);}
+  .mobile-tabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);z-index:150;padding-bottom:env(safe-area-inset-bottom,0px);}
+  .mob-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px 6px;gap:3px;border:none;background:none;cursor:pointer;font-family:inherit;color:var(--text3);min-height:52px;}
+  .mob-tab.active{color:var(--story-color);}
   .mob-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
   .mob-tab span{font-size:10px;font-weight:500;}
-
-  /* Main padding accounts for bottom bar */
-  .main{padding:20px 14px 80px;}
-
-  /* Story font smaller on mobile */
+  .main{padding:16px 14px 80px;}
   .story-body{font-size:16px;line-height:1.8;}
   .chapter-title{font-size:22px;}
-
-  /* Popup: full-width bottom sheet */
   .overlay{align-items:flex-end;}
   .word-popup{border-radius:20px 20px 0 0;max-height:88vh;}
   .popup-row{grid-template-columns:90px 1fr;}
   .popup-label{font-size:10px;padding:10px 10px;padding-top:12px;}
   .popup-val{padding:10px 12px;font-size:13px;}
   .popup-word{font-size:22px;}
-
-  /* Glossary rows on mobile */
-  .word-row{grid-template-columns:1fr 20px;gap:6px;padding:12px 12px;}
+  .word-row{grid-template-columns:1fr 20px;gap:6px;}
   .wr-def{display:none;}
-
-  /* Chapter divider label wraps on mobile */
+  .story-cards{grid-template-columns:1fr;}
   .chapter-divider-label{white-space:normal;text-align:center;width:80%;left:10%;transform:none;}
+  .progress-panel.open{padding:10px 14px;}
 }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="logo"><div class="logo-dot"></div>GRE 333 Story</div>
-  <div class="progress">
-    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
-    <div class="progress-text" id="prog-text">0 / 333 seen</div>
+  <div class="logo"><div class="logo-dot" id="logo-dot"></div>GRE 333 Story</div>
+  <button class="hamburger" onclick="toggleProgress()" aria-label="Toggle progress">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<div class="progress-panel" id="progress-panel">
+  <div class="prog-inner">
+    <div class="prog-label">Words seen</div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="prog-count" id="prog-count">0 / 333</div>
   </div>
 </div>
 
-<!-- Desktop tabs -->
 <div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('story',this)">Story</button>
-  <button class="tab-btn" onclick="switchTab('glossary',this)">Glossary (333 words)</button>
+  <button class="tab-btn active" id="dt-stories" onclick="switchTab('stories',this)">Stories</button>
+  <button class="tab-btn" id="dt-glossary" onclick="switchTab('glossary',this)">Glossary (333 words)</button>
 </div>
 
-<!-- Mobile bottom tab bar -->
 <div class="mobile-tabs">
-  <button class="mob-tab active" id="mob-story" onclick="switchTabMob('story')">
+  <button class="mob-tab active" id="mob-stories" onclick="switchTabMob('stories')">
     <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
-    <span>Story</span>
+    <span>Stories</span>
   </button>
   <button class="mob-tab" id="mob-glossary" onclick="switchTabMob('glossary')">
     <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -250,208 +195,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 </div>
 
 <div class="main">
-<div id="story" class="panel active">
-<div class="chapter-header">
-  <div class="chapter-label">Chapter 1 · Ambition & Power</div>
-  <div class="chapter-title">The Verdict</div>
-  <div class="chapter-sub">Click blue words for full GRE cards · Click grey dotted words for quick meanings</div>
-</div>
-<div class="story-body">
 
-<p>Marcus had always been <span class="gre-word" data-word="loquacious">loquacious</span>, filling every silence with another story. But tonight, standing before the <span class="any-word" data-word="jury">jury</span>, every word had abandoned him. The silence felt <span class="gre-word" data-word="palpable">palpable</span> — heavy and almost solid.</p>
+  <!-- STORIES PANEL -->
+  <div id="panel-stories" class="panel active">
 
-<p>The prosecutor, a woman of <span class="gre-word" data-word="imperious">imperious</span> bearing, watched him with cold patience. For three weeks she had <span class="any-word" data-word="dismantled">dismantled</span> his <span class="any-word" data-word="alibi">alibi</span> with <span class="gre-word" data-word="meticulous">meticulous</span> precision — every <span class="any-word" data-word="contradiction">contradiction</span> exposed like a bone through skin.</p>
+    <!-- STORY PICKER (default view) -->
+    <div id="view-picker">
+      <div class="picker-title">Choose a story</div>
+      <div class="story-cards" id="story-cards"></div>
+    </div>
 
-<p>"Don't let her <span class="gre-word" data-word="intimidate">intimidate</span> you," his lawyer whispered. But Marcus had been <span class="gre-word" data-word="vacillating">vacillating</span> all morning. The truth was <span class="gre-word" data-word="paradoxical">paradoxical</span>: he was innocent, yet every piece of <span class="any-word" data-word="evidence">evidence</span> painted him as a man capable of something <span class="gre-word" data-word="nefarious">nefarious</span>. Silence, in a courtroom, is never <span class="gre-word" data-word="benign">benign</span>.</p>
+    <!-- READING VIEW (hidden until story chosen) -->
+    <div id="view-reading" style="display:none">
+      <button class="back-btn" onclick="showPicker()">← All stories</button>
+      <div id="story-content"></div>
+    </div>
 
-<p>As the <span class="any-word" data-word="foreman">foreman</span> rose, Marcus felt something <span class="gre-word" data-word="inexorable">inexorable</span> closing in. He longed for the <span class="gre-word" data-word="mundane">mundane</span> routines of his old life. The foreman's voice was <span class="gre-word" data-word="impassive">impassive</span>. The prosecutor remained <span class="gre-word" data-word="stoic">stoic</span>. And in that moment Marcus understood with perfect <span class="gre-word" data-word="lucidity">lucidity</span> that his life was about to be divided into a before and an after.</p>
+  </div>
 
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The Investigation</span>
-
-<p>Three months earlier, Detective Reyes had been called to the scene with her usual <span class="gre-word" data-word="alacrity">alacrity</span>. She was known for her <span class="gre-word" data-word="perspicacious">perspicacious</span> mind — nothing escaped her. Where others saw <span class="gre-word" data-word="ambiguous">ambiguous</span> clues, she found clarity. The victim's study was <span class="gre-word" data-word="austere">austere</span>: bare walls, a single lamp, papers arranged with <span class="gre-word" data-word="fastidious">fastidious</span> care.</p>
-
-<p>Her <span class="any-word" data-word="partner">partner</span>, Torres, was more <span class="gre-word" data-word="credulous">credulous</span> — he believed the first story anyone told him. Reyes was the opposite: <span class="gre-word" data-word="skeptical">skeptical</span> by nature, <span class="gre-word" data-word="tenacious">tenacious</span> by training. She would not <span class="gre-word" data-word="capitulate">capitulate</span> until the truth was absolute.</p>
-
-<p>"This was not <span class="gre-word" data-word="spontaneous">spontaneous</span>," she said, studying the room. "Someone <span class="gre-word" data-word="premeditated">premeditated</span> every detail." The arrangement was too <span class="gre-word" data-word="deliberate">deliberate</span>, too <span class="gre-word" data-word="calculated">calculated</span>. The killer was <span class="gre-word" data-word="cunning">cunning</span> — perhaps even <span class="gre-word" data-word="sagacious">sagacious</span> in their own dark way.</p>
-
-<p>Torres was <span class="gre-word" data-word="baffled">baffled</span>. "There's no <span class="gre-word" data-word="tangible">tangible</span> evidence linking anyone." Reyes remained <span class="gre-word" data-word="undaunted">undaunted</span>. She was <span class="gre-word" data-word="tenacious">tenacious</span> in a way that <span class="gre-word" data-word="perturbed">perturbed</span> her superiors. But she had a theory — one that was still <span class="gre-word" data-word="nebulous">nebulous</span>, half-formed, but growing.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · The Suspect</span>
-
-<p>Marcus Hale was, by all accounts, a <span class="gre-word" data-word="gregarious">gregarious</span> man — warm, social, the kind of person who filled a room. His colleagues found him <span class="gre-word" data-word="affable">affable</span>, even <span class="gre-word" data-word="magnanimous">magnanimous</span> with his time. But his closest friends knew a different side: a <span class="gre-word" data-word="capricious">capricious</span> streak, decisions made on <span class="gre-word" data-word="whim">whim</span>, loyalties that <span class="gre-word" data-word="fluctuated">fluctuated</span>.</p>
-
-<p>He was not a <span class="gre-word" data-word="malevolent">malevolent</span> person. But he was <span class="gre-word" data-word="ambitious">ambitious</span> — and ambition, Reyes had learned, was the most <span class="gre-word" data-word="insidious">insidious</span> of motives. It crept into a person slowly. It made the <span class="gre-word" data-word="unconscionable">unconscionable</span> feel <span class="gre-word" data-word="pragmatic">pragmatic</span>.</p>
-
-<p>Marcus had wanted the <span class="any-word" data-word="partnership">partnership</span> at Vance &amp; Cole for years. When it went to a younger man — a man he privately considered <span class="gre-word" data-word="mediocre">mediocre</span> — something in Marcus became <span class="gre-word" data-word="acrimonious">acrimonious</span>. He began to speak of his firm with <span class="gre-word" data-word="contempt">contempt</span>, of his <span class="any-word" data-word="colleagues">colleagues</span> with <span class="gre-word" data-word="disdain">disdain</span>.</p>
-
-<p>Still, nothing <span class="gre-word" data-word="corroborated">corroborated</span> Reyes's suspicion. The evidence was <span class="gre-word" data-word="circumstantial">circumstantial</span>. A good lawyer could <span class="gre-word" data-word="refute">refute</span> every point. She needed something <span class="gre-word" data-word="irrefutable">irrefutable</span> — something that could not be explained away by any <span class="gre-word" data-word="eloquent">eloquent</span> defence.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The Trial</span>
-
-<p>The <span class="any-word" data-word="courtroom">courtroom</span> was full when the trial began. The prosecutor, Diane Marsh, was known for her <span class="gre-word" data-word="acumen">acumen</span> — sharp, precise, devastating in cross-examination. She opened with a statement so <span class="gre-word" data-word="cogent">cogent</span> that several jurors leaned forward in their seats.</p>
-
-<p>Marcus's defence attorney, Claire Webb, was equally <span class="gre-word" data-word="formidable">formidable</span>. She was <span class="gre-word" data-word="articulate">articulate</span>, <span class="gre-word" data-word="composed">composed</span>, and relentlessly <span class="gre-word" data-word="methodical">methodical</span>. Her opening statement was designed to cast <span class="gre-word" data-word="doubt">doubt</span> — not to <span class="gre-word" data-word="exonerate">exonerate</span> Marcus outright, but to make the jury <span class="gre-word" data-word="ambivalent">ambivalent</span>.</p>
-
-<p>The first witness was <span class="gre-word" data-word="garrulous">garrulous</span> — a <span class="any-word" data-word="neighbor">neighbor</span> who had seen Marcus's car. Her testimony was <span class="gre-word" data-word="verbose">verbose</span>, full of <span class="gre-word" data-word="superfluous">superfluous</span> detail, and Claire quickly rendered it <span class="gre-word" data-word="irrelevant">irrelevant</span> through a single, <span class="gre-word" data-word="incisive">incisive</span> question about the lighting conditions that night.</p>
-
-<p>The second witness was far more <span class="gre-word" data-word="reticent">reticent</span> — a man named Gould who worked at the victim's firm. He answered in <span class="gre-word" data-word="terse">terse</span>, clipped sentences. Every response felt <span class="gre-word" data-word="evasive">evasive</span>. Diane pressed him with <span class="gre-word" data-word="relentless">relentless</span> precision. Claire objected. The judge <span class="gre-word" data-word="admonished">admonished</span> them both.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · Hidden Truths</span>
-
-<p>Reyes had spent forty sleepless hours being <span class="gre-word" data-word="assiduous">assiduous</span> in her review of financial records. What she found was at once <span class="gre-word" data-word="mundane">mundane</span> and <span class="gre-word" data-word="revelatory">revelatory</span>: a pattern of payments, small and <span class="gre-word" data-word="innocuous">innocuous</span> on their own, but together forming something <span class="gre-word" data-word="sinister">sinister</span>.</p>
-
-<p>Gould, the <span class="gre-word" data-word="reticent">reticent</span> witness, had been <span class="gre-word" data-word="complicit">complicit</span>. Not in the murder — but in a financial <span class="gre-word" data-word="fraud">fraud</span> that gave someone else an entirely different <span class="gre-word" data-word="plausible">plausible</span> motive. The real killer had been <span class="gre-word" data-word="audacious">audacious</span> enough to let an innocent man take the blame — and <span class="gre-word" data-word="callous">callous</span> enough not to care.</p>
-
-<p>Reyes brought her findings to the <span class="any-word" data-word="prosecutor">prosecutor</span> the night before closing arguments. Diane read the documents in silence, her face <span class="gre-word" data-word="inscrutable">inscrutable</span>. Then she looked up with an expression Reyes could only describe as <span class="gre-word" data-word="chagrin">chagrin</span> — the look of someone who has been <span class="gre-word" data-word="diligent">diligent</span> and still nearly got it wrong.</p>
-
-<p>"We need to be <span class="gre-word" data-word="circumspect">circumspect</span>," Diane said. "If we <span class="gre-word" data-word="precipitate">precipitate</span> this without enough <span class="gre-word" data-word="corroboration">corroboration</span>, the defence will call it a <span class="gre-word" data-word="specious">specious</span> distraction. We'll look <span class="gre-word" data-word="capricious">capricious</span>."</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · Closing Arguments</span>
-
-<p>Diane's closing was a <span class="gre-word" data-word="tour_de_force">tour de force</span> of <span class="gre-word" data-word="rhetoric">rhetoric</span>. She was neither <span class="gre-word" data-word="bombastic">bombastic</span> nor <span class="gre-word" data-word="laconic">laconic</span> — she struck the perfect balance, every word chosen with <span class="gre-word" data-word="deliberate">deliberate</span> precision. She appealed to reason without being <span class="gre-word" data-word="pedantic">pedantic</span>. She moved the jury without being <span class="gre-word" data-word="maudlin">maudlin</span>.</p>
-
-<p>Claire's closing was equally impressive — <span class="gre-word" data-word="cogent">cogent</span>, <span class="gre-word" data-word="lucid">lucid</span>, built on a single <span class="gre-word" data-word="salient">salient</span> point: the state had not proven its case beyond <span class="gre-word" data-word="reasonable">reasonable</span> doubt. She was <span class="gre-word" data-word="emphatic">emphatic</span> without being <span class="gre-word" data-word="strident">strident</span>. She ended with a question so <span class="gre-word" data-word="poignant">poignant</span> that two jurors looked away.</p>
-
-<p>And then came the <span class="gre-word" data-word="pivotal">pivotal</span> moment. Diane rose again, her expression no longer <span class="gre-word" data-word="stoic">stoic</span> but <span class="gre-word" data-word="resolute">resolute</span>. "Ladies and gentlemen," she said, "I have been <span class="gre-word" data-word="remiss">remiss</span>." She introduced the new evidence — Reyes's discovery — with the measured, <span class="gre-word" data-word="dispassionate">dispassionate</span> calm of someone who has nothing left to hide.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · The Verdict</span>
-
-<p>The jury <span class="any-word" data-word="deliberated">deliberated</span> for eleven hours. When they returned, the atmosphere in the room was <span class="gre-word" data-word="tense">tense</span>, almost <span class="gre-word" data-word="oppressive">oppressive</span>. The <span class="any-word" data-word="foreman">foreman</span> stood with an <span class="gre-word" data-word="impassive">impassive</span> face. Marcus gripped the <span class="any-word" data-word="railing">railing</span> before him.</p>
-
-<p>"Not guilty."</p>
-
-<p>The word spread through the room like something <span class="gre-word" data-word="visceral">visceral</span> — a physical force. Marcus felt a <span class="gre-word" data-word="transient">transient</span> wave of relief, and then something deeper: a slow, <span class="gre-word" data-word="pervasive">pervasive</span> grief for the months he had lost. He did not feel <span class="gre-word" data-word="vindicated">vindicated</span> — not yet. He felt <span class="gre-word" data-word="hollow">hollow</span>.</p>
-
-<p>Outside, Reyes stood alone in the <span class="any-word" data-word="corridor">corridor</span>. She was not one for <span class="gre-word" data-word="ostentation">ostentation</span>. She felt no need to <span class="gre-word" data-word="exult">exult</span>. The real killer — a <span class="gre-word" data-word="duplicitous">duplicitous</span> partner named Stell, who had been <span class="gre-word" data-word="venal">venal</span> enough to sell out his oldest friend for money — would face his own <span class="gre-word" data-word="reckoning">reckoning</span>. The truth, however <span class="gre-word" data-word="elusive">elusive</span>, had finally surfaced. It always did, Reyes believed. Given enough time and enough <span class="gre-word" data-word="tenacity">tenacity</span>, the truth was <span class="gre-word" data-word="inexorable">inexorable</span>.</p>
-
-<p>She put on her coat, walked out into the cold air, and went back to work.</p>
+  <!-- GLOSSARY PANEL -->
+  <div id="panel-glossary" class="panel">
+    <input class="glossary-search" placeholder="Search 333 words..." oninput="filterGlossary(this.value)">
+    <div id="glossary-list"></div>
+  </div>
 
 </div>
 
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 8 · Aftermath</span>
-
-<p>In the days that followed, Marcus found the world outside the courtroom <span class="gre-word" data-word="enigmatic">enigmatic</span> — familiar streets that felt foreign, old routines that no longer fit. He had become <span class="gre-word" data-word="reclusive">reclusive</span>, refusing most calls. A <span class="gre-word" data-word="lament">lament</span> settled over him that he could not name. He longed for the <span class="gre-word" data-word="bucolic">bucolic</span> peace of his childhood, far from courtrooms and cameras. The city felt <span class="gre-word" data-word="oppressive">oppressive</span> — its noise a constant <span class="gre-word" data-word="cacophony">cacophony</span> he could no longer filter.</p>
-
-<p>His former firm had grown <span class="gre-word" data-word="inveterate">inveterate</span> in its silence toward him — no calls, no letters. His old colleagues, once so <span class="gre-word" data-word="amiable">amiable</span>, had become <span class="gre-word" data-word="indifferent">indifferent</span>. Only Claire Webb remained. She was <span class="gre-word" data-word="taciturn">taciturn</span> by nature but rang every Thursday. He was grateful in a way he could not easily articulate.</p>
-
-<p>Claire had always been <span class="gre-word" data-word="candid">candid</span> with him — even when the truth was unwelcome. "You need to <span class="gre-word" data-word="repudiate">repudiate</span> the settlement offer from Vance and Cole," she told him. "Don't <span class="gre-word" data-word="acquiesce">acquiesce</span> to anything that implies you were wrong." He had been <span class="gre-word" data-word="prudent">prudent</span> enough to listen. She was one of the few <span class="gre-word" data-word="benevolent">benevolent</span> forces left in his life.</p>
-
-<p>His brother, however, was <span class="gre-word" data-word="volatile">volatile</span> about the whole thing — a <span class="gre-word" data-word="tirade">tirade</span> every time the firm was mentioned. Marcus found himself <span class="gre-word" data-word="lethargic">lethargic</span> in response to the anger. He had no energy left for <span class="gre-word" data-word="antipathy">antipathy</span>. The trial had drained it all.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 9 · Stell's Unravelling</span>
-
-<p>Stell's arrest had been swift and <span class="gre-word" data-word="deft">deft</span> — Reyes had timed it with the <span class="gre-word" data-word="astute">astute</span> precision of someone who had planned every move. The evidence she presented was neither <span class="gre-word" data-word="tenuous">tenuous</span> nor <span class="gre-word" data-word="anecdotal">anecdotal</span> — it was <span class="gre-word" data-word="copious">copious</span> and <span class="gre-word" data-word="irrefutable">irrefutable</span>.</p>
-
-<p>Stell's initial response had been <span class="gre-word" data-word="brazen">brazen</span>. He was <span class="gre-word" data-word="obdurate">obdurate</span> in interview — refusing to acknowledge anything, dismissing the questions with <span class="gre-word" data-word="flippant">flippant</span> contempt. His lawyer was <span class="gre-word" data-word="equivocal">equivocal</span> in public and privately <span class="gre-word" data-word="mendacious">mendacious</span> — telling the press one thing and his client another.</p>
-
-<p>What finally broke Stell was <span class="gre-word" data-word="fortuitous">fortuitous</span> — a <span class="gre-word" data-word="peripheral">peripheral</span> piece of evidence that Reyes had almost discarded: a receipt, <span class="gre-word" data-word="innocuous">innocuous</span> on its face, from a hotel in a city Stell had claimed never to have visited. The implication was <span class="gre-word" data-word="anomalous">anomalous</span> at first, but cross-referencing it with three other <span class="gre-word" data-word="disparate">disparate</span> data points made it <span class="gre-word" data-word="irrefutable">irrefutable</span>.</p>
-
-<p>He had been <span class="gre-word" data-word="ostentatious">ostentatious</span> about his wealth and <span class="gre-word" data-word="parsimonious">parsimonious</span> about his explanations. He was a <span class="gre-word" data-word="sycophant">sycophant</span> to the powerful and <span class="gre-word" data-word="insolent">insolent</span> to everyone else. His <span class="gre-word" data-word="boorish">boorish</span> manner in the interview room had turned even his legal team against him. And his <span class="gre-word" data-word="mendacious">mendacious</span> testimony left no <span class="gre-word" data-word="approbation">approbation</span> anywhere.</p>
-
-<p>By the third day, the <span class="gre-word" data-word="adulation">adulation</span> Stell had once enjoyed — from clients, from journalists, from junior colleagues who called him a <span class="gre-word" data-word="paragon">paragon</span> of legal acumen — had entirely evaporated. He became <span class="gre-word" data-word="notorious">notorious</span> overnight. His <span class="gre-word" data-word="halcyon">halcyon</span> years at the firm now seemed <span class="gre-word" data-word="aberrant">aberrant</span> — a fiction built on <span class="gre-word" data-word="guile">guile</span> and <span class="gre-word" data-word="chicanery">chicanery</span>.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 10 · The Department</span>
-
-<p>Reyes returned to the department to find it in a state of quiet <span class="gre-word" data-word="turmoil">turmoil</span>. The case had been <span class="gre-word" data-word="contentious">contentious</span> internally — her methods <span class="gre-word" data-word="unorthodox">unorthodox</span>, her <span class="gre-word" data-word="pertinacious">pertinacious</span> pursuit of the truth an inconvenience to superiors who had wanted a clean, fast conviction. There was a <span class="gre-word" data-word="paucity">paucity</span> of gratitude in the building.</p>
-
-<p>Her captain was <span class="gre-word" data-word="phlegmatic">phlegmatic</span> about the outcome — neither <span class="gre-word" data-word="sardonic">sardonic</span> nor congratulatory. He was a <span class="gre-word" data-word="stolid">stolid</span> man who valued <span class="gre-word" data-word="decorum">decorum</span> above results and <span class="gre-word" data-word="deference">deference</span> above excellence. He gave Reyes a <span class="gre-word" data-word="cursory">cursory</span> nod and went back to his paperwork.</p>
-
-<p>Torres, by contrast, had become <span class="gre-word" data-word="fervent">fervent</span> in his admiration of her. He had once been <span class="gre-word" data-word="diffident">diffident</span> around her, too uncertain to offer opinions. Now he spoke with more <span class="gre-word" data-word="brevity">brevity</span> and considerably more confidence. The case had changed him — made him more <span class="gre-word" data-word="discerning">discerning</span>, less <span class="gre-word" data-word="credulous">credulous</span>.</p>
-
-<p>The <span class="gre-word" data-word="demagogue">demagogue</span> in the press who had called for Marcus's conviction before the verdict was now <span class="gre-word" data-word="contrite">contrite</span> — at least publicly. His retractions were <span class="gre-word" data-word="convoluted">convoluted</span> and <span class="gre-word" data-word="specious">specious</span>, designed to <span class="gre-word" data-word="mitigate">mitigate</span> damage rather than acknowledge genuine error. Reyes read them with <span class="gre-word" data-word="acerbic">acerbic</span> amusement and set them aside.</p>
-
-<p>The department had grown <span class="gre-word" data-word="complacent">complacent</span> over the years — <span class="gre-word" data-word="dogmatic">dogmatic</span> in its procedures, <span class="gre-word" data-word="refractory">refractory</span> toward change. Reyes had always found this <span class="gre-word" data-word="inimical">inimical</span> to good work. She had a <span class="gre-word" data-word="dearth">dearth</span> of patience for <span class="gre-word" data-word="platitudes">platitude</span> and a <span class="gre-word" data-word="plethora">plethora</span> of ideas for reform — most of which her superiors dismissed as <span class="gre-word" data-word="polemical">polemical</span>.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 11 · The Reckoning</span>
-
-<p>Stell's trial was, by contrast to Marcus's, <span class="gre-word" data-word="expedient">expedient</span> and brutal. The prosecution had <span class="gre-word" data-word="copious">copious</span> evidence. His defence team was <span class="gre-word" data-word="lackluster">lackluster</span> — not because they were incompetent, but because there was genuinely nothing <span class="gre-word" data-word="cogent">cogent</span> to say in his favour.</p>
-
-<p>His behaviour in court had been <span class="gre-word" data-word="egregious">egregious</span> — <span class="gre-word" data-word="haughty">haughty</span> toward the judge, <span class="gre-word" data-word="obsequious">obsequious</span> toward the cameras. He had attempted a <span class="gre-word" data-word="harangue">harangue</span> during his own testimony that the judge shut down with a single <span class="gre-word" data-word="incisive">incisive</span> instruction. His story had been <span class="gre-word" data-word="spurious">spurious</span> from the first word, and the jury found it so.</p>
-
-<p>The financial fraud had been <span class="gre-word" data-word="clandestine">clandestine</span> and <span class="gre-word" data-word="chronic">chronic</span> — running for years beneath a veneer of <span class="gre-word" data-word="decorum">decorum</span>. The <span class="gre-word" data-word="coercion">coercion</span> of junior staff had been <span class="gre-word" data-word="pernicious">pernicious</span> — quiet, gradual, impossible to name until it was named. Several colleagues who had been <span class="gre-word" data-word="complicit">complicit</span> through <span class="gre-word" data-word="apathy">apathy</span> now felt <span class="gre-word" data-word="culpable">culpable</span>.</p>
-
-<p>One partner — a <span class="gre-word" data-word="diffident">diffident</span> man named Chen who had always <span class="gre-word" data-word="abstain">abstain</span>ed from office politics — came forward voluntarily. His testimony was <span class="gre-word" data-word="pithy">pithy</span>, <span class="gre-word" data-word="empirical">empirical</span>, and devastating. He had been <span class="gre-word" data-word="sedulous">sedulous</span> in his own record-keeping — a habit Stell had called <span class="gre-word" data-word="anachronistic">anachronistic</span>. It now saved a prosecution.</p>
-
-<p>Stell was found guilty on all counts. The sentence was, in the judge's own words, proportionate — neither <span class="gre-word" data-word="draconian">draconian</span> nor lenient. He showed no visible <span class="gre-word" data-word="remorse">remorse</span>. His expression was <span class="gre-word" data-word="nonchalant">nonchalant</span>, almost <span class="gre-word" data-word="stolid">stolid</span> — as if the verdict had happened to someone else. The <span class="gre-word" data-word="rancour">rancour</span> in the public gallery was <span class="gre-word" data-word="palpable">palpable</span>.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 12 · Reyes</span>
-
-<p>Reyes was offered a promotion. She <span class="gre-word" data-word="abstain">abstain</span>ed from celebrating and spent the evening reading. She was <span class="gre-word" data-word="erudite">erudite</span> in the way of people who have read widely out of necessity rather than show — no <span class="gre-word" data-word="grandiloquent">grandiloquent</span> quotations, no <span class="gre-word" data-word="pedantic">pedantic</span> references. She simply read to think.</p>
-
-<p>She thought about <span class="gre-word" data-word="hegemony">hegemony</span> — how power concentrated itself in institutions, how <span class="gre-word" data-word="partisan">partisan</span> thinking corrupted inquiry. She thought about how easily the <span class="gre-word" data-word="fallacious">fallacious</span> could masquerade as the logical when the audience was tired or <span class="gre-word" data-word="torpid">torpid</span>. She thought about how a single <span class="gre-word" data-word="inadvertent">inadvertent</span> oversight could have sent Marcus Hale to prison for life.</p>
-
-<p>She was not a <span class="gre-word" data-word="sanguine">sanguine</span> person by nature — she did not assume things would turn out well. But she was not <span class="gre-word" data-word="morose">morose</span> either. She occupied a <span class="gre-word" data-word="equanimity">equanimity</span> that others found unreadable. Her <span class="gre-word" data-word="sagacity">sagacity</span> came not from certainty but from the disciplined habit of doubting her own first conclusions.</p>
-
-<p>She had no interest in <span class="gre-word" data-word="adulation">adulation</span>. The press had written <span class="gre-word" data-word="copious">copious</span> profiles — some <span class="gre-word" data-word="felicitous">felicitous</span>, most <span class="gre-word" data-word="hackneyed">hackneyed</span>, all <span class="gre-word" data-word="gratuitous">gratuitous</span> in their enthusiasm. She read them once and filed them away. Her <span class="gre-word" data-word="renown">renown</span> was, to her, a <span class="gre-word" data-word="transient">transient</span> inconvenience. The next case was already waiting.</p>
-
-<p>What she carried with her — <span class="gre-word" data-word="immutable">immutable</span> and quiet — was the knowledge that truth, however <span class="gre-word" data-word="elusive">elusive</span>, however <span class="gre-word" data-word="nebulous">nebulous</span> at first, was always ultimately <span class="gre-word" data-word="tangible">tangible</span>. The work was <span class="gre-word" data-word="arduous">arduous</span>. The obstacles were <span class="gre-word" data-word="onerous">onerous</span>. The <span class="gre-word" data-word="dearth">dearth</span> of support was chronic. But the truth was <span class="gre-word" data-word="inexorable">inexorable</span> — and so, she had decided long ago, was she.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 13 · New Beginnings</span>
-
-<p>Marcus left the city. He found a house near a <span class="gre-word" data-word="placid">placid</span> river in a town small enough to be <span class="gre-word" data-word="serene">serene</span>. The pace of life there was <span class="gre-word" data-word="monotonous">monotonous</span> in a way he had once found intolerable and now found deeply <span class="gre-word" data-word="propitious">propitious</span>. He grew vegetables. He read. He slept without dreaming.</p>
-
-<p>He had once been <span class="gre-word" data-word="ambitious">ambitious</span> — driven by the need for <span class="gre-word" data-word="renown">renown</span>, for the <span class="gre-word" data-word="hegemony">hegemony</span> that came with a named partnership. Now he found those desires <span class="gre-word" data-word="ephemeral">ephemeral</span> — like smoke that looked solid until you reached for it. He did not <span class="gre-word" data-word="lament">lament</span> their passing. He felt, instead, a <span class="gre-word" data-word="profound">profound</span> relief.</p>
-
-<p>He began to write — <span class="gre-word" data-word="assiduous">assiduous</span>ly at first, then more freely. He wrote about the trial in the <span class="gre-word" data-word="lucid">lucid</span>, unsparing way of someone who no longer needed to impress anyone. The writing was not <span class="gre-word" data-word="maudlin">maudlin</span> — he was <span class="gre-word" data-word="impartial">impartial</span> about his own failings, <span class="gre-word" data-word="candid">candid</span> about his fear. It was, a publisher would later say, a <span class="gre-word" data-word="novel">novel</span> argument for transparency in law.</p>
-
-<p>The book began to <span class="gre-word" data-word="burgeon">burgeon</span> — first in legal circles, then more widely. It was neither <span class="gre-word" data-word="bombastic">bombastic</span> nor <span class="gre-word" data-word="didactic">didactic</span>. It was simply honest — and honesty, in that particular moment, was <span class="gre-word" data-word="novel">novel</span> enough to feel radical. It would <span class="gre-word" data-word="bolster">bolster</span> calls for reform that had long been <span class="gre-word" data-word="dormant">dormant</span>. It was <span class="gre-word" data-word="poignant">poignant</span> without being <span class="gre-word" data-word="sentimental">sentimental</span>, <span class="gre-word" data-word="salient">salient</span> without being <span class="gre-word" data-word="strident">strident</span>.</p>
-
-<p>It would <span class="gre-word" data-word="proliferate">proliferate</span> — translated into fourteen languages, cited in three parliamentary inquiries, quoted by people who had never set foot in a courtroom. It was <span class="gre-word" data-word="redolent">redolent</span> of something the legal world had almost forgotten: the <span class="gre-word" data-word="immutable">immutable</span> weight of a single human life.</p>
-
-<p>Marcus never sought to <span class="gre-word" data-word="antagonise">antagonise</span> the system he wrote about. He was neither <span class="gre-word" data-word="subversive">subversive</span> nor <span class="gre-word" data-word="recalcitrant">recalcitrant</span> by nature. He simply refused to <span class="gre-word" data-word="prevaricate">prevaricate</span> — about what had happened to him, about what he had seen, about the <span class="gre-word" data-word="precarious">precarious</span> edge on which justice balanced every single day.</p>
-
-<p>He dedicated the book to Reyes. She sent him a single line in return, written in her <span class="gre-word" data-word="terse">terse</span>, <span class="gre-word" data-word="laconic">laconic</span> style: <em>"Keep the <span class="gre-word" data-word="zeal">zeal</span>. Lose the <span class="gre-word" data-word="rancour">rancour</span>. The work continues."</em></p>
-
-<p>He kept it on his desk. He read it every morning. And then he went back to work.</p>
-
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 14 · The Firm's Collapse</span>
-
-<p>Vance &amp; Cole did not collapse immediately — institutions rarely do. The decline was <span class="gre-word" data-word="prosaic">prosaic</span>: clients left one by one, the <span class="gre-word" data-word="lucrative">lucrative</span> retainers dried up, and the <span class="gre-word" data-word="eminent">eminent</span> reputation that had taken forty years to build dissolved in under six months. The partners who remained were <span class="gre-word" data-word="mired">mired</span> in litigation — a <span class="gre-word" data-word="litigious">litigious</span> feeding frenzy that no one could stop.</p>
-
-<p>Gould, ever <span class="gre-word" data-word="querulous">querulous</span>, blamed everyone but himself. He became <span class="gre-word" data-word="listless">listless</span> in the weeks after his own plea deal — <span class="gre-word" data-word="torpid">torpid</span>, barely present. The <span class="gre-word" data-word="quiescent">quiescent</span> rage he had suppressed for years surfaced at last, <span class="gre-word" data-word="ominous">ominous</span> and directionless. He took early retirement. No one threw him a party.</p>
-
-<p>The most <span class="gre-word" data-word="eminent">eminent</span> of the remaining partners — a woman named Park who had quietly tried to <span class="gre-word" data-word="conciliate">conciliate</span> factions throughout — released a statement. It was <span class="gre-word" data-word="painstaking">painstaking</span>ly worded, designed neither to <span class="gre-word" data-word="exacerbate">exacerbate</span> nor to <span class="gre-word" data-word="mollify">mollify</span>, but to acknowledge. Several observers called it <span class="gre-word" data-word="felicitous">felicitous</span>. Others called it too little, far too late.</p>
-
-<p>A <span class="gre-word" data-word="fledgling">fledgling</span> legal reform group used the collapse to <span class="gre-word" data-word="foment">foment</span> wider debate. They were an <span class="gre-word" data-word="eccentric">eccentric</span> coalition — <span class="gre-word" data-word="maverick">maverick</span> barristers, <span class="gre-word" data-word="intrepid">intrepid</span> journalists, and a handful of <span class="gre-word" data-word="rigorous">rigorous</span> academics. Their arguments were sometimes <span class="gre-word" data-word="arcane">arcane</span>, often <span class="gre-word" data-word="esoteric">esoteric</span>, but always <span class="gre-word" data-word="cogent">cogent</span>. They sought to <span class="gre-word" data-word="debunk">debunk</span> the myth that the justice system was self-correcting. They had <span class="gre-word" data-word="copious">copious</span> evidence it was not.</p>
-
-<p>One journalist — <span class="gre-word" data-word="intransigent">intransigent</span> and <span class="gre-word" data-word="pertinacious">pertinacious</span> in equal measure — wrote a series so <span class="gre-word" data-word="incisive">incisive</span> it <span class="gre-word" data-word="garnered">garnered</span> a major award. His prose was <span class="gre-word" data-word="caustic">caustic</span> without being <span class="gre-word" data-word="gratuitous">gratuitous</span>, <span class="gre-word" data-word="pithy">pithy</span> without being <span class="gre-word" data-word="terse">terse</span>. He had spent months being <span class="gre-word" data-word="assiduous">assiduous</span> — cross-checking every claim, refusing to <span class="gre-word" data-word="capitulate">capitulate</span> to legal threats. His <span class="gre-word" data-word="forbearance">forbearance</span> under pressure was remarkable. He was <span class="gre-word" data-word="frugal">frugal</span> with accusations but <span class="gre-word" data-word="lavish">lavish</span> with evidence.</p>
-
-<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 15 · Epilogue</span>
-
-<p>The story of Marcus Hale would be told for years — sometimes with <span class="gre-word" data-word="eloquence">eloquence</span>, sometimes with the <span class="gre-word" data-word="soporific">soporific</span> drone of a committee report. But always it returned to the same <span class="gre-word" data-word="salient">salient</span> truth: an <span class="gre-word" data-word="impetuous">impetuous</span> prosecution, an <span class="gre-word" data-word="opaque">opaque</span> process, and a system too <span class="gre-word" data-word="indolent">indolent</span> to question its own conclusions had nearly destroyed an innocent life.</p>
-
-<p>Those who had been <span class="gre-word" data-word="opportunistic">opportunistic</span> in their condemnation of him now tried to <span class="gre-word" data-word="disabuse">disabuse</span> the public of its memory. They deployed <span class="gre-word" data-word="rhetoric">rhetoric</span> designed to <span class="gre-word" data-word="preclude">preclude</span> accountability — <span class="gre-word" data-word="dubious">dubious</span> arguments wrapped in the <span class="gre-word" data-word="effrontery">effrontery</span> of false remorse. The <span class="gre-word" data-word="flagrant">flagrant</span> manipulation was not lost on the public. Several who had once been <span class="gre-word" data-word="malleable">malleable</span> in their views became <span class="gre-word" data-word="intransigent">intransigent</span> in their outrage.</p>
-
-<p>Stell, in prison, wrote letters that were <span class="gre-word" data-word="condescending">condescending</span> and <span class="gre-word" data-word="malicious">malicious</span> in equal measure. He was <span class="gre-word" data-word="impugn">impugn</span>ing Marcus's character in correspondence that his lawyers — to their credit — refused to send. He had constructed an <span class="gre-word" data-word="inchoate">inchoate</span> theory that cast himself as victim — <span class="gre-word" data-word="perverse">perverse</span>, <span class="gre-word" data-word="fatuous">fatuous</span>, and entirely <span class="gre-word" data-word="incongruous">incongruous</span> with the record.</p>
-
-<p>He had been <span class="gre-word" data-word="prodigal">prodigal</span> with other people's lives and <span class="gre-word" data-word="penurious">penurious</span> with honesty. He had <span class="gre-word" data-word="dissemble">dissemble</span>d so long he had perhaps forgotten what truth felt like. His was a <span class="gre-word" data-word="craven">craven</span> soul — not terrifying, just small, and deeply <span class="gre-word" data-word="reprehensible">reprehensible</span>. The <span class="gre-word" data-word="dirge">dirge</span> of his reputation played out slowly and without drama.</p>
-
-<p>The real world had moved on. Justice, such as it was, had been served. The system had not reformed itself — it never did without being <span class="gre-word" data-word="stymie">stymie</span>d into it — but the conversation had begun. A <span class="gre-word" data-word="censure">censure</span> motion in parliament failed narrowly. An independent review was announced. It was <span class="gre-word" data-word="arbitrary">arbitrary</span> in scope and <span class="gre-word" data-word="exigent">exigent</span> in its timeline, but it was something.</p>
-
-<p>And somewhere in a small town by a <span class="gre-word" data-word="placid">placid</span> river, a man who had once stood on the <span class="gre-word" data-word="precipice">precipice</span> of losing everything was writing. He was <span class="gre-word" data-word="laud">laud</span>ed and ignored in equal measure, which suited him perfectly. He had grown <span class="gre-word" data-word="serene">serene</span> in a way that had once seemed <span class="gre-word" data-word="ostracise">impossible</span>. He was <span class="gre-word" data-word="sanguine">sanguine</span> about the future — not naively, but with the hard-won <span class="gre-word" data-word="equanimity">equanimity</span> of someone who has seen the worst and come back from it.</p>
-
-<p>He had <span class="gre-word" data-word="garner">garner</span>ed something rarer than victory: perspective. The <span class="gre-word" data-word="zeal">zeal</span> was still there — quieter now, more <span class="gre-word" data-word="deliberate">deliberate</span>, more <span class="gre-word" data-word="tenacious">tenacious</span>. It would not <span class="gre-word" data-word="enervate">enervate</span> him again. It would, instead, sustain him.</p>
-
-<p>The review panel, predictably, became <span class="gre-word" data-word="restive">restive</span> after six months — its members <span class="gre-word" data-word="obtuse">obtuse</span> about the most obvious reforms, retreating into <span class="gre-word" data-word="platitude">platitude</span> whenever pressed for specifics. Reyes testified before it once, answered every question in under three minutes, and never returned. Some battles, she had decided, were for other people to fight.</p>
-
-<p><em>The end.</em></p>
-
-<div class="story-hint">
-  <div class="hint-item"><span style="color:var(--accent);border-bottom:1px dashed var(--accent-border);font-size:13px">blue word</span> = GRE word — full card</div>
-  <div class="hint-item"><span style="color:var(--text2);border-bottom:1px dotted var(--border);font-size:13px">grey word</span> = quick meaning</div>
-</div>
-</div>
-
-<!-- GLOSSARY -->
-
-<div id="glossary" class="panel">
-  <input class="glossary-search" placeholder="Search 333 words..." oninput="filterGlossary(this.value)" id="gsearch">
-  <div id="glossary-list"></div>
-</div>
-</div>
-
-<!-- Full word popup -->
+<!-- FULL WORD POPUP -->
 <div class="overlay" id="overlay" onclick="closeOverlay(event)">
   <div class="word-popup">
     <div class="popup-header">
@@ -470,11 +240,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   </div>
 </div>
 
-<!-- Simple word popup -->
+<!-- SIMPLE WORD POPUP -->
 <div class="simple-popup" id="spop">
-  <div class="simple-word" id="sp-w"></div>
-  <div class="simple-pos" id="sp-p"></div>
-  <div class="simple-def" id="sp-d"></div>
+  <div class="sp-word" id="sp-w"></div>
+  <div class="sp-pos" id="sp-p"></div>
+  <div class="sp-def" id="sp-d"></div>
 </div>
 
 <script>
@@ -814,6 +584,7 @@ const W = [
   {w:"zeal",pos:"noun",n:333,ch:"Ch.7 — The Verdict",root:"zelos (Greek) = ardour, enthusiasm",def:"Great energy or enthusiasm in pursuit of a cause or objective",hook:'"ZEAL = fire in the belly — passionate pursuit of a goal"',ex:"It was Reyes\'s <em>zeal</em> — not luck — that had saved Marcus Hale.",gre:"Positive passionate energy — the word that closes the GRE 333 list",ant:["apathy","indifference","laziness"],rel:["enthusiasm","fervour","ardour"]}
 ];
 
+
 const simpleW = {
   jury:{pos:"noun",def:"A group of people sworn to give a verdict in a legal trial based on the evidence."},
   dismantled:{pos:"verb",def:"Systematically took apart or destroyed piece by piece."},
@@ -832,30 +603,563 @@ const simpleW = {
   deliberated:{pos:"verb",def:"Engaged in long and careful consideration; discussed formally as a group."}
 };
 
+
+const STORIES = [
+  {id:"verdict",title:"The Verdict",subtitle:"A legal thriller",genre:"Legal Thriller",emoji:"⚖️",color:"#2563eb",colorBg:"#eff6ff",colorBorder:"#bfdbfe",colorDark:"#60a5fa",colorBgDark:"#1e2a3a",colorBorderDark:"#2a4a7f",desc:"An innocent man. A brilliant detective. A city that has already decided guilt. Seven chapters of courtroom tension where every blue word is a GRE weapon.",chapters:15,wordCount:333},
+  {id:"rain",title:"Letters in the Rain",subtitle:"A love story",genre:"Love & Longing",emoji:"🌧️",color:"#be185d",colorBg:"#fdf2f8",colorBorder:"#fbcfe8",colorDark:"#f472b6",colorBgDark:"#2d1a24",colorBorderDark:"#9d174d",desc:"She catalogued other people's love letters for a living — and kept none of her own. Until a rain-soaked stranger walked through the archive door.",chapters:8,wordCount:60},
+  {id:"cartographer",title:"The Cartographer's Dream",subtitle:"A fantasy adventure",genre:"Fantasy & Adventure",emoji:"🗺️",color:"#b45309",colorBg:"#fffbeb",colorBorder:"#fde68a",colorDark:"#fbbf24",colorBgDark:"#2a1f0a",colorBorderDark:"#78450a",desc:"The map showed a city that had not yet been built — and a note in her grandfather's hand: Do not go alone. She went anyway.",chapters:7,wordCount:55},
+  {id:"lasttrain",title:"The Last Train",subtitle:"A mystery thriller",genre:"Mystery & Thriller",emoji:"🚂",color:"#6d28d9",colorBg:"#f5f3ff",colorBorder:"#ddd6fe",colorDark:"#a78bfa",colorBgDark:"#1e1a2e",colorBorderDark:"#4c1d95",desc:"The 11:47 to Ashford carried seven passengers. By morning, one of them had forgotten the last eighteen months of his life.",chapters:7,wordCount:55}
+];
+
+const STORY_HTML = {
+  verdict: `
+<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · Ambition & Power</div>
+  <div class="chapter-title">The Verdict</div>
+  <div class="chapter-sub">Click blue words for full GRE cards · Click grey dotted words for quick meanings</div>
+</div>
+<div class="story-body">
+
+<p>Marcus had always been <span class="gre-word" data-word="loquacious">loquacious</span>, filling every silence with another story. But tonight, standing before the <span class="any-word" data-word="jury">jury</span>, every word had abandoned him. The silence felt <span class="gre-word" data-word="palpable">palpable</span> — heavy and almost solid.</p>
+
+<p>The prosecutor, a woman of <span class="gre-word" data-word="imperious">imperious</span> bearing, watched him with cold patience. For three weeks she had <span class="any-word" data-word="dismantled">dismantled</span> his <span class="any-word" data-word="alibi">alibi</span> with <span class="gre-word" data-word="meticulous">meticulous</span> precision — every <span class="any-word" data-word="contradiction">contradiction</span> exposed like a bone through skin.</p>
+
+<p>"Don't let her <span class="gre-word" data-word="intimidate">intimidate</span> you," his lawyer whispered. But Marcus had been <span class="gre-word" data-word="vacillating">vacillating</span> all morning. The truth was <span class="gre-word" data-word="paradoxical">paradoxical</span>: he was innocent, yet every piece of <span class="any-word" data-word="evidence">evidence</span> painted him as a man capable of something <span class="gre-word" data-word="nefarious">nefarious</span>. Silence, in a courtroom, is never <span class="gre-word" data-word="benign">benign</span>.</p>
+
+<p>As the <span class="any-word" data-word="foreman">foreman</span> rose, Marcus felt something <span class="gre-word" data-word="inexorable">inexorable</span> closing in. He longed for the <span class="gre-word" data-word="mundane">mundane</span> routines of his old life. The foreman's voice was <span class="gre-word" data-word="impassive">impassive</span>. The prosecutor remained <span class="gre-word" data-word="stoic">stoic</span>. And in that moment Marcus understood with perfect <span class="gre-word" data-word="lucidity">lucidity</span> that his life was about to be divided into a before and an after.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The Investigation</span>
+
+<p>Three months earlier, Detective Reyes had been called to the scene with her usual <span class="gre-word" data-word="alacrity">alacrity</span>. She was known for her <span class="gre-word" data-word="perspicacious">perspicacious</span> mind — nothing escaped her. Where others saw <span class="gre-word" data-word="ambiguous">ambiguous</span> clues, she found clarity. The victim's study was <span class="gre-word" data-word="austere">austere</span>: bare walls, a single lamp, papers arranged with <span class="gre-word" data-word="fastidious">fastidious</span> care.</p>
+
+<p>Her <span class="any-word" data-word="partner">partner</span>, Torres, was more <span class="gre-word" data-word="credulous">credulous</span> — he believed the first story anyone told him. Reyes was the opposite: <span class="gre-word" data-word="skeptical">skeptical</span> by nature, <span class="gre-word" data-word="tenacious">tenacious</span> by training. She would not <span class="gre-word" data-word="capitulate">capitulate</span> until the truth was absolute.</p>
+
+<p>"This was not <span class="gre-word" data-word="spontaneous">spontaneous</span>," she said, studying the room. "Someone <span class="gre-word" data-word="premeditated">premeditated</span> every detail." The arrangement was too <span class="gre-word" data-word="deliberate">deliberate</span>, too <span class="gre-word" data-word="calculated">calculated</span>. The killer was <span class="gre-word" data-word="cunning">cunning</span> — perhaps even <span class="gre-word" data-word="sagacious">sagacious</span> in their own dark way.</p>
+
+<p>Torres was <span class="gre-word" data-word="baffled">baffled</span>. "There's no <span class="gre-word" data-word="tangible">tangible</span> evidence linking anyone." Reyes remained <span class="gre-word" data-word="undaunted">undaunted</span>. She was <span class="gre-word" data-word="tenacious">tenacious</span> in a way that <span class="gre-word" data-word="perturbed">perturbed</span> her superiors. But she had a theory — one that was still <span class="gre-word" data-word="nebulous">nebulous</span>, half-formed, but growing.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · The Suspect</span>
+
+<p>Marcus Hale was, by all accounts, a <span class="gre-word" data-word="gregarious">gregarious</span> man — warm, social, the kind of person who filled a room. His colleagues found him <span class="gre-word" data-word="affable">affable</span>, even <span class="gre-word" data-word="magnanimous">magnanimous</span> with his time. But his closest friends knew a different side: a <span class="gre-word" data-word="capricious">capricious</span> streak, decisions made on <span class="gre-word" data-word="whim">whim</span>, loyalties that <span class="gre-word" data-word="fluctuated">fluctuated</span>.</p>
+
+<p>He was not a <span class="gre-word" data-word="malevolent">malevolent</span> person. But he was <span class="gre-word" data-word="ambitious">ambitious</span> — and ambition, Reyes had learned, was the most <span class="gre-word" data-word="insidious">insidious</span> of motives. It crept into a person slowly. It made the <span class="gre-word" data-word="unconscionable">unconscionable</span> feel <span class="gre-word" data-word="pragmatic">pragmatic</span>.</p>
+
+<p>Marcus had wanted the <span class="any-word" data-word="partnership">partnership</span> at Vance &amp; Cole for years. When it went to a younger man — a man he privately considered <span class="gre-word" data-word="mediocre">mediocre</span> — something in Marcus became <span class="gre-word" data-word="acrimonious">acrimonious</span>. He began to speak of his firm with <span class="gre-word" data-word="contempt">contempt</span>, of his <span class="any-word" data-word="colleagues">colleagues</span> with <span class="gre-word" data-word="disdain">disdain</span>.</p>
+
+<p>Still, nothing <span class="gre-word" data-word="corroborated">corroborated</span> Reyes's suspicion. The evidence was <span class="gre-word" data-word="circumstantial">circumstantial</span>. A good lawyer could <span class="gre-word" data-word="refute">refute</span> every point. She needed something <span class="gre-word" data-word="irrefutable">irrefutable</span> — something that could not be explained away by any <span class="gre-word" data-word="eloquent">eloquent</span> defence.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The Trial</span>
+
+<p>The <span class="any-word" data-word="courtroom">courtroom</span> was full when the trial began. The prosecutor, Diane Marsh, was known for her <span class="gre-word" data-word="acumen">acumen</span> — sharp, precise, devastating in cross-examination. She opened with a statement so <span class="gre-word" data-word="cogent">cogent</span> that several jurors leaned forward in their seats.</p>
+
+<p>Marcus's defence attorney, Claire Webb, was equally <span class="gre-word" data-word="formidable">formidable</span>. She was <span class="gre-word" data-word="articulate">articulate</span>, <span class="gre-word" data-word="composed">composed</span>, and relentlessly <span class="gre-word" data-word="methodical">methodical</span>. Her opening statement was designed to cast <span class="gre-word" data-word="doubt">doubt</span> — not to <span class="gre-word" data-word="exonerate">exonerate</span> Marcus outright, but to make the jury <span class="gre-word" data-word="ambivalent">ambivalent</span>.</p>
+
+<p>The first witness was <span class="gre-word" data-word="garrulous">garrulous</span> — a <span class="any-word" data-word="neighbor">neighbor</span> who had seen Marcus's car. Her testimony was <span class="gre-word" data-word="verbose">verbose</span>, full of <span class="gre-word" data-word="superfluous">superfluous</span> detail, and Claire quickly rendered it <span class="gre-word" data-word="irrelevant">irrelevant</span> through a single, <span class="gre-word" data-word="incisive">incisive</span> question about the lighting conditions that night.</p>
+
+<p>The second witness was far more <span class="gre-word" data-word="reticent">reticent</span> — a man named Gould who worked at the victim's firm. He answered in <span class="gre-word" data-word="terse">terse</span>, clipped sentences. Every response felt <span class="gre-word" data-word="evasive">evasive</span>. Diane pressed him with <span class="gre-word" data-word="relentless">relentless</span> precision. Claire objected. The judge <span class="gre-word" data-word="admonished">admonished</span> them both.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · Hidden Truths</span>
+
+<p>Reyes had spent forty sleepless hours being <span class="gre-word" data-word="assiduous">assiduous</span> in her review of financial records. What she found was at once <span class="gre-word" data-word="mundane">mundane</span> and <span class="gre-word" data-word="revelatory">revelatory</span>: a pattern of payments, small and <span class="gre-word" data-word="innocuous">innocuous</span> on their own, but together forming something <span class="gre-word" data-word="sinister">sinister</span>.</p>
+
+<p>Gould, the <span class="gre-word" data-word="reticent">reticent</span> witness, had been <span class="gre-word" data-word="complicit">complicit</span>. Not in the murder — but in a financial <span class="gre-word" data-word="fraud">fraud</span> that gave someone else an entirely different <span class="gre-word" data-word="plausible">plausible</span> motive. The real killer had been <span class="gre-word" data-word="audacious">audacious</span> enough to let an innocent man take the blame — and <span class="gre-word" data-word="callous">callous</span> enough not to care.</p>
+
+<p>Reyes brought her findings to the <span class="any-word" data-word="prosecutor">prosecutor</span> the night before closing arguments. Diane read the documents in silence, her face <span class="gre-word" data-word="inscrutable">inscrutable</span>. Then she looked up with an expression Reyes could only describe as <span class="gre-word" data-word="chagrin">chagrin</span> — the look of someone who has been <span class="gre-word" data-word="diligent">diligent</span> and still nearly got it wrong.</p>
+
+<p>"We need to be <span class="gre-word" data-word="circumspect">circumspect</span>," Diane said. "If we <span class="gre-word" data-word="precipitate">precipitate</span> this without enough <span class="gre-word" data-word="corroboration">corroboration</span>, the defence will call it a <span class="gre-word" data-word="specious">specious</span> distraction. We'll look <span class="gre-word" data-word="capricious">capricious</span>."</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · Closing Arguments</span>
+
+<p>Diane's closing was a <span class="gre-word" data-word="tour_de_force">tour de force</span> of <span class="gre-word" data-word="rhetoric">rhetoric</span>. She was neither <span class="gre-word" data-word="bombastic">bombastic</span> nor <span class="gre-word" data-word="laconic">laconic</span> — she struck the perfect balance, every word chosen with <span class="gre-word" data-word="deliberate">deliberate</span> precision. She appealed to reason without being <span class="gre-word" data-word="pedantic">pedantic</span>. She moved the jury without being <span class="gre-word" data-word="maudlin">maudlin</span>.</p>
+
+<p>Claire's closing was equally impressive — <span class="gre-word" data-word="cogent">cogent</span>, <span class="gre-word" data-word="lucid">lucid</span>, built on a single <span class="gre-word" data-word="salient">salient</span> point: the state had not proven its case beyond <span class="gre-word" data-word="reasonable">reasonable</span> doubt. She was <span class="gre-word" data-word="emphatic">emphatic</span> without being <span class="gre-word" data-word="strident">strident</span>. She ended with a question so <span class="gre-word" data-word="poignant">poignant</span> that two jurors looked away.</p>
+
+<p>And then came the <span class="gre-word" data-word="pivotal">pivotal</span> moment. Diane rose again, her expression no longer <span class="gre-word" data-word="stoic">stoic</span> but <span class="gre-word" data-word="resolute">resolute</span>. "Ladies and gentlemen," she said, "I have been <span class="gre-word" data-word="remiss">remiss</span>." She introduced the new evidence — Reyes's discovery — with the measured, <span class="gre-word" data-word="dispassionate">dispassionate</span> calm of someone who has nothing left to hide.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · The Verdict</span>
+
+<p>The jury <span class="any-word" data-word="deliberated">deliberated</span> for eleven hours. When they returned, the atmosphere in the room was <span class="gre-word" data-word="tense">tense</span>, almost <span class="gre-word" data-word="oppressive">oppressive</span>. The <span class="any-word" data-word="foreman">foreman</span> stood with an <span class="gre-word" data-word="impassive">impassive</span> face. Marcus gripped the <span class="any-word" data-word="railing">railing</span> before him.</p>
+
+<p>"Not guilty."</p>
+
+<p>The word spread through the room like something <span class="gre-word" data-word="visceral">visceral</span> — a physical force. Marcus felt a <span class="gre-word" data-word="transient">transient</span> wave of relief, and then something deeper: a slow, <span class="gre-word" data-word="pervasive">pervasive</span> grief for the months he had lost. He did not feel <span class="gre-word" data-word="vindicated">vindicated</span> — not yet. He felt <span class="gre-word" data-word="hollow">hollow</span>.</p>
+
+<p>Outside, Reyes stood alone in the <span class="any-word" data-word="corridor">corridor</span>. She was not one for <span class="gre-word" data-word="ostentation">ostentation</span>. She felt no need to <span class="gre-word" data-word="exult">exult</span>. The real killer — a <span class="gre-word" data-word="duplicitous">duplicitous</span> partner named Stell, who had been <span class="gre-word" data-word="venal">venal</span> enough to sell out his oldest friend for money — would face his own <span class="gre-word" data-word="reckoning">reckoning</span>. The truth, however <span class="gre-word" data-word="elusive">elusive</span>, had finally surfaced. It always did, Reyes believed. Given enough time and enough <span class="gre-word" data-word="tenacity">tenacity</span>, the truth was <span class="gre-word" data-word="inexorable">inexorable</span>.</p>
+
+<p>She put on her coat, walked out into the cold air, and went back to work.</p>
+
+</div>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 8 · Aftermath</span>
+
+<p>In the days that followed, Marcus found the world outside the courtroom <span class="gre-word" data-word="enigmatic">enigmatic</span> — familiar streets that felt foreign, old routines that no longer fit. He had become <span class="gre-word" data-word="reclusive">reclusive</span>, refusing most calls. A <span class="gre-word" data-word="lament">lament</span> settled over him that he could not name. He longed for the <span class="gre-word" data-word="bucolic">bucolic</span> peace of his childhood, far from courtrooms and cameras. The city felt <span class="gre-word" data-word="oppressive">oppressive</span> — its noise a constant <span class="gre-word" data-word="cacophony">cacophony</span> he could no longer filter.</p>
+
+<p>His former firm had grown <span class="gre-word" data-word="inveterate">inveterate</span> in its silence toward him — no calls, no letters. His old colleagues, once so <span class="gre-word" data-word="amiable">amiable</span>, had become <span class="gre-word" data-word="indifferent">indifferent</span>. Only Claire Webb remained. She was <span class="gre-word" data-word="taciturn">taciturn</span> by nature but rang every Thursday. He was grateful in a way he could not easily articulate.</p>
+
+<p>Claire had always been <span class="gre-word" data-word="candid">candid</span> with him — even when the truth was unwelcome. "You need to <span class="gre-word" data-word="repudiate">repudiate</span> the settlement offer from Vance and Cole," she told him. "Don't <span class="gre-word" data-word="acquiesce">acquiesce</span> to anything that implies you were wrong." He had been <span class="gre-word" data-word="prudent">prudent</span> enough to listen. She was one of the few <span class="gre-word" data-word="benevolent">benevolent</span> forces left in his life.</p>
+
+<p>His brother, however, was <span class="gre-word" data-word="volatile">volatile</span> about the whole thing — a <span class="gre-word" data-word="tirade">tirade</span> every time the firm was mentioned. Marcus found himself <span class="gre-word" data-word="lethargic">lethargic</span> in response to the anger. He had no energy left for <span class="gre-word" data-word="antipathy">antipathy</span>. The trial had drained it all.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 9 · Stell's Unravelling</span>
+
+<p>Stell's arrest had been swift and <span class="gre-word" data-word="deft">deft</span> — Reyes had timed it with the <span class="gre-word" data-word="astute">astute</span> precision of someone who had planned every move. The evidence she presented was neither <span class="gre-word" data-word="tenuous">tenuous</span> nor <span class="gre-word" data-word="anecdotal">anecdotal</span> — it was <span class="gre-word" data-word="copious">copious</span> and <span class="gre-word" data-word="irrefutable">irrefutable</span>.</p>
+
+<p>Stell's initial response had been <span class="gre-word" data-word="brazen">brazen</span>. He was <span class="gre-word" data-word="obdurate">obdurate</span> in interview — refusing to acknowledge anything, dismissing the questions with <span class="gre-word" data-word="flippant">flippant</span> contempt. His lawyer was <span class="gre-word" data-word="equivocal">equivocal</span> in public and privately <span class="gre-word" data-word="mendacious">mendacious</span> — telling the press one thing and his client another.</p>
+
+<p>What finally broke Stell was <span class="gre-word" data-word="fortuitous">fortuitous</span> — a <span class="gre-word" data-word="peripheral">peripheral</span> piece of evidence that Reyes had almost discarded: a receipt, <span class="gre-word" data-word="innocuous">innocuous</span> on its face, from a hotel in a city Stell had claimed never to have visited. The implication was <span class="gre-word" data-word="anomalous">anomalous</span> at first, but cross-referencing it with three other <span class="gre-word" data-word="disparate">disparate</span> data points made it <span class="gre-word" data-word="irrefutable">irrefutable</span>.</p>
+
+<p>He had been <span class="gre-word" data-word="ostentatious">ostentatious</span> about his wealth and <span class="gre-word" data-word="parsimonious">parsimonious</span> about his explanations. He was a <span class="gre-word" data-word="sycophant">sycophant</span> to the powerful and <span class="gre-word" data-word="insolent">insolent</span> to everyone else. His <span class="gre-word" data-word="boorish">boorish</span> manner in the interview room had turned even his legal team against him. And his <span class="gre-word" data-word="mendacious">mendacious</span> testimony left no <span class="gre-word" data-word="approbation">approbation</span> anywhere.</p>
+
+<p>By the third day, the <span class="gre-word" data-word="adulation">adulation</span> Stell had once enjoyed — from clients, from journalists, from junior colleagues who called him a <span class="gre-word" data-word="paragon">paragon</span> of legal acumen — had entirely evaporated. He became <span class="gre-word" data-word="notorious">notorious</span> overnight. His <span class="gre-word" data-word="halcyon">halcyon</span> years at the firm now seemed <span class="gre-word" data-word="aberrant">aberrant</span> — a fiction built on <span class="gre-word" data-word="guile">guile</span> and <span class="gre-word" data-word="chicanery">chicanery</span>.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 10 · The Department</span>
+
+<p>Reyes returned to the department to find it in a state of quiet <span class="gre-word" data-word="turmoil">turmoil</span>. The case had been <span class="gre-word" data-word="contentious">contentious</span> internally — her methods <span class="gre-word" data-word="unorthodox">unorthodox</span>, her <span class="gre-word" data-word="pertinacious">pertinacious</span> pursuit of the truth an inconvenience to superiors who had wanted a clean, fast conviction. There was a <span class="gre-word" data-word="paucity">paucity</span> of gratitude in the building.</p>
+
+<p>Her captain was <span class="gre-word" data-word="phlegmatic">phlegmatic</span> about the outcome — neither <span class="gre-word" data-word="sardonic">sardonic</span> nor congratulatory. He was a <span class="gre-word" data-word="stolid">stolid</span> man who valued <span class="gre-word" data-word="decorum">decorum</span> above results and <span class="gre-word" data-word="deference">deference</span> above excellence. He gave Reyes a <span class="gre-word" data-word="cursory">cursory</span> nod and went back to his paperwork.</p>
+
+<p>Torres, by contrast, had become <span class="gre-word" data-word="fervent">fervent</span> in his admiration of her. He had once been <span class="gre-word" data-word="diffident">diffident</span> around her, too uncertain to offer opinions. Now he spoke with more <span class="gre-word" data-word="brevity">brevity</span> and considerably more confidence. The case had changed him — made him more <span class="gre-word" data-word="discerning">discerning</span>, less <span class="gre-word" data-word="credulous">credulous</span>.</p>
+
+<p>The <span class="gre-word" data-word="demagogue">demagogue</span> in the press who had called for Marcus's conviction before the verdict was now <span class="gre-word" data-word="contrite">contrite</span> — at least publicly. His retractions were <span class="gre-word" data-word="convoluted">convoluted</span> and <span class="gre-word" data-word="specious">specious</span>, designed to <span class="gre-word" data-word="mitigate">mitigate</span> damage rather than acknowledge genuine error. Reyes read them with <span class="gre-word" data-word="acerbic">acerbic</span> amusement and set them aside.</p>
+
+<p>The department had grown <span class="gre-word" data-word="complacent">complacent</span> over the years — <span class="gre-word" data-word="dogmatic">dogmatic</span> in its procedures, <span class="gre-word" data-word="refractory">refractory</span> toward change. Reyes had always found this <span class="gre-word" data-word="inimical">inimical</span> to good work. She had a <span class="gre-word" data-word="dearth">dearth</span> of patience for <span class="gre-word" data-word="platitudes">platitude</span> and a <span class="gre-word" data-word="plethora">plethora</span> of ideas for reform — most of which her superiors dismissed as <span class="gre-word" data-word="polemical">polemical</span>.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 11 · The Reckoning</span>
+
+<p>Stell's trial was, by contrast to Marcus's, <span class="gre-word" data-word="expedient">expedient</span> and brutal. The prosecution had <span class="gre-word" data-word="copious">copious</span> evidence. His defence team was <span class="gre-word" data-word="lackluster">lackluster</span> — not because they were incompetent, but because there was genuinely nothing <span class="gre-word" data-word="cogent">cogent</span> to say in his favour.</p>
+
+<p>His behaviour in court had been <span class="gre-word" data-word="egregious">egregious</span> — <span class="gre-word" data-word="haughty">haughty</span> toward the judge, <span class="gre-word" data-word="obsequious">obsequious</span> toward the cameras. He had attempted a <span class="gre-word" data-word="harangue">harangue</span> during his own testimony that the judge shut down with a single <span class="gre-word" data-word="incisive">incisive</span> instruction. His story had been <span class="gre-word" data-word="spurious">spurious</span> from the first word, and the jury found it so.</p>
+
+<p>The financial fraud had been <span class="gre-word" data-word="clandestine">clandestine</span> and <span class="gre-word" data-word="chronic">chronic</span> — running for years beneath a veneer of <span class="gre-word" data-word="decorum">decorum</span>. The <span class="gre-word" data-word="coercion">coercion</span> of junior staff had been <span class="gre-word" data-word="pernicious">pernicious</span> — quiet, gradual, impossible to name until it was named. Several colleagues who had been <span class="gre-word" data-word="complicit">complicit</span> through <span class="gre-word" data-word="apathy">apathy</span> now felt <span class="gre-word" data-word="culpable">culpable</span>.</p>
+
+<p>One partner — a <span class="gre-word" data-word="diffident">diffident</span> man named Chen who had always <span class="gre-word" data-word="abstain">abstain</span>ed from office politics — came forward voluntarily. His testimony was <span class="gre-word" data-word="pithy">pithy</span>, <span class="gre-word" data-word="empirical">empirical</span>, and devastating. He had been <span class="gre-word" data-word="sedulous">sedulous</span> in his own record-keeping — a habit Stell had called <span class="gre-word" data-word="anachronistic">anachronistic</span>. It now saved a prosecution.</p>
+
+<p>Stell was found guilty on all counts. The sentence was, in the judge's own words, proportionate — neither <span class="gre-word" data-word="draconian">draconian</span> nor lenient. He showed no visible <span class="gre-word" data-word="remorse">remorse</span>. His expression was <span class="gre-word" data-word="nonchalant">nonchalant</span>, almost <span class="gre-word" data-word="stolid">stolid</span> — as if the verdict had happened to someone else. The <span class="gre-word" data-word="rancour">rancour</span> in the public gallery was <span class="gre-word" data-word="palpable">palpable</span>.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 12 · Reyes</span>
+
+<p>Reyes was offered a promotion. She <span class="gre-word" data-word="abstain">abstain</span>ed from celebrating and spent the evening reading. She was <span class="gre-word" data-word="erudite">erudite</span> in the way of people who have read widely out of necessity rather than show — no <span class="gre-word" data-word="grandiloquent">grandiloquent</span> quotations, no <span class="gre-word" data-word="pedantic">pedantic</span> references. She simply read to think.</p>
+
+<p>She thought about <span class="gre-word" data-word="hegemony">hegemony</span> — how power concentrated itself in institutions, how <span class="gre-word" data-word="partisan">partisan</span> thinking corrupted inquiry. She thought about how easily the <span class="gre-word" data-word="fallacious">fallacious</span> could masquerade as the logical when the audience was tired or <span class="gre-word" data-word="torpid">torpid</span>. She thought about how a single <span class="gre-word" data-word="inadvertent">inadvertent</span> oversight could have sent Marcus Hale to prison for life.</p>
+
+<p>She was not a <span class="gre-word" data-word="sanguine">sanguine</span> person by nature — she did not assume things would turn out well. But she was not <span class="gre-word" data-word="morose">morose</span> either. She occupied a <span class="gre-word" data-word="equanimity">equanimity</span> that others found unreadable. Her <span class="gre-word" data-word="sagacity">sagacity</span> came not from certainty but from the disciplined habit of doubting her own first conclusions.</p>
+
+<p>She had no interest in <span class="gre-word" data-word="adulation">adulation</span>. The press had written <span class="gre-word" data-word="copious">copious</span> profiles — some <span class="gre-word" data-word="felicitous">felicitous</span>, most <span class="gre-word" data-word="hackneyed">hackneyed</span>, all <span class="gre-word" data-word="gratuitous">gratuitous</span> in their enthusiasm. She read them once and filed them away. Her <span class="gre-word" data-word="renown">renown</span> was, to her, a <span class="gre-word" data-word="transient">transient</span> inconvenience. The next case was already waiting.</p>
+
+<p>What she carried with her — <span class="gre-word" data-word="immutable">immutable</span> and quiet — was the knowledge that truth, however <span class="gre-word" data-word="elusive">elusive</span>, however <span class="gre-word" data-word="nebulous">nebulous</span> at first, was always ultimately <span class="gre-word" data-word="tangible">tangible</span>. The work was <span class="gre-word" data-word="arduous">arduous</span>. The obstacles were <span class="gre-word" data-word="onerous">onerous</span>. The <span class="gre-word" data-word="dearth">dearth</span> of support was chronic. But the truth was <span class="gre-word" data-word="inexorable">inexorable</span> — and so, she had decided long ago, was she.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 13 · New Beginnings</span>
+
+<p>Marcus left the city. He found a house near a <span class="gre-word" data-word="placid">placid</span> river in a town small enough to be <span class="gre-word" data-word="serene">serene</span>. The pace of life there was <span class="gre-word" data-word="monotonous">monotonous</span> in a way he had once found intolerable and now found deeply <span class="gre-word" data-word="propitious">propitious</span>. He grew vegetables. He read. He slept without dreaming.</p>
+
+<p>He had once been <span class="gre-word" data-word="ambitious">ambitious</span> — driven by the need for <span class="gre-word" data-word="renown">renown</span>, for the <span class="gre-word" data-word="hegemony">hegemony</span> that came with a named partnership. Now he found those desires <span class="gre-word" data-word="ephemeral">ephemeral</span> — like smoke that looked solid until you reached for it. He did not <span class="gre-word" data-word="lament">lament</span> their passing. He felt, instead, a <span class="gre-word" data-word="profound">profound</span> relief.</p>
+
+<p>He began to write — <span class="gre-word" data-word="assiduous">assiduous</span>ly at first, then more freely. He wrote about the trial in the <span class="gre-word" data-word="lucid">lucid</span>, unsparing way of someone who no longer needed to impress anyone. The writing was not <span class="gre-word" data-word="maudlin">maudlin</span> — he was <span class="gre-word" data-word="impartial">impartial</span> about his own failings, <span class="gre-word" data-word="candid">candid</span> about his fear. It was, a publisher would later say, a <span class="gre-word" data-word="novel">novel</span> argument for transparency in law.</p>
+
+<p>The book began to <span class="gre-word" data-word="burgeon">burgeon</span> — first in legal circles, then more widely. It was neither <span class="gre-word" data-word="bombastic">bombastic</span> nor <span class="gre-word" data-word="didactic">didactic</span>. It was simply honest — and honesty, in that particular moment, was <span class="gre-word" data-word="novel">novel</span> enough to feel radical. It would <span class="gre-word" data-word="bolster">bolster</span> calls for reform that had long been <span class="gre-word" data-word="dormant">dormant</span>. It was <span class="gre-word" data-word="poignant">poignant</span> without being <span class="gre-word" data-word="sentimental">sentimental</span>, <span class="gre-word" data-word="salient">salient</span> without being <span class="gre-word" data-word="strident">strident</span>.</p>
+
+<p>It would <span class="gre-word" data-word="proliferate">proliferate</span> — translated into fourteen languages, cited in three parliamentary inquiries, quoted by people who had never set foot in a courtroom. It was <span class="gre-word" data-word="redolent">redolent</span> of something the legal world had almost forgotten: the <span class="gre-word" data-word="immutable">immutable</span> weight of a single human life.</p>
+
+<p>Marcus never sought to <span class="gre-word" data-word="antagonise">antagonise</span> the system he wrote about. He was neither <span class="gre-word" data-word="subversive">subversive</span> nor <span class="gre-word" data-word="recalcitrant">recalcitrant</span> by nature. He simply refused to <span class="gre-word" data-word="prevaricate">prevaricate</span> — about what had happened to him, about what he had seen, about the <span class="gre-word" data-word="precarious">precarious</span> edge on which justice balanced every single day.</p>
+
+<p>He dedicated the book to Reyes. She sent him a single line in return, written in her <span class="gre-word" data-word="terse">terse</span>, <span class="gre-word" data-word="laconic">laconic</span> style: <em>"Keep the <span class="gre-word" data-word="zeal">zeal</span>. Lose the <span class="gre-word" data-word="rancour">rancour</span>. The work continues."</em></p>
+
+<p>He kept it on his desk. He read it every morning. And then he went back to work.</p>
+
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 14 · The Firm's Collapse</span>
+
+<p>Vance &amp; Cole did not collapse immediately — institutions rarely do. The decline was <span class="gre-word" data-word="prosaic">prosaic</span>: clients left one by one, the <span class="gre-word" data-word="lucrative">lucrative</span> retainers dried up, and the <span class="gre-word" data-word="eminent">eminent</span> reputation that had taken forty years to build dissolved in under six months. The partners who remained were <span class="gre-word" data-word="mired">mired</span> in litigation — a <span class="gre-word" data-word="litigious">litigious</span> feeding frenzy that no one could stop.</p>
+
+<p>Gould, ever <span class="gre-word" data-word="querulous">querulous</span>, blamed everyone but himself. He became <span class="gre-word" data-word="listless">listless</span> in the weeks after his own plea deal — <span class="gre-word" data-word="torpid">torpid</span>, barely present. The <span class="gre-word" data-word="quiescent">quiescent</span> rage he had suppressed for years surfaced at last, <span class="gre-word" data-word="ominous">ominous</span> and directionless. He took early retirement. No one threw him a party.</p>
+
+<p>The most <span class="gre-word" data-word="eminent">eminent</span> of the remaining partners — a woman named Park who had quietly tried to <span class="gre-word" data-word="conciliate">conciliate</span> factions throughout — released a statement. It was <span class="gre-word" data-word="painstaking">painstaking</span>ly worded, designed neither to <span class="gre-word" data-word="exacerbate">exacerbate</span> nor to <span class="gre-word" data-word="mollify">mollify</span>, but to acknowledge. Several observers called it <span class="gre-word" data-word="felicitous">felicitous</span>. Others called it too little, far too late.</p>
+
+<p>A <span class="gre-word" data-word="fledgling">fledgling</span> legal reform group used the collapse to <span class="gre-word" data-word="foment">foment</span> wider debate. They were an <span class="gre-word" data-word="eccentric">eccentric</span> coalition — <span class="gre-word" data-word="maverick">maverick</span> barristers, <span class="gre-word" data-word="intrepid">intrepid</span> journalists, and a handful of <span class="gre-word" data-word="rigorous">rigorous</span> academics. Their arguments were sometimes <span class="gre-word" data-word="arcane">arcane</span>, often <span class="gre-word" data-word="esoteric">esoteric</span>, but always <span class="gre-word" data-word="cogent">cogent</span>. They sought to <span class="gre-word" data-word="debunk">debunk</span> the myth that the justice system was self-correcting. They had <span class="gre-word" data-word="copious">copious</span> evidence it was not.</p>
+
+<p>One journalist — <span class="gre-word" data-word="intransigent">intransigent</span> and <span class="gre-word" data-word="pertinacious">pertinacious</span> in equal measure — wrote a series so <span class="gre-word" data-word="incisive">incisive</span> it <span class="gre-word" data-word="garnered">garnered</span> a major award. His prose was <span class="gre-word" data-word="caustic">caustic</span> without being <span class="gre-word" data-word="gratuitous">gratuitous</span>, <span class="gre-word" data-word="pithy">pithy</span> without being <span class="gre-word" data-word="terse">terse</span>. He had spent months being <span class="gre-word" data-word="assiduous">assiduous</span> — cross-checking every claim, refusing to <span class="gre-word" data-word="capitulate">capitulate</span> to legal threats. His <span class="gre-word" data-word="forbearance">forbearance</span> under pressure was remarkable. He was <span class="gre-word" data-word="frugal">frugal</span> with accusations but <span class="gre-word" data-word="lavish">lavish</span> with evidence.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 15 · Epilogue</span>
+
+<p>The story of Marcus Hale would be told for years — sometimes with <span class="gre-word" data-word="eloquence">eloquence</span>, sometimes with the <span class="gre-word" data-word="soporific">soporific</span> drone of a committee report. But always it returned to the same <span class="gre-word" data-word="salient">salient</span> truth: an <span class="gre-word" data-word="impetuous">impetuous</span> prosecution, an <span class="gre-word" data-word="opaque">opaque</span> process, and a system too <span class="gre-word" data-word="indolent">indolent</span> to question its own conclusions had nearly destroyed an innocent life.</p>
+
+<p>Those who had been <span class="gre-word" data-word="opportunistic">opportunistic</span> in their condemnation of him now tried to <span class="gre-word" data-word="disabuse">disabuse</span> the public of its memory. They deployed <span class="gre-word" data-word="rhetoric">rhetoric</span> designed to <span class="gre-word" data-word="preclude">preclude</span> accountability — <span class="gre-word" data-word="dubious">dubious</span> arguments wrapped in the <span class="gre-word" data-word="effrontery">effrontery</span> of false remorse. The <span class="gre-word" data-word="flagrant">flagrant</span> manipulation was not lost on the public. Several who had once been <span class="gre-word" data-word="malleable">malleable</span> in their views became <span class="gre-word" data-word="intransigent">intransigent</span> in their outrage.</p>
+
+<p>Stell, in prison, wrote letters that were <span class="gre-word" data-word="condescending">condescending</span> and <span class="gre-word" data-word="malicious">malicious</span> in equal measure. He was <span class="gre-word" data-word="impugn">impugn</span>ing Marcus's character in correspondence that his lawyers — to their credit — refused to send. He had constructed an <span class="gre-word" data-word="inchoate">inchoate</span> theory that cast himself as victim — <span class="gre-word" data-word="perverse">perverse</span>, <span class="gre-word" data-word="fatuous">fatuous</span>, and entirely <span class="gre-word" data-word="incongruous">incongruous</span> with the record.</p>
+
+<p>He had been <span class="gre-word" data-word="prodigal">prodigal</span> with other people's lives and <span class="gre-word" data-word="penurious">penurious</span> with honesty. He had <span class="gre-word" data-word="dissemble">dissemble</span>d so long he had perhaps forgotten what truth felt like. His was a <span class="gre-word" data-word="craven">craven</span> soul — not terrifying, just small, and deeply <span class="gre-word" data-word="reprehensible">reprehensible</span>. The <span class="gre-word" data-word="dirge">dirge</span> of his reputation played out slowly and without drama.</p>
+
+<p>The real world had moved on. Justice, such as it was, had been served. The system had not reformed itself — it never did without being <span class="gre-word" data-word="stymie">stymie</span>d into it — but the conversation had begun. A <span class="gre-word" data-word="censure">censure</span> motion in parliament failed narrowly. An independent review was announced. It was <span class="gre-word" data-word="arbitrary">arbitrary</span> in scope and <span class="gre-word" data-word="exigent">exigent</span> in its timeline, but it was something.</p>
+
+<p>And somewhere in a small town by a <span class="gre-word" data-word="placid">placid</span> river, a man who had once stood on the <span class="gre-word" data-word="precipice">precipice</span> of losing everything was writing. He was <span class="gre-word" data-word="laud">laud</span>ed and ignored in equal measure, which suited him perfectly. He had grown <span class="gre-word" data-word="serene">serene</span> in a way that had once seemed <span class="gre-word" data-word="ostracise">impossible</span>. He was <span class="gre-word" data-word="sanguine">sanguine</span> about the future — not naively, but with the hard-won <span class="gre-word" data-word="equanimity">equanimity</span> of someone who has seen the worst and come back from it.</p>
+
+<p>He had <span class="gre-word" data-word="garner">garner</span>ed something rarer than victory: perspective. The <span class="gre-word" data-word="zeal">zeal</span> was still there — quieter now, more <span class="gre-word" data-word="deliberate">deliberate</span>, more <span class="gre-word" data-word="tenacious">tenacious</span>. It would not <span class="gre-word" data-word="enervate">enervate</span> him again. It would, instead, sustain him.</p>
+
+<p>The review panel, predictably, became <span class="gre-word" data-word="restive">restive</span> after six months — its members <span class="gre-word" data-word="obtuse">obtuse</span> about the most obvious reforms, retreating into <span class="gre-word" data-word="platitude">platitude</span> whenever pressed for specifics. Reyes testified before it once, answered every question in under three minutes, and never returned. Some battles, she had decided, were for other people to fight.</p>
+
+<p><em>The end.</em></p>
+
+<div class="story-hint">
+  <div class="hint-item"><span style="color:var(--accent);border-bottom:1px dashed var(--accent-border);font-size:13px">blue word</span> = GRE word — full card</div>
+  <div class="hint-item"><span style="color:var(--text2);border-bottom:1px dotted var(--border);font-size:13px">grey word</span> = quick meaning</div>
+</div>
+</div>
+
+<!-- GLOSSARY -->
+`,
+  rain: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · The Weight of Other People's Words</div>
+  <div class="chapter-title">Letters in the Rain</div>
+  <div class="chapter-sub">Click blue words for full GRE cards · Click grey dotted words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>There is a particular grief in handling love letters that do not belong to you. Nadia knew this the way a river knows its own depth — not by thinking about it, but by the quiet, <span class="gre-word" data-word="palpable">palpable</span> pressure of it, every single day. She worked in the city archive, in a room that smelled of <span class="any-word" data-word="parchment">parchment</span> and old rain, cataloguing the correspondence of people who had loved <span class="gre-word" data-word="fervent">fervent</span>ly and lost <span class="gre-word" data-word="inexorably">inexorably</span>. The letters arrived in boxes, tied with string that had long since faded. She would untie them with the deliberate care of someone who understood that inside was not paper, but a life — <span class="gre-word" data-word="ephemeral">ephemeral</span> and <span class="gre-word" data-word="poignant">poignant</span> as a held breath.</p>
+
+<p>She was <span class="gre-word" data-word="reticent">reticent</span> by nature — the kind of woman who gave away little of herself, not from <span class="gre-word" data-word="indifference">indifference</span> but from a deep, <span class="gre-word" data-word="circumspect">circumspect</span> caution that had been built, slowly, by watching others fall. She was thirty-one. She had been in love once, briefly, the way you are sometimes caught in a sudden downpour — <span class="gre-word" data-word="transient">transient</span>, overwhelming, and gone before you could name it. It had left her not bitter but <span class="gre-word" data-word="melancholy">melancholy</span> in a way she did not mind. Melancholy was quiet. Melancholy let you work.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The Man Who Came In From the Rain</span>
+
+<p>He arrived on a Tuesday in October, when the rain was the kind that did not fall so much as <span class="any-word" data-word="hover">hover</span> — a cold, intimate mist that settled into your clothes before you noticed it. He came through the archive's heavy door already <span class="gre-word" data-word="dishevelled">dishevelled</span> and apologetic, as though the weather were a fault he ought to have corrected. He was tall, with the <span class="gre-word" data-word="diffident">diffident</span> posture of a man who has spent too long folding himself into small rooms.</p>
+
+<p>"I am looking for letters," he said. His voice was <span class="gre-word" data-word="mellifluous">mellifluous</span> — not performed, not cultivated, simply the voice of someone to whom language had always been a natural home. Nadia looked up from her work. She was <span class="gre-word" data-word="assiduous">assiduous</span> about not looking up from her work. And yet.</p>
+
+<p>His name was Elias. He was writing, he explained with a certain <span class="gre-word" data-word="diffident">diffident</span> charm, a book about love letters that had survived their writers — correspondence so <span class="gre-word" data-word="fervent">fervent</span>, so <span class="gre-word" data-word="eloquent">eloquent</span>, that the feeling had outlasted the hand that wrote it. He was <span class="gre-word" data-word="erudite">erudite</span> without being <span class="gre-word" data-word="pedantic">pedantic</span> — he wore his knowledge the way some men wear old coats, comfortably, without thinking about it.</p>
+
+<p>She showed him to the correspondence <span class="any-word" data-word="repository">repository</span> and left him there. But the room felt different after he had been in it. Something <span class="gre-word" data-word="nebulous">nebulous</span> had shifted — she could not name it and refused to try.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · Tuesdays</span>
+
+<p>He came back the following Tuesday. And the one after that. Each visit was <span class="gre-word" data-word="propitious">propitious</span> in some small, unmarked way — he would arrive just as the room reached its warmest hour, or just as she was looking for a reason to stop work. She began, without admitting it, to dress more carefully on Tuesdays.</p>
+
+<p>Their conversations were <span class="gre-word" data-word="felicitous">felicitous</span> — flowing naturally from letters to history to language to the peculiar <span class="gre-word" data-word="melancholy">melancholy</span> of things that have been loved and forgotten. He was <span class="gre-word" data-word="candid">candid</span> in a way that disarmed her. He told her that he had spent three years on this book because he was afraid of what came after — when the work was done and he would have to return to a life that felt, without it, <span class="gre-word" data-word="hollow">hollow</span>.</p>
+
+<p>"Most people," he said one afternoon, as the rain wrote its <span class="gre-word" data-word="ephemeral">ephemeral</span> signature on the window, "are <span class="gre-word" data-word="loquacious">loquacious</span> about what they want. But the letters that move me most are the ones where someone tried not to say it — and said it anyway, in spite of themselves." He looked at her then, with the quiet directness that she had learned to <span class="gre-word" data-word="dread">dread</span>. "You understand that, I think."</p>
+
+<p>She did not answer. But she did not look away.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · What the Letters Said</span>
+
+<p>It was in the fourth week that she made the discovery — <span class="gre-word" data-word="fortuitous">fortuitous</span> and devastating in equal measure. Among a collection donated by a family from the southern coast, she found a bundle of letters written in a hand she had not seen before, addressed to no one, signed with only an initial. They were unlike anything in the archive. They were not <span class="gre-word" data-word="garrulous">garrulous</span> or flowery. They were spare and <span class="gre-word" data-word="lucid">lucid</span> and <span class="gre-word" data-word="incisive">incisive</span> — and they ached with a feeling so <span class="gre-word" data-word="visceral">visceral</span> that reading them felt like <span class="any-word" data-word="trespass">trespass</span>.</p>
+
+<p>She read them three times. Then she turned to the <span class="any-word" data-word="provenance">provenance</span> record. The donor's surname was Marsh. Elias Marsh. She sat very still for a long time.</p>
+
+<p>When he arrived the following Tuesday, she did not give him the letters. She was <span class="gre-word" data-word="circumspect">circumspect</span> — she asked him, in the most <span class="gre-word" data-word="innocuous">innocuous</span> way she could manage, whether his family had donated anything to the archive recently. He looked at her with an expression she could not read and said, "My mother. When she died, last spring, we gave everything we found in her study to the nearest archive." A pause. "Why?"</p>
+
+<p>"Just <span class="gre-word" data-word="assiduous">assiduous</span> record-keeping," she said.</p>
+
+<p>She was lying. She had never lied in this room before. The room knew it.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · The Weight of What Is Left Unsaid</span>
+
+<p>The letters were his mother's — that much was clear. But who had written them? The initial was E. Elias. She read them again, more slowly now, with the <span class="gre-word" data-word="sagacity">sagacity</span> of someone who has learned to listen to what words avoid. The letters were addressed to a woman named Nadia.</p>
+
+<p>She sat with this for a week. She was not <span class="gre-word" data-word="sanguine">sanguine</span> about coincidences — she did not believe the universe arranged things with any particular care. And yet the name on those pages was hers. The same name. Written with the same precision she had noticed in Elias's handwriting when he signed the archive's visitor log. The letters were not old. They were dated three years ago — the same three years he had been writing his book.</p>
+
+<p>She began to understand something <span class="gre-word" data-word="paradoxical">paradoxical</span>: the man who was writing about love letters had been, all along, writing one — a letter he had placed into the archive because he could not give it to anyone, because the person it was meant for did not yet exist. He had described her — her work, her silence, her <span class="gre-word" data-word="circumspect">circumspect</span> way of handling fragile things — before he had ever met her.</p>
+
+<p>She was not <span class="gre-word" data-word="credulous">credulous</span>. She was not the kind of woman who surrendered to the <span class="gre-word" data-word="capricious">capricious</span> suggestions of feeling. But this was not feeling. This was evidence. And she had spent her whole working life knowing that evidence, properly read, could not be <span class="gre-word" data-word="refuted">refuted</span>.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · What She Did Next</span>
+
+<p>She wrote him a letter. Not on the archive's official stationery. On plain paper, with a pen she had bought years ago and never used because she was always afraid the words would not be good enough. She was <span class="gre-word" data-word="assiduous">assiduous</span> about it — she wrote it twelve times before she was satisfied, not because she was <span class="gre-word" data-word="fastidious">fastidious</span> about grammar, but because she wanted every word to be <span class="gre-word" data-word="felicitous">felicitous</span> — to fit so precisely that he would know she had meant it completely.</p>
+
+<p>She left it in the archive. In the correspondence repository. In a new box, tied with string. Addressed, in her careful archivist's hand, to E.</p>
+
+<p>She did not come to work the following Tuesday. She walked instead through the city in the rain — that same mist that had brought him through the door — and felt, for the first time in years, something <span class="gre-word" data-word="visceral">visceral</span> and alive move through her. It was not happiness. It was something older. It was <span class="gre-word" data-word="zeal">zeal</span> — the pure, <span class="gre-word" data-word="fervent">fervent</span> desire to be known.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · The Reply</span>
+
+<p>His reply arrived on Wednesday. It was three lines. <span class="gre-word" data-word="laconic">laconic</span>, precise, <span class="gre-word" data-word="lucid">lucid</span> as water. <em>"I have been writing this book to explain something I did not yet understand. I understand it now. The best letters are not the ones that say everything. They are the ones that make the other person realise they have been understood."</em></p>
+
+<p>She read it once. Then she put on her coat, which was <span class="gre-word" data-word="dishevelled">dishevelled</span> from a week on its peg, and walked back to the archive. He was already there. Standing in the doorway. <span class="gre-word" data-word="diffident">diffident</span> as always, apologetic about the rain he had tracked across her floor.</p>
+
+<p>She looked at him. He looked at her. Outside, the city went on without caring — <span class="gre-word" data-word="indifferent">indifferent</span>, <span class="gre-word" data-word="mundane">mundane</span>, entirely <span class="gre-word" data-word="oblivious">oblivious</span> to the fact that in this small room, something that had been <span class="gre-word" data-word="dormant">dormant</span> for a very long time had finally, quietly, opened its eyes.</p>
+
+<p>"I found the letters," she said.</p>
+
+<p>"I know," he said.</p>
+
+<p>And the rain continued, as it always had — <span class="gre-word" data-word="relentless">relentless</span>, generous, entirely without <span class="gre-word" data-word="malice">malice</span> — blessing everything it touched.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 8 · What Remains</span>
+
+<p>They catalogued the letters together — his mother's collection, and their own, which grew slowly and <span class="gre-word" data-word="assiduously">assiduously</span> over the months that followed. His book was published the following autumn. He dedicated it to an archivist. He did not use her name. He said she would know. She did. Some things, she had come to understand, did not need to be <span class="gre-word" data-word="loquacious">loquacious</span> to be <span class="gre-word" data-word="eloquent">eloquent</span>. Some things only needed to be true.</p>
+
+<p>She still worked in the archive. She still untied boxes with her careful hands. But the room smelled different now — or perhaps she simply noticed it differently — and on Tuesdays, the door opened early, and there was always, without <span class="gre-word" data-word="ostentation">ostentation</span> or ceremony, a cup of tea left on her desk before she arrived.</p>
+
+<p>Love, she had learned from other people's letters, did not announce itself. It did not make speeches. It arrived quietly, in the rain, dripping on your floor — and waited, with <span class="gre-word" data-word="tenacity">tenacity</span> and <span class="gre-word" data-word="equanimity">equanimity</span>, for you to let it in.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE word · full card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`,
+  cartographer: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · The Map That Should Not Exist</div>
+  <div class="chapter-title">The Cartographer's Dream</div>
+  <div class="chapter-sub">Click blue words for full GRE cards · Click grey dotted words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>The map was wrong. Not in the way that maps are usually wrong — a coastline misread, a mountain underestimated, a river that changes its mind. This map was wrong in a more <span class="gre-word" data-word="pernicious">pernicious</span> way: it showed places that did not yet exist, drawn with the <span class="gre-word" data-word="meticulous">meticulous</span> confidence of someone who had been there. Zara found it in her grandfather's study, rolled inside a copper tube sealed with black wax, on the morning of the day they buried him. She was not supposed to be in the study. She was not supposed to touch anything. She was <span class="gre-word" data-word="undaunted">undaunted</span> by either of these facts.</p>
+
+<p>Her grandfather had been a <span class="gre-word" data-word="sagacious">sagacious</span> man — a cartographer of the old school, trained in an era when maps were made by walking, not by <span class="any-word" data-word="satellite">satellite</span>. His maps were known for their <span class="gre-word" data-word="fastidious">fastidious</span> accuracy, their <span class="gre-word" data-word="lucid">lucid</span> notation, their refusal to guess where others would have <span class="gre-word" data-word="fabricated">fabricated</span>. He had mapped every <span class="gre-word" data-word="mundane">mundane</span> valley and <span class="gre-word" data-word="arcane">arcane</span> pass between the mountains for forty years. He had always said that a map is a promise — it tells you that someone has gone before, that the ground beneath your feet is real, that you are not alone in the wilderness.</p>
+
+<p>This map made no such promise. This map showed a city — <span class="gre-word" data-word="resplendent">resplendent</span>, <span class="gre-word" data-word="labyrinthine">labyrinthine</span> — at the centre of a desert that Zara knew, from years of studying his work, contained nothing but silence and stones. And at the bottom, in his <span class="gre-word" data-word="fastidious">fastidious</span> hand, a single annotation: <em>Do not go alone.</em></p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The Road That Breathes</span>
+
+<p>She went, of course, and she went alone — because the warning was <span class="gre-word" data-word="enigmatic">enigmatic</span> enough to be <span class="gre-word" data-word="propitious">propitious</span> rather than <span class="gre-word" data-word="ominous">ominous</span>, and because she had always been <span class="gre-word" data-word="audacious">audacious</span> in a way that her family called reckless and she called <span class="gre-word" data-word="tenacious">tenacious</span>. She followed the map as precisely as she could, through the northern <span class="any-word" data-word="plateau">plateau</span>, past the ruins of a village with no name on any other map, into the desert that turned golden at dusk and silver at dawn and was, in every other way, entirely <span class="gre-word" data-word="inscrutable">inscrutable</span>.</p>
+
+<p>On the third day she found the road. It was not on any map she had ever made or studied — not <span class="gre-word" data-word="circuitous">circuitous</span>, not rough, but smooth and <span class="gre-word" data-word="deliberate">deliberate</span> as a sentence, cutting straight through the red rock. It was <span class="gre-word" data-word="anomalous">anomalous</span> in a way that made her <span class="gre-word" data-word="perspicacious">perspicacious</span> mind work quickly — not built by erosion, not by wind, not by the <span class="gre-word" data-word="relentless">relentless</span> passage of animals. Built by hands. Old hands. Perhaps very old.</p>
+
+<p>She followed it, as the map said she would — as if the map knew her better than she knew herself.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · The City at the Edge of the Known World</span>
+
+<p>The city rose out of the desert with the <span class="gre-word" data-word="imperious">imperious</span> certainty of something that has never doubted its own existence. It was not <span class="gre-word" data-word="dormant">dormant</span> and it was not <span class="gre-word" data-word="desolate">desolate</span> — it was inhabited, quietly, by people who regarded Zara's arrival with neither surprise nor <span class="gre-word" data-word="ostentation">ostentation</span>. As if they had been expecting her. As if the map had told them too.</p>
+
+<p>The city's <span class="any-word" data-word="architecture">architecture</span> was <span class="gre-word" data-word="resplendent">resplendent</span> in a way that defied <span class="gre-word" data-word="mundane">mundane</span> description — towers that spiralled without logic, streets that <span class="gre-word" data-word="proliferated">proliferated</span> into one another like the chapters of a book that cannot decide where it ends. She felt <span class="gre-word" data-word="perturbed">perturbed</span> in the most <span class="gre-word" data-word="felicitous">felicitous</span> way — the disturbance of someone who has found, at last, what they did not know they were looking for.</p>
+
+<p>An old woman met her at the first gate. She was <span class="gre-word" data-word="taciturn">taciturn</span> but not unkind — she handed Zara a cup of something warm and said, in a voice worn <span class="gre-word" data-word="mellifluous">mellifluous</span> by decades of use: "Your grandfather sat in that same chair. Fifty years ago. He made the map before he left, so that someone would come after."</p>
+
+<p>"What is this place?" Zara asked.</p>
+
+<p>"It is the place that exists only on maps," the woman said. "It becomes real when someone believes in it enough to find it." She paused. "He believed. And now you do."</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The Language of Unmade Roads</span>
+
+<p>She stayed for seven days — though time in the city moved with the <span class="gre-word" data-word="capricious">capricious</span> indifference of a dream, and she was never entirely certain it was seven. She was shown the cartographers' library — a vast, <span class="gre-word" data-word="erudite">erudite</span> collection of maps drawn by those who had made the same journey. Each map was different. Each map was the same city. The city that is always there for the person who needs to find it.</p>
+
+<p>She learned that her grandfather had not simply visited. He had contributed — added three roads that had not existed before his arrival, roads that he had <span class="gre-word" data-word="assiduously">assiduously</span> mapped during his week there, roads that now appeared on every cartographer's version of the city. The city grew, the old woman told her, with every map that was made of it. It was <span class="gre-word" data-word="immutable">immutable</span> in its core but <span class="gre-word" data-word="malleable">malleable</span> at its edges — always becoming, never complete.</p>
+
+<p>Zara understood then that the annotation — <em>do not go alone</em> — was not a warning. It was an invitation. No one who came to this city was truly alone. They came accompanied by every cartographer who had come before, their roads laid beneath yours like a <span class="gre-word" data-word="palimpsest">palimpsest</span>, visible if you knew how to read the ground.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · What She Mapped</span>
+
+<p>On her last evening she sat at the table her grandfather had used and she drew. She was <span class="gre-word" data-word="meticulous">meticulous</span>, as he had taught her — not <span class="gre-word" data-word="garrulous">garrulous</span> in her notation, not <span class="gre-word" data-word="superfluous">superfluous</span> in her lines. She added to the city what she had found in it: a garden in the southern quarter where the <span class="gre-word" data-word="redolent">redolent</span> scent of something unnameable hung in the air like a held chord; a staircase that led up to a platform from which you could see, on a clear morning, the outline of a city that did not yet have a road leading to it; a small door, in an <span class="gre-word" data-word="obscure">obscure</span> alley, behind which someone had placed a book of unwritten maps.</p>
+
+<p>She sealed the map in a copper tube. She left it in the library, beside her grandfather's. Addressed, in her <span class="gre-word" data-word="fastidious">fastidious</span> hand, to whoever comes next.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · The Road Home</span>
+
+<p>The return journey was <span class="gre-word" data-word="arduous">arduous</span> and <span class="gre-word" data-word="solitary">solitary</span> — but she was neither <span class="gre-word" data-word="torpid">torpid</span> nor afraid. The desert was <span class="gre-word" data-word="placid">placid</span> in the early mornings, the sky so clear it seemed <span class="gre-word" data-word="lucid">lucid</span> with intention. She walked with the particular lightness of someone who has been given an answer to a question they did not know they were carrying.</p>
+
+<p>She thought about her grandfather — his <span class="gre-word" data-word="sagacity">sagacity</span>, his <span class="gre-word" data-word="tenacity">tenacity</span>, the <span class="gre-word" data-word="stoic">stoic</span> way he had kept this secret for fifty years, neither <span class="gre-word" data-word="loquacious">loquacious</span> nor entirely <span class="gre-word" data-word="reticent">reticent</span> about it — leaving just enough of a trail that she would follow it. She felt, walking back through the red rock in the golden morning, a <span class="gre-word" data-word="profound">profound</span> and <span class="gre-word" data-word="visceral">visceral</span> gratitude for his life — for the <span class="gre-word" data-word="zeal">zeal</span> with which he had mapped the world, and for the grace with which he had left one road for her to find herself.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · The Promise of Maps</span>
+
+<p>She published nothing about the city. She was <span class="gre-word" data-word="circumspect">circumspect</span> enough to know that some things become smaller when you try to prove them. She simply went back to her work — drawing roads, naming passes, measuring the <span class="gre-word" data-word="palpable">palpable</span> distances between here and there. But in every map she made, from that year forward, there was a small copper tube drawn in the lower corner — not labelled, not explained — an annotation understood only by those who have made their own journey into the <span class="gre-word" data-word="arcane">arcane</span> centre of a world that reveals itself only to those <span class="gre-word" data-word="audacious">audacious</span> enough to look.</p>
+
+<p>A map, she now understood, is not just a record of where you have been. It is a letter — written to the person who has not yet found the courage to go. <em>Someone has gone before. The ground is real. You are not alone.</em></p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE word · full card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`,
+  lasttrain: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · The 11:47 to Ashford</div>
+  <div class="chapter-title">The Last Train</div>
+  <div class="chapter-sub">Click blue words for full GRE cards · Click grey dotted words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>The 11:47 to Ashford carried seven passengers on the night it disappeared from every official record. Not the train — the train arrived on time, as trains do, indifferent to the suffering they carry. But one passenger arrived at Ashford in a condition so <span class="gre-word" data-word="anomalous">anomalous</span>, so <span class="gre-word" data-word="aberrant">aberrant</span> from the person who had boarded at Charing Cross, that the question of what had happened between stations became, for Detective Inspector Farida Osei, the most <span class="gre-word" data-word="elusive">elusive</span> and <span class="gre-word" data-word="pernicious">pernicious</span> puzzle of her career.</p>
+
+<p>The passenger's name was Victor Hale. He was fifty-three, <span class="gre-word" data-word="garrulous">garrulous</span> by all accounts — a <span class="any-word" data-word="solicitor">solicitor</span> who enjoyed the sound of his own opinions — and he arrived at Ashford in a state of perfect silence. Not sleeping. Not unconscious. Simply — absent. Present in the body, absent in every other sense. He could not say his name. He could not say what year it was. He sat in the station's waiting room with the <span class="gre-word" data-word="placid">placid</span> blankness of a man from whom something <span class="gre-word" data-word="immutable">immutable</span> had been removed.</p>
+
+<p>Farida was called in at two in the morning. She was <span class="gre-word" data-word="undaunted">undaunted</span> by the hour and deeply <span class="gre-word" data-word="skeptical">skeptical</span> of the word "impossible," which her colleagues were already using with <span class="gre-word" data-word="garrulous">garrulous</span> enthusiasm. Nothing was impossible. Things were simply not yet explained.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The Six Who Remain</span>
+
+<p>She interviewed the other six passengers the following morning. Each was <span class="gre-word" data-word="reticent">reticent</span> in a different and <span class="gre-word" data-word="telling">telling</span> way. The first — a young woman named Sera who worked in <span class="any-word" data-word="pharmaceuticals">pharmaceuticals</span> — was <span class="gre-word" data-word="composed">composed</span> to the point of being <span class="gre-word" data-word="impassive">impassive</span>. She answered every question with a <span class="gre-word" data-word="terse">terse</span> precision that Farida found either <span class="gre-word" data-word="suspicious">suspicious</span> or admirable, and had not yet decided which. The second — an elderly professor named Bhatt — was <span class="gre-word" data-word="voluble">voluble</span> in a way that said nothing. He talked about everything except the journey. When pressed, he became <span class="gre-word" data-word="evasive">evasive</span> in a manner so <span class="gre-word" data-word="practiced">practiced</span> it suggested long experience with being questioned about things he preferred not to explain.</p>
+
+<p>The third, fourth, and fifth passengers — a family of three who had been visiting a sister in London — corroborated one another's accounts with a precision so exact that Farida found it not <span class="gre-word" data-word="credible">credible</span> but <span class="gre-word" data-word="suspicious">suspicious</span>. Memory, in her experience, was <span class="gre-word" data-word="malleable">malleable</span> — people who had genuinely experienced the same event would remember it differently. Identical accounts were rehearsed accounts.</p>
+
+<p>The sixth passenger was a man who gave his name as Emil and his occupation as "retired," and who looked at Farida with a calm, <span class="gre-word" data-word="sardonic">sardonic</span> intelligence that told her immediately he was the most important person in the room.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · What Emil Knew</span>
+
+<p>"You are asking the wrong question," Emil said. He was <span class="gre-word" data-word="laconic">laconic</span> about it — not <span class="gre-word" data-word="condescending">condescending</span>, simply efficient, as a man is who has had occasion to say the right thing quickly. "You are asking what happened to Victor. The question is: what did Victor know that someone needed him to forget?"</p>
+
+<p>Farida regarded him with the <span class="gre-word" data-word="circumspect">circumspect</span> patience of someone who has learned, through <span class="gre-word" data-word="arduous">arduous</span> experience, that the most useful witnesses are rarely the most <span class="gre-word" data-word="forthcoming">forthcoming</span>. "And you know?" she said.</p>
+
+<p>"I know what I saw," he said. "I saw the young woman — Sera — speak to Victor for approximately four minutes in the dark between the last two stations. I could not hear the conversation. When she returned to her seat she was <span class="gre-word" data-word="composed">composed</span>. Victor did not speak again for the remainder of the journey. He simply sat — <span class="gre-word" data-word="torpid">torpid</span>, emptied — and by the time the lights came back on he was what you now see."</p>
+
+<p>"You waited until now to tell someone this?" she said.</p>
+
+<p>"I waited," he said, "until someone <span class="gre-word" data-word="perspicacious">perspicacious</span> enough to believe it asked the right question."</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The Pharmaceutical Question</span>
+
+<p>Sera, it emerged, was not simply <span class="gre-word" data-word="fastidious">fastidious</span> — she was brilliant. She had published seventeen papers on <span class="gre-word" data-word="empirical">empirical</span> neuropharmacology, three of which had been suppressed by the company that funded them because their findings were <span class="gre-word" data-word="incongruous">incongruous</span> with what the company wished to sell. Victor Hale had been the <span class="any-word" data-word="solicitor">solicitor</span> who had drawn up the <span class="any-word" data-word="injunction">injunction</span> against her. He had, in the most <span class="gre-word" data-word="nefarious">nefarious</span> sense, taken from her the work she had spent eight years creating.</p>
+
+<p>What she had given him in return — in four minutes, in the dark between stations — was something Farida could only describe, in her report, as a <span class="gre-word" data-word="pernicious">pernicious</span> and <span class="gre-word" data-word="clandestine">clandestine</span> pharmacological act. The compound she had used was not yet illegal — it was <span class="gre-word" data-word="inchoate">inchoate</span> in the law's understanding of it, existing in the gap between what was known and what had been defined. It caused no <span class="gre-word" data-word="palpable">palpable</span> physical harm. It simply removed, with <span class="gre-word" data-word="surgical">surgical</span> precision, the last eighteen months of a person's accessible memory.</p>
+
+<p>Victor Hale could not remember the injunction. He could not remember the case. He could not remember any of it.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · The Weight of What Cannot Be Proven</span>
+
+<p>Farida sat with the case for three weeks. She was <span class="gre-word" data-word="assiduous">assiduous</span> and she was <span class="gre-word" data-word="tenacious">tenacious</span> and she was, in the end, <span class="gre-word" data-word="stymied">stymied</span>. The compound left no <span class="gre-word" data-word="tangible">tangible</span> trace after seventy-two hours. Victor Hale could not corroborate a conversation he no longer knew had happened. Emil's testimony was <span class="gre-word" data-word="circumstantial">circumstantial</span>. Sera's <span class="gre-word" data-word="equivocal">equivocal</span> composure under questioning gave Farida nothing she could use in a <span class="any-word" data-word="courtroom">courtroom</span>.</p>
+
+<p>She knew. She could not prove. This, she had come to understand over twenty years in the profession, was the most <span class="gre-word" data-word="onerous">onerous</span> condition the law placed on those who served it. You could be entirely <span class="gre-word" data-word="resolute">resolute</span> in your certainty and entirely <span class="gre-word" data-word="impotent">impotent</span> in your action. The law required evidence. Certainty, however <span class="gre-word" data-word="visceral">visceral</span>, was not evidence.</p>
+
+<p>She filed her report. She marked the case open. She went home.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · What Sera Did Next</span>
+
+<p>Three months later, the suppressed papers were published — anonymously, through a channel so <span class="gre-word" data-word="clandestine">clandestine</span> that no legal instrument could reach it. Within a week, the pharmaceutical company's share price had <span class="gre-word" data-word="precipitated">precipitated</span> into the kind of <span class="gre-word" data-word="chaos">chaos</span> that only the truth can cause. The injunction collapsed. The research was validated by four independent institutions. The compound it described — the one Sera had spent eight years developing — began, in carefully controlled circumstances, to be used in memory therapy for patients who had lost years of their lives to disease.</p>
+
+<p>Victor Hale, by then, had recovered most of his memory. All of it, in fact — except those eighteen months. His <span class="any-word" data-word="solicitor">solicitor</span> friends told him he had been briefly involved in a pharmaceutical case. He had no <span class="gre-word" data-word="palpable">palpable</span> memory of it. He accepted this with the <span class="gre-word" data-word="equanimity">equanimity</span> of a man who has been given, without knowing it, a small mercy.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · The 11:47, Revisited</span>
+
+<p>Farida took the 11:47 to Ashford one last time, two years after the case. She sat in the same carriage. She watched the lights of the city recede into the dark. She thought about justice — its <span class="gre-word" data-word="elusive">elusive</span> nature, its <span class="gre-word" data-word="paradoxical">paradoxical</span> relationship with the law, the way it sometimes arrived not through <span class="gre-word" data-word="irrefutable">irrefutable</span> evidence and <span class="gre-word" data-word="cogent">cogent</span> argument but through the small, <span class="gre-word" data-word="audacious">audacious</span> acts of people who had decided that enough was enough.</p>
+
+<p>She was not <span class="gre-word" data-word="sanguine">sanguine</span> about what Sera had done. She was not prepared to call it right. But she understood, in the <span class="gre-word" data-word="placid">placid</span> dark between stations, that the world was not as <span class="gre-word" data-word="immutable">immutable</span> as it sometimes appeared — that the law was a map, and maps, as she had always known, could be redrawn.</p>
+
+<p>The train arrived at Ashford at 12:34. On time. As trains do. <span class="gre-word" data-word="indifferent">indifferent</span> to the weight of what they carry, and entirely unaware of how much of it, quietly, in the dark, changes.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE word · full card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`
+};
+
+const SIMPLE_WORDS_EXTRA = {
+  parchment:{pos:"noun",def:"Stiff material made from dried animal skin, used for writing before paper; here meaning old, yellowed paper."},
+  hover:{pos:"verb",def:"To remain suspended in one place in the air; to stay close without settling."},
+  trespass:{pos:"noun",def:"Entering someone's property or private space without permission; here used metaphorically for reading private letters."},
+  provenance:{pos:"noun",def:"The origin or source of something; in archiving, the documented history of where an item came from."},
+  repository:{pos:"noun",def:"A place where things are stored and kept safe; a storage centre or archive."},
+  satellite:{pos:"noun",def:"An object placed in orbit around Earth, used here to refer to GPS and satellite mapping technology."},
+  architecture:{pos:"noun",def:"The style and design of buildings; the art and science of designing structures."},
+  plateau:{pos:"noun",def:"A flat area of high ground; an elevated plain."},
+  solicitor:{pos:"noun",def:"A type of lawyer in the UK who advises clients, drafts documents, and can represent them in lower courts."},
+  pharmaceuticals:{pos:"noun",def:"Medicinal drugs; the industry that develops and manufactures medicine."},
+  injunction:{pos:"noun",def:"A legal order requiring someone to do or stop doing something; a court order preventing an action."},
+  courtroom:{pos:"noun",def:"The room in a law court where trials are held before a judge."},
+  shyness:{pos:"noun",def:"Nervousness or discomfort in social situations; self-consciousness around others."},
+  infatuation:{pos:"noun",def:"An intense but short-lived and often irrational passion for someone."},
+  archive:{pos:"noun",def:"A place where historical documents and records are kept and preserved."},
+  jury:{pos:"noun",def:"A group of people sworn to give a verdict in a legal trial."},
+  alibi:{pos:"noun",def:"Evidence that a person was somewhere else when a crime was committed."},
+  dismantled:{pos:"verb",def:"Systematically took apart or destroyed piece by piece."},
+  contradiction:{pos:"noun",def:"A statement or fact that is opposed to or inconsistent with another."},
+  evidence:{pos:"noun",def:"Facts or information indicating whether something is true; proof used in a legal case."},
+  foreman:{pos:"noun",def:"The leader of a jury who announces the verdict on behalf of the group."},
+  partner:{pos:"noun",def:"A person who shares in a business or professional relationship."},
+  partnership:{pos:"noun",def:"A business relationship shared between two or more people."},
+  colleagues:{pos:"noun",def:"People one works with professionally."},
+  neighbor:{pos:"noun",def:"A person who lives near or next door to another."},
+  prosecutor:{pos:"noun",def:"A lawyer who conducts the case against a defendant in a criminal court."},
+  railing:{pos:"noun",def:"A barrier made of rails used to prevent falls or define a space."},
+  corridor:{pos:"noun",def:"A long passage in a building from which doors lead into rooms."},
+  deliberated:{pos:"verb",def:"Engaged in careful consideration; discussed formally as a group."}
+};
+Object.assign(simpleW, SIMPLE_WORDS_EXTRA);
+
 const seen = new Set();
 let curIdx = 0;
+let curStory = null;
+let isDark = window.matchMedia('(prefers-color-scheme:dark)').matches;
+
+function setStoryTheme(story) {
+  const r = document.documentElement.style;
+  const c = isDark ? story.colorDark : story.color;
+  const bg = isDark ? story.colorBgDark : story.colorBg;
+  const bd = isDark ? story.colorBorderDark : story.colorBorder;
+  r.setProperty('--story-color', c);
+  r.setProperty('--story-bg', bg);
+  r.setProperty('--story-border', bd);
+  document.getElementById('logo-dot').style.background = c;
+  document.getElementById('prog-fill').style.background = c;
+}
+
+function renderStoryCards() {
+  const container = document.getElementById('story-cards');
+  container.innerHTML = STORIES.map(s => {
+    const c = isDark ? s.colorDark : s.color;
+    const bg = isDark ? s.colorBgDark : s.colorBg;
+    const bd = isDark ? s.colorBorderDark : s.colorBorder;
+    return `<div class="story-card" onclick="openStory('${s.id}')" style="border-color:${bd}">
+      <span class="sc-emoji">${s.emoji}</span>
+      <div class="sc-genre" style="color:${c}">${s.genre}</div>
+      <div class="sc-title">${s.title}</div>
+      <div class="sc-sub">${s.subtitle}</div>
+      <div class="sc-desc">${s.desc}</div>
+      <div class="sc-meta">
+        <span class="sc-tag">${s.chapters} chapters</span>
+        <span class="sc-tag">${s.wordCount}+ GRE words</span>
+        <button class="sc-read" style="background:${c};color:#fff;margin-left:auto" onclick="event.stopPropagation();openStory('${s.id}')">Read →</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openStory(id) {
+  const story = STORIES.find(s => s.id === id);
+  curStory = story;
+  setStoryTheme(story);
+  document.getElementById('view-picker').style.display = 'none';
+  document.getElementById('view-reading').style.display = 'block';
+  document.getElementById('story-content').innerHTML = STORY_HTML[id];
+  attachWordListeners();
+  window.scrollTo(0,0);
+}
+
+function showPicker() {
+  document.getElementById('view-picker').style.display = 'block';
+  document.getElementById('view-reading').style.display = 'none';
+  renderStoryCards();
+}
+
+function attachWordListeners() {
+  document.querySelectorAll('.gre-word').forEach(el => {
+    el.onclick = () => showGreWord(el.dataset.word);
+  });
+  document.querySelectorAll('.any-word').forEach(el => {
+    el.onclick = (e) => { e.stopPropagation(); showSimpleWord(el.dataset.word, el); };
+  });
+}
+
+function toggleProgress() {
+  document.getElementById('progress-panel').classList.toggle('open');
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'glossary') renderGlossary('');
+  if (name === 'stories') renderStoryCards();
+}
 
 function switchTabMob(name) {
-  document.querySelectorAll('.mob-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.mob-tab').forEach(b => b.classList.remove('active'));
   document.getElementById('mob-'+name).classList.add('active');
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById(name).classList.add('active');
-  if(name==='glossary') renderGlossary('');
-}
-function switchTab(name, btn) {
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById(name).classList.add('active');
-  btn.classList.add('active');
-  if(name==='glossary') renderGlossary('');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('dt-'+name).classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if (name === 'glossary') renderGlossary('');
+  if (name === 'stories') renderStoryCards();
 }
 
 function showGreWord(word) {
-  const idx = W.findIndex(w=>w.w===word);
-  if(idx===-1) return;
-  curIdx = idx;
-  seen.add(word);
+  const idx = W.findIndex(w => w.w === word);
+  if (idx === -1) return;
+  curIdx = idx; seen.add(word);
   renderPopup(idx);
   document.getElementById('overlay').classList.add('show');
   updateProgress();
@@ -863,9 +1167,9 @@ function showGreWord(word) {
 
 function renderPopup(idx) {
   const w = W[idx];
-  document.getElementById('pw-word').textContent = w.w.charAt(0).toUpperCase()+w.w.slice(1);
+  document.getElementById('pw-word').textContent = w.w.charAt(0).toUpperCase() + w.w.slice(1);
   document.getElementById('pw-pos').textContent = w.pos;
-  document.getElementById('pw-num').textContent = 'Word '+w.n+' of 333';
+  document.getElementById('pw-num').textContent = 'Word ' + w.n + ' of 333';
   document.getElementById('pw-chap').textContent = w.ch;
   document.getElementById('popup-body').innerHTML = `
     <div class="popup-row"><div class="popup-label">Root</div><div class="popup-val"><span class="root-pill">${w.root}</span></div></div>
@@ -876,64 +1180,74 @@ function renderPopup(idx) {
     <div class="popup-row"><div class="popup-label">Antonyms</div><div class="popup-val">${w.ant.map(a=>`<span class="tag">${a}</span>`).join('')}</div></div>
     <div class="popup-row"><div class="popup-label">Related</div><div class="popup-val">${w.rel.map(r=>`<span class="tag related">${r}</span>`).join('')}</div></div>
   `;
+  document.getElementById('popup-body').parentElement.scrollTop = 0;
+  document.querySelector('.word-popup').scrollTop = 0;
 }
 
 function navWord(d) {
-  curIdx = (curIdx+d+W.length)%W.length;
+  curIdx = (curIdx + d + W.length) % W.length;
   seen.add(W[curIdx].w);
   renderPopup(curIdx);
   updateProgress();
 }
 
-function closePopup(){document.getElementById('overlay').classList.remove('show');}
-function closeOverlay(e){if(e.target===document.getElementById('overlay'))closePopup();}
+function closePopup() { document.getElementById('overlay').classList.remove('show'); }
+function closeOverlay(e) { if (e.target === document.getElementById('overlay')) closePopup(); }
 
-function updateProgress(){
-  const n=seen.size;
-  document.getElementById('prog-fill').style.width=(n/333*100)+'%';
-  document.getElementById('prog-text').textContent=n+' / 333 seen';
+function updateProgress() {
+  const n = seen.size;
+  document.getElementById('prog-fill').style.width = (n / 333 * 100) + '%';
+  document.getElementById('prog-count').textContent = n + ' / 333';
 }
 
-function showSimpleWord(word,el){
-  const d=simpleW[word]; if(!d) return;
-  const p=document.getElementById('spop');
-  document.getElementById('sp-w').textContent=word;
-  document.getElementById('sp-p').textContent=d.pos;
-  document.getElementById('sp-d').textContent=d.def;
-  const r=el.getBoundingClientRect();
-  let top=r.bottom+window.scrollY+8, left=r.left+window.scrollX;
-  if(left+280>window.innerWidth) left=window.innerWidth-290;
-  p.style.top=top+'px'; p.style.left=left+'px';
+function showSimpleWord(word, el) {
+  const data = simpleW[word];
+  if (!data) return;
+  const p = document.getElementById('spop');
+  document.getElementById('sp-w').textContent = word;
+  document.getElementById('sp-p').textContent = data.pos;
+  document.getElementById('sp-d').textContent = data.def;
+  const r = el.getBoundingClientRect();
+  let top = r.bottom + window.scrollY + 8;
+  let left = r.left + window.scrollX;
+  if (left + 280 > window.innerWidth) left = window.innerWidth - 285;
+  p.style.top = top + 'px';
+  p.style.left = left + 'px';
   p.classList.add('show');
 }
 
-document.addEventListener('click',function(e){
-  if(!e.target.classList.contains('any-word')&&!e.target.classList.contains('gre-word'))
+document.addEventListener('click', e => {
+  if (!e.target.classList.contains('any-word') && !e.target.classList.contains('gre-word'))
     document.getElementById('spop').classList.remove('show');
 });
 
-function renderGlossary(f){
-  const fl=f.toLowerCase();
-  const filtered=W.filter(w=>w.w.includes(fl)||w.def.toLowerCase().includes(fl)||w.ch.toLowerCase().includes(fl));
-  const c=document.getElementById('glossary-list');
-  if(!filtered.length){c.innerHTML='<p style="color:var(--text3);font-size:14px;padding:20px 0">No words match.</p>';return;}
-  const byC={};
-  filtered.forEach(w=>{if(!byC[w.ch])byC[w.ch]=[];byC[w.ch].push(w);});
-  c.innerHTML=Object.entries(byC).map(([ch,words])=>`
+function renderGlossary(f) {
+  const fl = f.toLowerCase();
+  const filtered = W.filter(w => w.w.includes(fl) || w.def.toLowerCase().includes(fl) || w.ch.toLowerCase().includes(fl));
+  const container = document.getElementById('glossary-list');
+  if (!filtered.length) { container.innerHTML = '<p style="color:var(--text3);font-size:14px;padding:20px 0">No words match.</p>'; return; }
+  const byC = {};
+  filtered.forEach(w => { if (!byC[w.ch]) byC[w.ch] = []; byC[w.ch].push(w); });
+  container.innerHTML = Object.entries(byC).map(([ch, words]) => `
     <div class="glossary-section">
       <div class="section-title">${ch}</div>
-      ${words.map(w=>`
-        <div class="word-row" onclick="showGreWord('${w.w}')">
-          <div><div class="wr-word">${w.w.charAt(0).toUpperCase()+w.w.slice(1)}</div><div class="wr-pos">${w.pos}</div></div>
-          <div class="wr-def">${w.def}</div>
-          <div class="wr-arrow">→</div>
-        </div>
-      `).join('')}
+      ${words.map(w => `<div class="word-row" onclick="showGreWord('${w.w}')">
+        <div><div class="wr-word">${w.w.charAt(0).toUpperCase()+w.w.slice(1)}</div><div class="wr-pos">${w.pos}</div></div>
+        <div class="wr-def">${w.def}</div>
+        <div class="wr-arrow">→</div>
+      </div>`).join('')}
     </div>`).join('');
 }
 
-document.querySelectorAll('.gre-word').forEach(el=>el.addEventListener('click',()=>showGreWord(el.dataset.word)));
-document.querySelectorAll('.any-word').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();showSimpleWord(el.dataset.word,el);}));
+function filterGlossary(v) { renderGlossary(v); }
+
+window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', e => {
+  isDark = e.matches;
+  if (curStory) setStoryTheme(curStory);
+  renderStoryCards();
+});
+
+renderStoryCards();
 </script>
 </body>
 </html>
