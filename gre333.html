@@ -6,174 +6,218 @@
 <title>GRE 333 — Story Library</title>
 <style>
 :root{
-  --bg:#faf9f7;--surface:#fff;--surface2:#f4f3f0;--border:#e5e3de;
-  --text:#1a1a18;--text2:#5a5955;--text3:#9a9890;
-  --accent:#2563eb;--accent-bg:#eff6ff;--accent-border:#bfdbfe;
-  --amber-bg:#fffbeb;--amber-text:#92400e;--amber-border:#fde68a;
-  --radius:8px;
-  --story-color:#2563eb;--story-bg:#eff6ff;--story-border:#bfdbfe;
+  --bg:#f5f5f7;--surface:#ffffff;--surface2:#f5f5f7;--surface3:#e8e8ed;
+  --border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.12);
+  --text:#1d1d1f;--text2:#6e6e73;--text3:#aeaeb2;
+  --accent:#0071e3;--accent-bg:#e8f0fb;--accent-border:#b3d1f7;
+  --radius:12px;--radius-lg:18px;--radius-xl:22px;
+  --sc:#0071e3;--sc-bg:#e8f0fb;--sc-border:#b3d1f7;
+  --shadow:0 2px 8px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.06);
 }
-@media(prefers-color-scheme:dark){
-  :root{
-    --bg:#18181a;--surface:#232325;--surface2:#2c2c2f;--border:#38383c;
-    --text:#f0efe8;--text2:#a0a09a;--text3:#68686a;
-    --accent:#60a5fa;--accent-bg:#1e2a3a;--accent-border:#2a4a7f;
-    --amber-bg:#2a1f0a;--amber-text:#fbbf24;--amber-border:#78450a;
-  }
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1c1c1e;--surface:#2c2c2e;--surface2:#3a3a3c;--surface3:#48484a;
+  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
+  --text:#f5f5f7;--text2:#aeaeb2;--text3:#636366;
+  --accent:#2997ff;--accent-bg:#1a2a3d;--accent-border:#1e4a7a;
+  --shadow:0 2px 8px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.2);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.2);
+}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;}
+
+/* ── HEADER ── */
+.header{
+  background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:52px;position:sticky;top:0;z-index:100;
 }
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+@media(prefers-color-scheme:dark){.header{background:rgba(28,28,30,.85);}}
+.logo{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;letter-spacing:-.01em;}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--sc);transition:background .3s;}
+.hbg{width:36px;height:36px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;border-radius:10px;transition:background .15s;}
+.hbg:hover{background:var(--surface3);}
+.hbg span{display:block;width:17px;height:1.5px;background:var(--text2);border-radius:2px;}
 
-/* HEADER */
-.header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:200;}
-.logo{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;}
-.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--story-color);flex-shrink:0;transition:background .3s;}
-.hamburger{width:36px;height:36px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:var(--radius);}
-.hamburger:hover{background:var(--surface2);}
-.hamburger span{display:block;width:18px;height:1.5px;background:var(--text2);border-radius:2px;transition:all .2s;}
-
-/* SLIDE-DOWN PROGRESS PANEL */
-.progress-panel{
+/* ── PROGRESS DRAWER ── */
+.prog-drawer{
   background:var(--surface);border-bottom:1px solid var(--border);
-  padding:0 20px;overflow:hidden;max-height:0;transition:max-height .25s ease,padding .25s ease;
+  overflow:hidden;max-height:0;transition:max-height .28s cubic-bezier(.4,0,.2,1);
 }
-.progress-panel.open{max-height:80px;padding:12px 20px;}
-.prog-inner{display:flex;align-items:center;gap:12px;}
-.prog-label{font-size:12px;color:var(--text3);white-space:nowrap;}
-.prog-bar{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
-.prog-fill{height:100%;background:var(--story-color);border-radius:2px;width:0%;transition:width .4s,background .3s;}
-.prog-count{font-size:12px;color:var(--text3);white-space:nowrap;min-width:80px;text-align:right;}
+.prog-drawer.open{max-height:72px;}
+.prog-inner{padding:14px 20px;display:flex;align-items:center;gap:14px;}
+.prog-label{font-size:12px;color:var(--text2);font-weight:500;white-space:nowrap;}
+.prog-track{flex:1;height:4px;background:var(--surface3);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--sc);border-radius:4px;width:0%;transition:width .5s cubic-bezier(.4,0,.2,1),background .3s;}
+.prog-count{font-size:12px;color:var(--text3);font-weight:500;white-space:nowrap;min-width:68px;text-align:right;}
 
-/* TABS */
+/* ── TABS ── */
 .tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;}
-.tab-btn{padding:11px 20px;font-size:14px;cursor:pointer;border:none;background:none;color:var(--text2);border-bottom:2px solid transparent;font-family:inherit;transition:all .15s;white-space:nowrap;}
-.tab-btn.active{color:var(--story-color);border-bottom-color:var(--story-color);font-weight:500;}
+.tab-btn{padding:11px 18px;font-size:14px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--text2);border-bottom:2px solid transparent;font-family:inherit;transition:color .15s;letter-spacing:-.01em;}
+.tab-btn.active{color:var(--sc);border-bottom-color:var(--sc);}
+.mob-tabs{display:none;}
 
-/* MOBILE BOTTOM TABS */
-.mobile-tabs{display:none;}
-
-/* MAIN */
-.main{max-width:860px;margin:0 auto;padding:28px 20px;}
+/* ── MAIN ── */
+.main{max-width:900px;margin:0 auto;padding:28px 20px;}
 .panel{display:none;}.panel.active{display:block;}
 
-/* STORY PICKER */
-.picker-title{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;}
-.story-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
-.story-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:18px 18px 14px;cursor:pointer;transition:border-color .15s,transform .1s;}
-.story-card:hover{transform:translateY(-2px);}
-.sc-emoji{font-size:28px;margin-bottom:10px;display:block;}
-.sc-genre{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
-.sc-title{font-size:17px;font-weight:600;margin-bottom:4px;}
-.sc-sub{font-size:12px;color:var(--text3);margin-bottom:10px;}
-.sc-desc{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:12px;}
-.sc-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-.sc-tag{font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--text3);}
-.sc-read{font-size:12px;font-weight:500;padding:5px 12px;border-radius:var(--radius);border:none;cursor:pointer;font-family:inherit;}
+/* ── STORY PICKER ── */
+.picker-title{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:18px;}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.story-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:20px;cursor:pointer;transition:transform .18s cubic-bezier(.4,0,.2,1),box-shadow .18s,border-color .15s;
+  box-shadow:var(--shadow);
+}
+.story-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.story-card:active{transform:translateY(-1px);}
+.sc-emoji{font-size:30px;margin-bottom:12px;display:block;line-height:1;}
+.sc-genre{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px;transition:color .3s;}
+.sc-title{font-size:17px;font-weight:600;margin-bottom:3px;letter-spacing:-.02em;}
+.sc-sub{font-size:12px;color:var(--text3);margin-bottom:10px;font-weight:500;}
+.sc-desc{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:14px;}
+.sc-footer{display:flex;align-items:center;gap:8px;}
+.sc-tag{font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;border:1px solid var(--border2);color:var(--text3);}
+.sc-btn{font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;border:none;cursor:pointer;font-family:inherit;margin-left:auto;transition:opacity .15s;}
+.sc-btn:hover{opacity:.85;}
 
-/* READING VIEW */
-.back-btn{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer;margin-bottom:20px;border:none;background:none;font-family:inherit;padding:0;}
-.back-btn:hover{color:var(--text);}
-.chapter-header{margin-bottom:28px;}
-.chapter-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--story-color);margin-bottom:6px;transition:color .3s;}
-.chapter-title{font-size:26px;font-weight:600;margin-bottom:6px;}
-.chapter-sub{font-size:14px;color:var(--text2);}
-.chapter-divider{margin:36px 0 28px;border:none;border-top:2px solid var(--border);position:relative;}
-.chapter-divider-label{display:inline-block;background:var(--bg);padding:0 10px;position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);white-space:nowrap;}
-.story-body{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.9;color:var(--text);}
+/* ── READING VIEW ── */
+.back-btn{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:var(--sc);cursor:pointer;margin-bottom:24px;border:none;background:none;font-family:inherit;padding:0;letter-spacing:-.01em;}
+.back-btn:hover{opacity:.75;}
+.chapter-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--sc);margin-bottom:8px;transition:color .3s;}
+.chapter-title{font-size:28px;font-weight:700;margin-bottom:5px;letter-spacing:-.03em;line-height:1.15;}
+.chapter-sub{font-size:14px;color:var(--text2);margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.chapter-divider{margin:36px 0 28px;border:none;border-top:1px solid var(--border);position:relative;}
+.chapter-divider-label{display:inline-block;background:var(--bg);padding:0 10px;position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);white-space:nowrap;}
+.story-body{font-family:'Georgia','Times New Roman',serif;font-size:18px;line-height:1.9;color:var(--text);}
 .story-body p{margin-bottom:1.4em;}
-.gre-word{cursor:pointer;border-bottom:1px dashed;font-weight:500;border-radius:2px;padding:0 1px;color:var(--story-color);border-bottom-color:var(--story-border);}
-.gre-word:hover{background:var(--story-bg);}
-.any-word{color:var(--text2);cursor:pointer;border-bottom:1px dotted var(--border);border-radius:2px;padding:0 1px;}
-.any-word:hover{background:var(--surface2);color:var(--text);}
-.story-hint{font-size:12px;color:var(--text3);margin-top:24px;padding:12px 16px;background:var(--surface2);border-radius:var(--radius);display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.gre-word{cursor:pointer;border-bottom:1.5px dashed var(--sc-border);font-weight:600;padding:0 1px;border-radius:2px;color:var(--sc);transition:background .12s,color .3s;}
+.gre-word:hover{background:var(--sc-bg);}
+.any-word{color:var(--text2);cursor:pointer;border-bottom:1px dotted var(--border2);border-radius:2px;padding:0 1px;transition:background .12s;}
+.any-word:hover{background:var(--surface3);color:var(--text);}
+.story-hint{font-size:12px;color:var(--text3);margin-top:28px;padding:12px 16px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
 
-/* GLOSSARY */
-.glossary-search{width:100%;padding:10px 14px;font-size:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);font-family:inherit;margin-bottom:16px;outline:none;}
-.glossary-search:focus{border-color:var(--story-color);}
-.glossary-section{margin-bottom:24px;}
-.section-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
-.word-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;cursor:pointer;transition:border-color .15s,background .15s;display:grid;grid-template-columns:150px 1fr 20px;align-items:center;padding:12px 14px;gap:10px;}
-.word-row:hover{border-color:var(--story-border);background:var(--story-bg);}
-.wr-word{font-size:15px;font-weight:600;color:var(--story-color);}
-.wr-pos{font-size:11px;color:var(--text3);background:var(--surface2);padding:2px 7px;border-radius:20px;display:inline-block;margin-top:2px;}
-.wr-def{font-size:13px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.wr-arrow{font-size:13px;color:var(--text3);}
+/* ── GLOSSARY ── */
+.g-search{width:100%;padding:11px 15px;font-size:15px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--surface);color:var(--text);font-family:inherit;margin-bottom:18px;outline:none;transition:border-color .15s;box-shadow:var(--shadow);}
+.g-search:focus{border-color:var(--sc);}
+.g-section{margin-bottom:24px;}
+.g-section-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.word-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px;cursor:pointer;display:grid;grid-template-columns:160px 1fr 20px;align-items:center;padding:12px 16px;gap:12px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s,transform .1s;}
+.word-row:hover{border-color:var(--sc-border);box-shadow:var(--shadow-lg);transform:translateX(2px);}
+.wr-word{font-size:15px;font-weight:600;color:var(--sc);letter-spacing:-.01em;}
+.wr-pos{font-size:10px;color:var(--text3);background:var(--surface2);padding:2px 7px;border-radius:20px;display:inline-block;margin-top:3px;font-weight:600;letter-spacing:.03em;}
+.wr-def{font-size:13px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4;}
+.wr-arr{font-size:12px;color:var(--text3);}
 
-/* POPUP OVERLAY */
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;align-items:flex-end;justify-content:center;}
+/* ── POPUP OVERLAY ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:300;align-items:flex-end;justify-content:center;}
+@media(prefers-color-scheme:dark){.overlay{background:rgba(0,0,0,.7);}}
 .overlay.show{display:flex;}
-.word-popup{background:var(--surface);border-radius:20px 20px 0 0;border:1px solid var(--border);width:100%;max-width:600px;max-height:90vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0px);}
-.popup-header{padding:18px 20px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;border-radius:20px 20px 0 0;background:var(--story-bg);transition:background .3s;}
-.popup-word{font-size:26px;font-weight:700;margin-bottom:4px;color:var(--story-color);transition:color .3s;}
-.popup-meta{display:flex;align-items:center;gap:10px;}
-.popup-pos{font-size:12px;font-weight:500;background:var(--surface);border:1px solid var(--story-border);border-radius:20px;padding:2px 10px;color:var(--story-color);transition:all .3s;}
-.popup-num{font-size:13px;color:var(--text2);}
-.popup-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text2);}
-.popup-close:hover{background:var(--surface2);}
-.popup-row{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--border);}
-.popup-row:last-child{border-bottom:none;}
-.popup-label{padding:12px 14px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);background:var(--surface2);display:flex;align-items:flex-start;padding-top:14px;}
-.popup-val{padding:12px 14px;font-size:14px;color:var(--text);line-height:1.6;}
-.root-pill{display:inline-block;background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-border);border-radius:var(--radius);padding:3px 10px;font-size:13px;font-style:italic;}
-.hook-box{background:var(--surface2);border-left:3px solid var(--story-color);padding:10px 12px;font-style:italic;font-size:13px;color:var(--text2);border-radius:0 var(--radius) var(--radius) 0;transition:border-color .3s;}
-.example-text{font-family:Georgia,serif;font-size:14px;line-height:1.7;}
-.example-text em{font-style:normal;font-weight:600;color:var(--story-color);}
-.gre-note{display:inline-block;background:var(--amber-bg);color:var(--amber-text);border-radius:var(--radius);padding:6px 10px;font-size:13px;border:1px solid var(--amber-border);}
-.tag{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--text2);margin:2px 3px 2px 0;}
-.tag.related{border-color:var(--story-border);background:var(--story-bg);color:var(--story-color);}
-.popup-nav{display:flex;gap:8px;padding:14px 16px;border-top:1px solid var(--border);justify-content:space-between;align-items:center;padding-bottom:max(14px,env(safe-area-inset-bottom,14px));}
-.popup-nav-chapter{font-size:12px;color:var(--text3);}
-.nav-btns{display:flex;gap:8px;}
-.nav-btn{padding:7px 16px;font-size:13px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit;}
-.nav-btn:hover{background:var(--surface2);}
-.nav-btn.primary{color:#fff;border-color:var(--story-color);background:var(--story-color);}
 
-/* SIMPLE POPUP */
-.simple-popup{display:none;position:fixed;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;max-width:270px;z-index:400;box-shadow:0 4px 20px rgba(0,0,0,.12);}
+/* ── WORD CARD — macOS style ── */
+.word-popup{
+  background:var(--surface);border-radius:var(--radius-xl) var(--radius-xl) 0 0;
+  width:100%;max-width:620px;max-height:88vh;overflow-y:auto;
+  box-shadow:0 -4px 40px rgba(0,0,0,.18);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.popup-drag{width:36px;height:4px;background:var(--surface3);border-radius:4px;margin:12px auto 0;}
+.popup-header{padding:16px 22px 14px;border-bottom:1px solid var(--border);}
+.popup-word-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;}
+.popup-word{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--sc);transition:color .3s;}
+.popup-close{width:28px;height:28px;border-radius:50%;background:var(--surface3);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text2);font-weight:600;flex-shrink:0;margin-top:3px;transition:background .15s;}
+.popup-close:hover{background:var(--border2);}
+.popup-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.popup-pos{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;border:1px solid var(--sc-border);color:var(--sc);background:var(--sc-bg);letter-spacing:.03em;transition:all .3s;}
+.popup-num{font-size:12px;color:var(--text3);font-weight:500;}
+.popup-chapter{font-size:11px;color:var(--text3);font-weight:500;}
+
+/* ── CARD ROWS ── */
+.card-body{padding:4px 0 8px;}
+.card-row{display:flex;min-height:52px;border-bottom:1px solid var(--border);}
+.card-row:last-child{border-bottom:none;}
+.card-label{
+  width:110px;flex-shrink:0;padding:14px 16px;
+  font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--text3);display:flex;align-items:flex-start;padding-top:16px;
+  background:var(--surface2);border-right:1px solid var(--border);
+}
+.card-val{flex:1;padding:14px 16px;font-size:14px;color:var(--text);line-height:1.6;}
+
+/* ── CARD VALUE COMPONENTS ── */
+.root-pill{display:inline-block;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:4px 11px;font-size:13px;font-style:italic;color:var(--text2);}
+.hook-box{background:var(--sc-bg);border-left:3px solid var(--sc);padding:10px 14px;font-style:italic;font-size:13px;color:var(--text2);border-radius:0 8px 8px 0;transition:background .3s,border-color .3s;}
+.ex-text{font-family:Georgia,serif;font-size:14px;line-height:1.75;color:var(--text);}
+.ex-text em{font-style:normal;font-weight:700;color:var(--sc);transition:color .3s;}
+.gre-tip{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--text2);line-height:1.4;}
+.tag-group{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:12px;color:var(--text2);font-weight:500;}
+.tag.rel{color:var(--sc);border-color:var(--sc-border);background:var(--sc-bg);}
+
+/* ── POPUP NAV ── */
+.popup-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--border);padding-bottom:max(14px,env(safe-area-inset-bottom,14px));}
+.popup-nav-info{font-size:12px;color:var(--text3);}
+.nav-btns{display:flex;gap:8px;}
+.nav-btn{padding:7px 18px;font-size:13px;font-weight:600;border:1px solid var(--border2);border-radius:20px;background:var(--surface2);color:var(--text);cursor:pointer;font-family:inherit;transition:all .15s;letter-spacing:-.01em;}
+.nav-btn:hover{background:var(--surface3);}
+.nav-btn.p{background:var(--sc);color:#fff;border-color:var(--sc);}
+.nav-btn.p:hover{opacity:.88;}
+
+/* ── SIMPLE POPUP ── */
+.simple-popup{
+  display:none;position:fixed;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 16px;max-width:270px;z-index:400;
+  box-shadow:var(--shadow-lg);
+}
 .simple-popup.show{display:block;}
-.sp-word{font-size:15px;font-weight:600;color:var(--text);margin-bottom:2px;}
-.sp-pos{font-size:11px;color:var(--text3);margin-bottom:6px;}
+.sp-word{font-size:14px;font-weight:600;color:var(--text);margin-bottom:1px;letter-spacing:-.01em;}
+.sp-pos{font-size:10px;color:var(--text3);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
 .sp-def{font-size:13px;color:var(--text2);line-height:1.5;}
 
-/* MOBILE */
-@media(max-width:600px){
+/* ── MOBILE ── */
+@media(max-width:620px){
   .tabs{display:none;}
-  .header{padding:0 14px;height:48px;}
-  .mobile-tabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);z-index:150;padding-bottom:env(safe-area-inset-bottom,0px);}
-  .mob-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px 6px;gap:3px;border:none;background:none;cursor:pointer;font-family:inherit;color:var(--text3);min-height:52px;}
-  .mob-tab.active{color:var(--story-color);}
+  .header{padding:0 16px;}
+  .mob-tabs{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-top:1px solid var(--border);z-index:150;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media(prefers-color-scheme:dark){.mob-tabs{background:rgba(28,28,30,.92);}}
+  .mob-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px 6px;gap:3px;border:none;background:none;cursor:pointer;font-family:inherit;color:var(--text3);min-height:50px;transition:color .15s;}
+  .mob-tab.active{color:var(--sc);}
   .mob-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-  .mob-tab span{font-size:10px;font-weight:500;}
-  .main{padding:16px 14px 80px;}
-  .story-body{font-size:16px;line-height:1.8;}
-  .chapter-title{font-size:22px;}
-  .overlay{align-items:flex-end;}
-  .word-popup{border-radius:20px 20px 0 0;max-height:88vh;}
-  .popup-row{grid-template-columns:90px 1fr;}
-  .popup-label{font-size:10px;padding:10px 10px;padding-top:12px;}
-  .popup-val{padding:10px 12px;font-size:13px;}
+  .mob-tab span{font-size:10px;font-weight:600;letter-spacing:.02em;}
+  .main{padding:18px 16px 76px;}
+  .story-body{font-size:17px;line-height:1.85;}
+  .chapter-title{font-size:24px;}
+  .word-popup{border-radius:var(--radius-xl) var(--radius-xl) 0 0;max-height:92vh;}
+  .card-label{width:80px;padding:12px;font-size:9px;padding-top:14px;}
+  .card-val{padding:12px 14px;font-size:13px;}
   .popup-word{font-size:22px;}
   .word-row{grid-template-columns:1fr 20px;gap:6px;}
   .wr-def{display:none;}
-  .story-cards{grid-template-columns:1fr;}
+  .story-grid{grid-template-columns:1fr;}
   .chapter-divider-label{white-space:normal;text-align:center;width:80%;left:10%;transform:none;}
-  .progress-panel.open{padding:10px 14px;}
 }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="logo"><div class="logo-dot" id="logo-dot"></div>GRE 333 Story</div>
-  <button class="hamburger" onclick="toggleProgress()" aria-label="Toggle progress">
+  <div class="logo"><div class="logo-dot" id="logo-dot"></div>GRE 333</div>
+  <button class="hbg" onclick="toggleDrawer()" aria-label="Progress">
     <span></span><span></span><span></span>
   </button>
 </div>
 
-<div class="progress-panel" id="progress-panel">
+<div class="prog-drawer" id="prog-drawer">
   <div class="prog-inner">
     <div class="prog-label">Words seen</div>
-    <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
     <div class="prog-count" id="prog-count">0 / 333</div>
   </div>
 </div>
@@ -183,7 +227,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   <button class="tab-btn" id="dt-glossary" onclick="switchTab('glossary',this)">Glossary (333 words)</button>
 </div>
 
-<div class="mobile-tabs">
+<div class="mob-tabs">
   <button class="mob-tab active" id="mob-stories" onclick="switchTabMob('stories')">
     <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
     <span>Stories</span>
@@ -195,52 +239,47 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 </div>
 
 <div class="main">
-
-  <!-- STORIES PANEL -->
   <div id="panel-stories" class="panel active">
-
-    <!-- STORY PICKER (default view) -->
     <div id="view-picker">
       <div class="picker-title">Choose a story</div>
-      <div class="story-cards" id="story-cards"></div>
+      <div class="story-grid" id="story-grid"></div>
     </div>
-
-    <!-- READING VIEW (hidden until story chosen) -->
     <div id="view-reading" style="display:none">
-      <button class="back-btn" onclick="showPicker()">← All stories</button>
+      <button class="back-btn" onclick="showPicker()">‹ All Stories</button>
       <div id="story-content"></div>
     </div>
-
   </div>
-
-  <!-- GLOSSARY PANEL -->
   <div id="panel-glossary" class="panel">
-    <input class="glossary-search" placeholder="Search 333 words..." oninput="filterGlossary(this.value)">
+    <input class="g-search" placeholder="Search 333 words..." oninput="filterGlossary(this.value)">
     <div id="glossary-list"></div>
   </div>
-
 </div>
 
-<!-- FULL WORD POPUP -->
 <div class="overlay" id="overlay" onclick="closeOverlay(event)">
-  <div class="word-popup">
+  <div class="word-popup" id="word-popup">
+    <div class="popup-drag"></div>
     <div class="popup-header">
-      <button class="popup-close" onclick="closePopup()">✕</button>
-      <div class="popup-word" id="pw-word"></div>
-      <div class="popup-meta"><span class="popup-pos" id="pw-pos"></span><span class="popup-num" id="pw-num"></span></div>
+      <div class="popup-word-row">
+        <div class="popup-word" id="pw-word"></div>
+        <button class="popup-close" onclick="closePopup()">✕</button>
+      </div>
+      <div class="popup-badges">
+        <span class="popup-pos" id="pw-pos"></span>
+        <span class="popup-num" id="pw-num"></span>
+        <span class="popup-chapter" id="pw-chap"></span>
+      </div>
     </div>
-    <div id="popup-body"></div>
+    <div class="card-body" id="card-body"></div>
     <div class="popup-nav">
-      <span class="popup-nav-chapter" id="pw-chap"></span>
+      <div class="popup-nav-info" id="pw-nav-info"></div>
       <div class="nav-btns">
         <button class="nav-btn" onclick="navWord(-1)">← Prev</button>
-        <button class="nav-btn primary" onclick="navWord(1)">Next →</button>
+        <button class="nav-btn p" onclick="navWord(1)">Next →</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- SIMPLE WORD POPUP -->
 <div class="simple-popup" id="spop">
   <div class="sp-word" id="sp-w"></div>
   <div class="sp-pos" id="sp-p"></div>
@@ -585,6 +624,7 @@ const W = [
 ];
 
 
+
 const simpleW = {
   jury:{pos:"noun",def:"A group of people sworn to give a verdict in a legal trial based on the evidence."},
   dismantled:{pos:"verb",def:"Systematically took apart or destroyed piece by piece."},
@@ -604,11 +644,20 @@ const simpleW = {
 };
 
 
-const STORIES = [
-  {id:"verdict",title:"The Verdict",subtitle:"A legal thriller",genre:"Legal Thriller",emoji:"⚖️",color:"#2563eb",colorBg:"#eff6ff",colorBorder:"#bfdbfe",colorDark:"#60a5fa",colorBgDark:"#1e2a3a",colorBorderDark:"#2a4a7f",desc:"An innocent man. A brilliant detective. A city that has already decided guilt. Seven chapters of courtroom tension where every blue word is a GRE weapon.",chapters:15,wordCount:333},
-  {id:"rain",title:"Letters in the Rain",subtitle:"A love story",genre:"Love & Longing",emoji:"🌧️",color:"#be185d",colorBg:"#fdf2f8",colorBorder:"#fbcfe8",colorDark:"#f472b6",colorBgDark:"#2d1a24",colorBorderDark:"#9d174d",desc:"She catalogued other people's love letters for a living — and kept none of her own. Until a rain-soaked stranger walked through the archive door.",chapters:8,wordCount:60},
-  {id:"cartographer",title:"The Cartographer's Dream",subtitle:"A fantasy adventure",genre:"Fantasy & Adventure",emoji:"🗺️",color:"#b45309",colorBg:"#fffbeb",colorBorder:"#fde68a",colorDark:"#fbbf24",colorBgDark:"#2a1f0a",colorBorderDark:"#78450a",desc:"The map showed a city that had not yet been built — and a note in her grandfather's hand: Do not go alone. She went anyway.",chapters:7,wordCount:55},
-  {id:"lasttrain",title:"The Last Train",subtitle:"A mystery thriller",genre:"Mystery & Thriller",emoji:"🚂",color:"#6d28d9",colorBg:"#f5f3ff",colorBorder:"#ddd6fe",colorDark:"#a78bfa",colorBgDark:"#1e1a2e",colorBorderDark:"#4c1d95",desc:"The 11:47 to Ashford carried seven passengers. By morning, one of them had forgotten the last eighteen months of his life.",chapters:7,wordCount:55}
+
+const STORY_META = [
+  {id:"verdict",title:"The Verdict",sub:"Legal Thriller",genre:"Legal Thriller",emoji:"⚖️",c:"#0071e3",cb:"#e8f0fb",cd:"#2997ff",cdb:"#1a2a3d",desc:"An innocent man. A city that has already decided guilt. Fifteen chapters of courtroom tension.",ch:15,wc:333},
+  {id:"rain",title:"Letters in the Rain",sub:"Love & Longing",genre:"Love & Longing",emoji:"🌧️",c:"#c026d3",cb:"#fdf4ff",cd:"#e879f9",cdb:"#2d1a30",desc:"She catalogued other people's love letters. Until a rain-soaked stranger walked through the archive door.",ch:8,wc:60},
+  {id:"cartographer",title:"The Cartographer's Dream",sub:"Fantasy Adventure",genre:"Fantasy & Adventure",emoji:"🗺️",c:"#d97706",cb:"#fffbeb",cd:"#fbbf24",cdb:"#2a1f0a",desc:"The map showed a city that had not yet been built — and her grandfather's note: Do not go alone.",ch:7,wc:55},
+  {id:"lasttrain",title:"The Last Train",sub:"Mystery Thriller",genre:"Mystery Thriller",emoji:"🚂",c:"#7c3aed",cb:"#f5f3ff",cd:"#a78bfa",cdb:"#1e1a2e",desc:"The 11:47 to Ashford. Seven passengers. By morning, one had forgotten eighteen months of his life.",ch:7,wc:55},
+  {id:"prayers",title:"The Space Between Prayers",sub:"Love vs Class vs Faith",genre:"Love & Faith",emoji:"🕌",c:"#b45309",cb:"#fffbeb",cd:"#f59e0b",cdb:"#271b05",desc:"A middle-class boy. A wealthy girl. A father who wants proof. A belief that patience is the most resolute form of faith.",ch:8,wc:60},
+  {id:"coaching",title:"The Coaching Centre, Room 4",sub:"Unspoken Love",genre:"Quiet Romance",emoji:"📓",c:"#0d9488",cb:"#f0fdfa",cd:"#2dd4bf",cdb:"#0a2520",desc:"Three rows back. Every Tuesday and Thursday. He never spoke. She never knew. The train left before he found the words.",ch:7,wc:55},
+  {id:"stolen",title:"The Stolen Proof",sub:"Betrayal & Science",genre:"Drama & Justice",emoji:"🔬",c:"#1d4ed8",cb:"#eff6ff",cd:"#60a5fa",cdb:"#0f1f3a",desc:"Fourteen years of research. One illness. A friend who published it as his own. The truth needed someone willing to look.",ch:7,wc:55},
+  {id:"dream",title:"The Dreamer's Cartography",sub:"Dream Inside Dream",genre:"Philosophical Fiction",emoji:"🌀",c:"#4f46e5",cb:"#eef2ff",cd:"#818cf8",cdb:"#1a1a3a",desc:"She slept for eleven days. Inside each dream was another. The deepest layer felt most real.",ch:7,wc:55},
+  {id:"tide",title:"The Tide Remembers",sub:"Historical Fiction",genre:"Historical — Bengal 1905",emoji:"🌊",c:"#059669",cb:"#ecfdf5",cd:"#34d399",cdb:"#052e1a",desc:"A woman who taught herself to read in secret. Letters from a freedom fighter. A movement she was never supposed to know.",ch:6,wc:55},
+  {id:"inheritance",title:"The Inheritance",sub:"Family & Forgiveness",genre:"Family Drama",emoji:"🌿",c:"#166534",cb:"#f0fdf4",cd:"#4ade80",cdb:"#052e16",desc:"Her mother left behind thirty years of payments to a stranger. The stranger had her mother's eyes.",ch:6,wc:55},
+  {id:"philosopher",title:"The Last Philosopher",sub:"Sci-Fi & AI",genre:"Sci-Fi Philosophy",emoji:"🤖",c:"#64748b",cb:"#f8fafc",cd:"#94a3b8",cdb:"#1a1f2a",desc:"2047. A philosopher. An AI granted personhood. One question: does consciousness require suffering?",ch:5,wc:50},
+  {id:"peaks",title:"The Silence Between Peaks",sub:"Survival & Grief",genre:"Survival & Loss",emoji:"🏔️",c:"#991b1b",cb:"#fff1f2",cd:"#f87171",cdb:"#2a0a0a",desc:"Two brothers. One mountain. Seven years later, the survivor is still writing what happened.",ch:7,wc:55}
 ];
 
 const STORY_HTML = {
@@ -1032,108 +1081,737 @@ const STORY_HTML = {
   <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE word · full card</div>
   <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
 </div>
+`,
+  prayers: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · Campus, October</div>
+  <div class="chapter-title">The Space Between Prayers</div>
+  <div class="chapter-sub">Tap blue words for GRE cards · Tap grey words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>Rayan had always believed that patience was not weakness — it was the most <span class="gre-word" data-word="resolute">resolute</span> form of faith. He had grown up watching his father pray five times a day without missing once in thirty years, and he understood, in the marrow of his bones, that some things could not be rushed. He was twenty-two, studying electrical engineering at a university where most students wore their ambition loudly. Rayan wore his quietly. He was <span class="gre-word" data-word="reticent">reticent</span> by nature — not shy, but <span class="gre-word" data-word="circumspect">circumspect</span>, the way a person is when they have learned that words, once released, cannot be called back.</p>
+
+<p>He met Zara on a Thursday in October, in the university library, when she sat across from him and opened a book on Islamic architecture — which was, of all things, the precise subject of the paper he had been struggling to write for three weeks. She was <span class="gre-word" data-word="loquacious">loquacious</span> in the way of people who have never needed to earn the right to speak — she simply spoke, and the room rearranged itself around her voice. She was from a family whose name appeared on the university's donor wall. She was, in every visible way, entirely out of his world.</p>
+
+<p>She borrowed his pen. She gave it back with a smile that was entirely <span class="gre-word" data-word="candid">candid</span> — no calculation in it, no awareness of the effect. That was the moment. Not the smile itself, but its absolute honesty. Rayan looked down at his paper and understood, with a <span class="gre-word" data-word="palpable">palpable</span> certainty that settled in his chest like something solid, that he was in serious trouble.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · What Grew in the Margins</span>
+
+<p>They began meeting in the library. Then at the campus café. Then on long walks around the lake that nobody walked around except couples and people who needed to think. Their conversations were <span class="gre-word" data-word="felicitous">felicitous</span> in the truest sense — every subject led naturally to the next, every silence was comfortable rather than <span class="gre-word" data-word="awkward">awkward</span>. Zara was <span class="gre-word" data-word="erudite">erudite</span> and <span class="gre-word" data-word="perspicacious">perspicacious</span> and entirely unbothered by convention.</p>
+
+<p>She asked him once, on one of those walks, why he prayed. Not mockingly — genuinely. She was looking at the lake when she asked, which made it easier to answer honestly. He told her that prayer, for him, was not about asking for things. It was about <span class="gre-word" data-word="equanimity">equanimity</span> — a daily practice of remembering that he was small, that the world was large, and that most of his anxieties were <span class="gre-word" data-word="ephemeral">ephemeral</span> in the face of what actually mattered.</p>
+
+<p>She was quiet for a long time after that. Then she said: "I think I have been looking for that word my whole life." She meant equanimity. He understood she meant more than the word.</p>
+
+<p>What grew between them in those months was <span class="gre-word" data-word="fervent">fervent</span> and <span class="gre-word" data-word="tenacious">tenacious</span> — the kind of feeling that does not ask permission. And yet Rayan moved carefully, because he was a man who understood that <span class="gre-word" data-word="impetuous">impetuous</span> decisions made in warmth often had to be lived with in cold. He was not afraid of commitment. He was afraid of beginning something he could not finish with integrity.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · The Father's Condition</span>
+
+<p>Zara told her father in December. He listened without expression — a <span class="gre-word" data-word="stoic">stoic</span> man who had built his wealth through <span class="gre-word" data-word="assiduous">assiduous</span> work and who measured the world accordingly. When she finished, he said three things. First: he was not opposed on principle. Second: a man who could not provide was a risk, not a partner. Third: let the boy come back with a job and they would talk.</p>
+
+<p>Zara reported this to Rayan with the careful neutrality of someone trying not to influence the verdict. Rayan sat with it for three days. He was not angry at the father — he found the condition, in its own way, <span class="gre-word" data-word="pragmatic">pragmatic</span>. What made him <span class="gre-word" data-word="melancholy">melancholy</span> was something more <span class="gre-word" data-word="nebulous">nebulous</span>: the sense that he was being asked to prove himself in a currency that had nothing to do with who he was.</p>
+
+<p>"It is not about you," Zara said. "He just needs to see something <span class="gre-word" data-word="tangible">tangible</span>."</p>
+
+<p>"I know," Rayan said. And then, more quietly: "That is the problem."</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The Space Where They Argued</span>
+
+<p>The arguments began in spring, when the pressure of final exams met the pressure of an unanswered condition. They were not <span class="gre-word" data-word="acrimonious">acrimonious</span> arguments — they were worse than that. They were the quiet, <span class="gre-word" data-word="pernicious">pernicious</span> kind, the kind where both people say reasonable things and yet leave feeling diminished.</p>
+
+<p>Zara wanted him to apply immediately — to any firm, any city, any role that would satisfy the condition. Rayan <span class="gre-word" data-word="vacillated">vacillated</span>. He had been offered a research scholarship — unpaid for two years, then a stipend. It was exactly what he wanted. It was entirely <span class="gre-word" data-word="incongruous">incongruous</span> with what her father had asked for.</p>
+
+<p>"You are choosing your principles over us," she said one evening.</p>
+
+<p>"I am choosing not to begin our life with a <span class="gre-word" data-word="duplicitous">duplicitous</span> act," he said. "If I take a job I do not want simply to pass a test, what does that say about who I will be as a husband?"</p>
+
+<p>She had no answer. He had no answer either. They sat in the silence of two people who love each other and cannot find the bridge between their truths.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · The Scholarship, the Letter, the Departure</span>
+
+<p>He accepted the scholarship. He did not tell her immediately — he spent a week in a state of profound <span class="gre-word" data-word="perturbation">perturbation</span>, praying more than usual, sleeping less. When he finally told her, over the phone, her silence lasted so long he thought the call had dropped.</p>
+
+<p>"So that is your answer," she said.</p>
+
+<p>"It is not an answer," he said. "It is a beginning. I will come back in two years with something real. Not just a salary — a life I can be <span class="gre-word" data-word="resolute">resolute</span> about."</p>
+
+<p>"Two years is a long time, Rayan."</p>
+
+<p>"I know. But I cannot be <span class="gre-word" data-word="magnanimous">magnanimous</span> with something that is not mine to give yet. I cannot promise a future that belongs to someone else's timeline."</p>
+
+<p>He left in June. At the airport, he did not ask her to wait — he thought it would be <span class="gre-word" data-word="unconscionable">unconscionable</span> to bind her to an uncertainty. He simply held her hands for a moment, memorised the exact quality of the light on her face, and walked through the gate.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · The Two Years</span>
+
+<p>The research was <span class="gre-word" data-word="arduous">arduous</span> and <span class="gre-word" data-word="meticulous">meticulous</span> and deeply satisfying in the way that only work you have chosen entirely freely can be. He prayed. He worked. He thought about her with the quiet, <span class="gre-word" data-word="persistent">persistent</span> ache of someone who has chosen not to look at a wound so it can heal properly.</p>
+
+<p>They did not speak. This was his choice. He believed that if he called her, he would ask her to wait — and asking her to wait was asking her to put her life on hold for a promise he could not yet keep. It was more <span class="gre-word" data-word="prudent">prudent</span> to say nothing and return with something worth saying.</p>
+
+<p>She, for her part, went on with her life. This is what people do. She worked. She laughed. She dated once, briefly, a man who was everything her father approved of, and ended it after three months because he had no curiosity — he had already decided what everything meant. She thought about Rayan more than she intended to. She was not <span class="gre-word" data-word="sanguine">sanguine</span> about what this meant.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · The Return</span>
+
+<p>He came back in August, two years and one month after he had left. He had a position — a real one, with a university, doing exactly the work he had always wanted to do. He had a letter. He stood outside her door with it for eleven minutes before ringing the bell.</p>
+
+<p>She opened the door. She looked at him. Something <span class="gre-word" data-word="visceral">visceral</span> moved across her face — not surprise, not relief, but the particular expression of someone whose patience has finally been given a reason.</p>
+
+<p>"You came back," she said.</p>
+
+<p>"I told you I would."</p>
+
+<p>"You did not tell me when."</p>
+
+<p>"I know." He held out the letter. "I brought something <span class="gre-word" data-word="tangible">tangible</span>."</p>
+
+<p>She took it. She read it. When she looked up, her eyes were bright in the way eyes are when a person has been trying not to feel something for a long time and has finally stopped trying.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 8 · What the Father Said</span>
+
+<p>Her father received them in his study. He read the offer letter with the <span class="gre-word" data-word="fastidious">fastidious</span> attention of a man who has spent his life reading contracts. He looked at Rayan for a long time — the kind of look that is not <span class="gre-word" data-word="imperious">imperious</span> but is measuring nonetheless.</p>
+
+<p>"You waited," the father said finally. Not a question.</p>
+
+<p>"I had to earn the right to come back," Rayan said. "I could not ask for your daughter's hand with nothing but <span class="gre-word" data-word="fervent">fervent</span> feeling. That would have been <span class="gre-word" data-word="impetuous">impetuous</span>."</p>
+
+<p>The father looked at him for another long moment. Then, with the quiet dignity of a man who has just been shown something he had not expected, he nodded.</p>
+
+<p>Zara, standing in the doorway, said nothing. Some moments are too <span class="gre-word" data-word="poignant">poignant</span> to punctuate with words. She simply stood there, in the light of the room where her father had always made his decisions, and felt, for the first time in two years, that the space between them had finally closed.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`,
+  coaching: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · Room 4, Tuesday</div>
+  <div class="chapter-title">The Coaching Centre, Room 4</div>
+  <div class="chapter-sub">Tap blue words for GRE cards · Tap grey words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>He sat in the third row from the back, left side, beside the window that looked out onto the street where the rickshaw pullers rested in the afternoon shade. He had chosen this seat not for the view but because from here he could see the door — and the door was where she entered, every Tuesday and Thursday, at four minutes past five, never on time, never too late, as if punctuality were a thing she had privately redefined to suit herself.</p>
+
+<p>Her name was Meher. He knew this because the teacher called the roll. He had never said her name aloud. He was <span class="gre-word" data-word="diffident">diffident</span> in the particular way of boys who have strong feelings and no language for them — he could solve differential equations in his head but could not look directly at her without his thoughts becoming <span class="gre-word" data-word="nebulous">nebulous</span> and unhelpful. So he did not look directly. He looked sideways, the way you look at the sun.</p>
+
+<p>She laughed easily. This was what he noticed first. Not her face — he could barely see her face from the third row — but the quality of her laugh, which was <span class="gre-word" data-word="mellifluous">mellifluous</span> and entirely unself-conscious, the laugh of someone who has never worried about whether laughing was appropriate. She had friends on all sides of her. She borrowed pens and returned them. She asked questions without embarrassment. She was, in every visible way, the opposite of him.</p>
+
+<p>He wrote nothing about her. He was afraid that writing it down would make it real in a way he could not manage.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · What Was Never Said</span>
+
+<p>Six months. Every Tuesday and Thursday. He learned the rhythm of her presence the way you learn a city — not by studying a map but by walking it until it becomes instinct. He knew she always opened her notebook to a fresh page even for revision. He knew she chewed the end of her pen when the teacher said something interesting. He knew she had a small scar above her left eyebrow that she touched sometimes when she was thinking.</p>
+
+<p>He had opportunities. He knew this, even then. The day she dropped her notes outside the classroom and he picked them up and handed them back — she said thank you and their eyes met for exactly the right amount of time, and he said you are welcome and that was the whole of it. The right word, in that moment, would have been anything other than <span class="gre-word" data-word="reticent">reticent</span> silence. He did not find it.</p>
+
+<p>The admission results came in April. His name was on the list for the country's top university. Hers was not. He felt the news not as triumph but as a sudden, <span class="gre-word" data-word="palpable">palpable</span> narrowing — as if a door had appeared and swung shut in the same moment.</p>
+
+<p>The last day of coaching was a Thursday. He arrived early, which he had never done before, and sat in his usual seat and waited. She came in at four minutes past five. She sat down. The class happened around him like weather. At the end, he stood and gathered his things and walked toward the door, and she was talking to a friend, and he passed within two feet of her, and said nothing, and went home.</p>
+
+<p>He stood outside his house for a long time before going in. The evening was <span class="gre-word" data-word="placid">placid</span> and entirely indifferent to what had just not happened.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · The Search</span>
+
+<p>University was vast and excellent and utterly <span class="gre-word" data-word="elusive">elusive</span> as a cure. He threw himself into his studies with the <span class="gre-word" data-word="assiduous">assiduous</span> dedication of someone who needs his mind to be fully occupied at all times. It mostly worked. It never entirely worked.</p>
+
+<p>He searched for her. This is what people do, now, when they have lost someone they never had. He searched every platform for her name, tried every spelling he could imagine, looked through the profiles of everyone they might both have known. Nothing. She had either no account or a name he could not guess or the particular privacy of someone who does not wish to be found.</p>
+
+<p>He asked a mutual acquaintance once, as casually as he could manage. The acquaintance said she thought Meher had moved to another city — family reasons — but she was not sure. This was the whole of the information available to him. It was <span class="gre-word" data-word="insufficient">insufficient</span>. He accepted it, because he had no alternative.</p>
+
+<p>Time passed. This is not a metaphor — time simply passed, in the <span class="gre-word" data-word="relentless">relentless</span>, indifferent way it always does, carrying everything forward whether you are ready or not.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The Shape of an Absence</span>
+
+<p>He dated. This should be said plainly, without drama. He was a decent man, reasonably handsome, increasingly successful in his field. Women found him interesting. He found them interesting in return. He was not <span class="gre-word" data-word="indifferent">indifferent</span> to their kindness. But there was a particular quality of <span class="gre-word" data-word="equanimity">equanimity</span> that he was looking for — a kind of ease-in-the-world that he associated, perhaps unfairly, with a laugh he had heard for six months from three rows away — and he could not find it, or could not recognize it when it was present.</p>
+
+<p>He knew, in the clear-eyed way of someone who has had years to think about something, that he had turned a real person into a <span class="gre-word" data-word="nebulous">nebulous</span> ideal. He knew that the Meher he had memorised and carried was not the actual Meher, who was a full human being with flaws and bad days and opinions he might have found <span class="gre-word" data-word="incongruous">incongruous</span> with his own. He knew all of this. It did not particularly help.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · The Engagement</span>
+
+<p>His parents introduced him to a woman named Sadia in the winter of his twenty-eighth year. She was <span class="gre-word" data-word="affable">affable</span> and <span class="gre-word" data-word="candid">candid</span> and genuinely kind, and she had the excellent quality of not pretending to be something she was not. They met four times. She told him, on the third meeting, that she had been hurt before and was not interested in anyone who was not fully present. He respected this enormously. On the fourth meeting, he said yes.</p>
+
+<p>He said yes because silence has an expiry date. He said yes because Sadia deserved a whole person and he had decided, at some point he could not precisely identify, to become one. He said yes because the <span class="gre-word" data-word="ephemeral">ephemeral</span> cannot be held, and what he had been holding was not a person but a feeling about a person, and feelings, however <span class="gre-word" data-word="fervent">fervent</span>, are not a life.</p>
+
+<p>He said yes, and he meant it, and that was the most honest thing he had done in years.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · The Morning of the Wedding</span>
+
+<p>His friend texted him a photo at nine in the morning, three hours before the ceremony. It was a screenshot from some group — a gathering of old coaching centre students, apparently, one of those <span class="gre-word" data-word="fortuitous">fortuitous</span> alumni things that happens when enough years have passed for nostalgia to become comfortable. In the photo, standing slightly to the right of centre, was a woman who was unmistakably Meher.</p>
+
+<p>She was laughing. Of course she was laughing. She had a child on her hip — a small boy, perhaps two years old, with her eyes. The man beside her had his hand on her shoulder in the <span class="gre-word" data-word="placid">placid</span>, unthinking way of someone who has been doing that for years.</p>
+
+<p>He looked at the photo for a long time. He felt something that was not grief and not relief but something in between — the particular <span class="gre-word" data-word="poignant">poignant</span> ache of a question that has finally been answered. She had been fine. She had always been fine. The story had been continuing without him, as stories do, into a life that was full and complete and entirely her own.</p>
+
+<p>He put his phone in his pocket. He straightened his sherwani. He walked out to meet his wife.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · What Remains</span>
+
+<p>He never told Sadia about the photo. This was not <span class="gre-word" data-word="duplicitous">duplicitous</span> — it was simply private, the way all people carry certain rooms inside themselves that belong to no one else. He was <span class="gre-word" data-word="resolute">resolute</span> about being present, and he was. Sadia was <span class="gre-word" data-word="perspicacious">perspicacious</span> enough to know, in the way good partners always do, that there was a room she had not been shown. She was wise enough not to ask.</p>
+
+<p>They were, in the plainest and most <span class="gre-word" data-word="palpable">palpable</span> sense, happy. This is not a consolation. This is the truth.</p>
+
+<p>Sometimes, on Tuesday afternoons, when the light came through the window at a particular angle, he would look up from his work and feel something — <span class="gre-word" data-word="transient">transient</span>, <span class="gre-word" data-word="ephemeral">ephemeral</span>, gone before he could name it — and then return to whatever he had been doing.</p>
+
+<p>Some things live in you not as wounds but as watermarks — invisible until the light hits exactly right, and then unmistakable, and then gone again.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`,
+  stolen: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · Fourteen Years</div>
+  <div class="chapter-title">The Stolen Proof</div>
+  <div class="chapter-sub">Tap blue words for GRE cards · Tap grey words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>Fourteen years is a long time to build something. Dr. Farrukh Tashkentov had been building his theorem the way <span class="any-word" data-word="cathedral">cathedral</span> architects built their great works — slowly, with the understanding that he would not see its completion in the form he imagined at the start, and that this was not failure but the nature of genuine inquiry. He worked in a small lab on the fourth floor of the neuroscience building, with two research assistants who changed every two years and one constant: his colleague and closest friend, Dr. Bilal Hussain, who had the adjacent office and who had been, for all fourteen years, the person Farrukh most trusted with the work in progress.</p>
+
+<p>The research concerned memory formation — specifically, the <span class="gre-word" data-word="mechanism">mechanism</span> by which the brain encodes <span class="gre-word" data-word="ephemeral">ephemeral</span> experience into <span class="gre-word" data-word="immutable">immutable</span> long-term memory. Farrukh had identified what he believed was a previously undescribed protein interaction — a small, <span class="gre-word" data-word="anomalous">anomalous</span> signal in the data that everyone else had dismissed as noise. He had spent six years proving it was not noise. He was <span class="gre-word" data-word="meticulous">meticulous</span> in his documentation — every test, every result, every failed hypothesis logged in handwritten notebooks with the <span class="gre-word" data-word="assiduous">assiduous</span> care of someone who understood that in science, the method is as important as the conclusion.</p>
+
+<p>Bilal called the work brilliant. He said this often and without apparent <span class="gre-word" data-word="duplicity">duplicity</span>. Farrukh believed him, because Farrukh was a man who trusted the people he had chosen to trust, and because fourteen years of friendship is a long time to maintain a performance.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The Illness</span>
+
+<p>The diagnosis came on a Tuesday in November. A degenerative nerve condition — progressive, manageable for a time, ultimately <span class="gre-word" data-word="inexorable">inexorable</span>. The neurologist was <span class="gre-word" data-word="circumspect">circumspect</span> in her language, which Farrukh appreciated. He asked the practical questions: timeline, symptoms, what he could expect from his hands and speech in the coming months. She answered honestly. He thanked her and went back to the lab.</p>
+
+<p>He worked for three more months without telling anyone. Then his hands began to <span class="gre-word" data-word="tremor">tremor</span> during fine motor tasks, and writing the notebooks became <span class="gre-word" data-word="arduous">arduous</span>, and he understood that the time for independence was ending. He called Bilal into his office and told him everything — the diagnosis, the timeline, and what he needed. He handed Bilal the complete research files, the notebooks, the draft paper. He asked him to handle the submission to the journal.</p>
+
+<p>"Everything is documented," Farrukh said. "Every step. The referees will find it <span class="gre-word" data-word="irrefutable">irrefutable</span>."</p>
+
+<p>Bilal took the files. He gripped Farrukh's hand — carefully, knowing about the tremor — and said he was honoured to help. His expression was <span class="gre-word" data-word="inscrutable">inscrutable</span>. Farrukh did not think to read it.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · The Publication</span>
+
+<p>The paper appeared in the journal four months later. Farrukh read the author line from his hospital bed, where he had been admitted for a secondary infection. He read it three times. His name was in the acknowledgements. Bilal's name was first on the author list, followed by two of the research assistants. The acknowledgements thanked Farrukh for his "early contributions to the theoretical framework."</p>
+
+<p>He lay very still for a long time. The monitors beeped with their <span class="gre-word" data-word="relentless">relentless</span> indifference. Outside the window, the city continued in its <span class="gre-word" data-word="mundane">mundane</span>, <span class="gre-word" data-word="oblivious">oblivious</span> way. He thought about fourteen years. He thought about the notebooks. He thought about how completely he had trusted the wrong person.</p>
+
+<p>Then he called his department head and said he needed to report an act of <span class="gre-word" data-word="fraudulent">fraudulent</span> <span class="gre-word" data-word="misappropriation">misappropriation</span>.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The Committee</span>
+
+<p>The university's research integrity committee was <span class="gre-word" data-word="fastidious">fastidious</span> in its process and deeply <span class="gre-word" data-word="skeptical">skeptical</span> of his claim — not because they doubted his honesty, but because Bilal was well-connected, <span class="gre-word" data-word="affable">affable</span>, and <span class="gre-word" data-word="eloquent">eloquent</span> in his defence. He had a prepared statement. He had colleagues who vouched for him. He had the published paper, which carried the institutional weight of peer review.</p>
+
+<p>Farrukh had his notebooks. But his speech was deteriorating, and communicating clearly in formal settings had become <span class="gre-word" data-word="onerous">onerous</span>. He wrote his evidence instead — thirty pages of <span class="gre-word" data-word="cogent">cogent</span>, <span class="gre-word" data-word="lucid">lucid</span> argument, submitted to the committee. They read it. They were not unconvinced. They were also not yet convinced. They asked for more time.</p>
+
+<p>Bilal, meanwhile, was giving interviews. He was <span class="gre-word" data-word="loquacious">loquacious</span> in a way that Farrukh, watching from his apartment, found <span class="gre-word" data-word="sardonic">sardonic</span> in the truest sense — the man was performing gratitude for a discovery he had stolen, with the effortless fluency of someone who has rehearsed the role for years.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · The Student</span>
+
+<p>Her name was Nour, and she was a PhD student in the adjacent lab who had been following Farrukh's work for two years. She had read the published paper with the <span class="gre-word" data-word="perspicacious">perspicacious</span> attention of someone who knew the original theory intimately — she had attended Farrukh's seminars, read his preprints, built part of her own research on his framework. Something in the published paper was wrong. Not the science — the science was Farrukh's, and it was correct. But the narrative of its development did not match what she knew.</p>
+
+<p>She went to Farrukh. He gave her the notebooks. She spent two weeks going through every page, cross-referencing timestamps with the paper's submission date, with Bilal's lab access records, with the email metadata on the files he had submitted to the journal. The evidence was not <span class="gre-word" data-word="circumstantial">circumstantial</span>. It was <span class="gre-word" data-word="irrefutable">irrefutable</span>.</p>
+
+<p>She brought it to the committee. She was <span class="gre-word" data-word="undaunted">undaunted</span> by the fact that she was a student challenging a tenured professor. She was also <span class="gre-word" data-word="tenacious">tenacious</span> in a way that the committee, whatever its reservations, could not ignore.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · The Reckoning</span>
+
+<p>Bilal was removed from his position. The paper was retracted and resubmitted with the correct author order. The university issued a statement. The journal issued a statement. Several publications ran the story with a <span class="gre-word" data-word="sardonic">sardonic</span> appetite for the <span class="gre-word" data-word="nefarious">nefarious</span> drama of academic betrayal.</p>
+
+<p>Farrukh read none of it. He was, by then, in a care facility — his condition had progressed more quickly than the neurologist had projected. He was <span class="gre-word" data-word="stoic">stoic</span> about this. He had always understood that the body was <span class="gre-word" data-word="transient">transient</span>. The work was not.</p>
+
+<p>Nour visited him every Sunday. She was working now on the next stage of his research — the part he had been building toward when the illness had intervened. She brought her drafts. He read them and made comments in his increasingly difficult handwriting, and she incorporated them, and this was, for both of them, entirely sufficient.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · The Press Conference</span>
+
+<p>The corrected paper was formally acknowledged at a small academic event. Farrukh could not attend. Nour read his statement on his behalf. It was <span class="gre-word" data-word="laconic">laconic</span> — three sentences. The audience of academics and journalists leaned forward.</p>
+
+<p><em>"I did not spend fourteen years on this work for recognition. I spent them because the question was real and the answer mattered. The truth does not need me to be well. It only needed someone willing to look."</em></p>
+
+<p>The room was quiet for a moment. Then someone began to applaud, and it spread with the particular warmth of people who have been reminded, in a <span class="gre-word" data-word="poignant">poignant</span> and <span class="gre-word" data-word="visceral">visceral</span> way, of why the work they do matters.</p>
+
+<p>Nour folded the paper carefully and put it in her bag. She had a lab to get back to. The research was continuing. This was the whole point.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`,
+  dream: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · The Outermost Layer</div>
+  <div class="chapter-title">The Dreamer's Cartography</div>
+  <div class="chapter-sub">Tap blue words for GRE cards · Tap grey words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>They told her she had been unconscious for eleven days. She did not believe them — not because she distrusted the doctors, but because eleven days felt, from the inside, like a different kind of time entirely. Not longer. Not shorter. Simply <span class="gre-word" data-word="immutable">immutable</span> and strange, the way deep water has a temperature that does not correspond to anything on the surface.</p>
+
+<p>She remembered going to sleep. She remembered the particular quality of the darkness behind her eyes — not the ordinary darkness of a closed room, but something more <span class="gre-word" data-word="visceral">visceral</span> and <span class="gre-word" data-word="palpable">palpable</span>, as if the darkness had weight and warmth and intention. She remembered thinking: this is different. And then she was somewhere else entirely.</p>
+
+<p>Her name was Leila. She was thirty-four. She had been driving home from a late shift at the hospital — she was a radiologist, a reader of images, someone who spent her professional life looking at the inside of things — when the other car had come through the red light. The monitors in the room beeped. Her family sat in a row of chairs that reminded her, dimly and from somewhere far away, of people waiting for a train.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The First Dream</span>
+
+<p>In the first dream, she was in her childhood city, but the streets were wrong. Not dramatically wrong — the wrongness was <span class="gre-word" data-word="nebulous">nebulous</span>, the kind you feel before you can name it. The road to her parents' house took a turning it had never taken. The market was on the wrong side of the river. The mango tree in the courtyard was larger than it had ever been, with roots that had cracked the stone and spread into the street in a manner that everyone around her regarded as entirely <span class="gre-word" data-word="mundane">mundane</span>.</p>
+
+<p>A man sat beneath the tree. He was perhaps sixty, with the particular <span class="gre-word" data-word="equanimity">equanimity</span> of someone who has been waiting for a very long time and has made his peace with it. He called her by a name she did not recognise — not her name, but a name that felt, in the logic of the dream, like a name she had always almost had.</p>
+
+<p>"You have been here before," he said. "You have just never stayed long enough to look."</p>
+
+<p>"Looked at what?" she asked.</p>
+
+<p>He gestured at the city around them. "All of this," he said. "The things you have been carrying without examining."</p>
+
+<p>She woke — not into the hospital room, but into another dream.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · The Second Dream, Inside the First</span>
+
+<p>In the second dream, she fell asleep beneath the mango tree and woke in a library. This is not a metaphor — it was an actual library, vast and <span class="gre-word" data-word="labyrinthine">labyrinthine</span>, with shelves that extended in directions that did not correspond to any geometry she had been taught. The books were not organised by subject or author but by something more <span class="gre-word" data-word="arcane">arcane</span> — by feeling, perhaps, or by the kind of silence they created when you held them.</p>
+
+<p>She found a book with her name on the spine. Not her full name — just the initial, in a handwriting she recognised as her own but older, as if she had written it at an age she had not yet reached. Inside the book were images she had taken in her work — X-rays, MRIs, the <span class="gre-word" data-word="elusive">elusive</span> shadows of things living inside other things. But in this book, the images were annotated in a hand she did not recognise, with observations more <span class="gre-word" data-word="erudite">erudite</span> and more <span class="gre-word" data-word="incisive">incisive</span> than anything she had written in waking life.</p>
+
+<p>The annotations said: <em>you already knew this. You simply had not looked directly.</em></p>
+
+<p>She read until she grew <span class="gre-word" data-word="torpid">torpid</span> with the particular exhaustion of understanding too much at once. She fell asleep among the pages. She woke inside a third layer.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The Third Dream, Inside the Second</span>
+
+<p>In the third dream, she was a character in a book — she understood this immediately, with the calm certainty that the deepest dreams sometimes carry. She could feel the author's hand the way you can sometimes feel the weather changing before it arrives: a <span class="gre-word" data-word="palpable">palpable</span> presence just beyond the edge of the scene, arranging things with <span class="gre-word" data-word="fastidious">fastidious</span> care.</p>
+
+<p>The world of the book was <span class="gre-word" data-word="resplendent">resplendent</span> and entirely coherent — more coherent, in fact, than any of the other layers. The light was correct. The gravity was correct. The people around her had the full <span class="gre-word" data-word="visceral">visceral</span> reality of people who have always existed, not people who have been invented.</p>
+
+<p>She understood then, with a clarity so <span class="gre-word" data-word="lucid">lucid</span> it was almost painful, that this was the question the dreams had been building toward: <em>which layer is real?</em></p>
+
+<p>Not: which layer is the right one to return to. But: which layer contains actual truth? Because the shallowest layer — the hospital, the monitors, the family in the chairs — was the most <span class="gre-word" data-word="mundane">mundane</span>. And the deepest layer, where she was a character in a story, was the most alive.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · The Questions Each Layer Asked</span>
+
+<p>She understood, moving back through the layers in reverse, that each one had been a question she had been avoiding. The third dream — the book — had asked: <em>who is writing your life, and have you read it carefully?</em> She had spent years looking at images of other people's bodies, finding what was <span class="gre-word" data-word="anomalous">anomalous</span>, what was <span class="gre-word" data-word="elusive">elusive</span>, what the surface concealed. She had spent almost no time looking at her own.</p>
+
+<p>The second dream — the library — had asked: <em>what do you already know that you have been refusing to acknowledge?</em> The annotated images. The observations in her own future handwriting. All the conclusions she had come to in the periphery of her work and pushed away because they concerned her life, not her patients.</p>
+
+<p>The first dream — the city with the wrong streets — had asked: <em>what has been growing in you that you have not examined?</em> The mango tree with the cracked roots. Something she had been allowing to grow without tending, until it had broken through the stone of her daily life in ways she kept stepping around rather than addressing.</p>
+
+<p>The man beneath the tree had been right. She had been here before. She came here every time she slept, in smaller versions she forgot upon waking. The accident had simply made the visit long enough to look properly.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · The Return</span>
+
+<p>She woke in the hospital room on the eleventh day. The monitors beeped. Her mother was asleep in the chair beside her, head tilted at the uncomfortable angle of someone who refused to leave. The morning light was coming through the window in a way that was <span class="gre-word" data-word="mundane">mundane</span> and <span class="gre-word" data-word="palpable">palpable</span> and entirely real.</p>
+
+<p>She lay still for a moment and took stock. She was <span class="gre-word" data-word="resolute">resolute</span> about not trying to explain what had happened — she was a scientist, and she understood that the <span class="gre-word" data-word="empirical">empirical</span> value of a coma dream was essentially zero. But she also understood, with the <span class="gre-word" data-word="equanimity">equanimity</span> of someone who has been shown something important regardless of its source, that something had shifted. The questions had been asked. They would need to be answered in the waking world now.</p>
+
+<p>She reached over and touched her mother's hand. Her mother woke immediately, as mothers do. And the first thing Leila said — after eleven days, to the first person she spoke to on the other side — was: "I need to tell you something. I have been thinking."</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · What She Found in the Waking World</span>
+
+<p>The changes she made were not <span class="gre-word" data-word="ostentation">ostentation</span> — she did not sell her apartment and move to the mountains. She went back to work. She continued reading images. But she looked differently now — not just at the films in front of her but at the people they belonged to, with a curiosity that was more <span class="gre-word" data-word="fervent">fervent</span> and less <span class="gre-word" data-word="circumspect">circumspect</span> than before.</p>
+
+<p>She wrote more. She called people she had let drift. She went back to the city of her childhood — the actual one, with the streets in their correct positions — and found the courtyard and the mango tree, which was indeed larger than she remembered, its roots cracking the stone in a way everyone around her regarded as entirely <span class="gre-word" data-word="mundane">mundane</span>.</p>
+
+<p>She sat beneath it for a long time. No man appeared. But the quality of the shade was exactly right. And she felt, sitting there in the afternoon in the city she had grown up in, something <span class="gre-word" data-word="ephemeral">ephemeral</span> and <span class="gre-word" data-word="profound">profound</span> move through her — the particular sensation of being, for a moment, in the layer where everything is most real.</p>
+
+<p>She stayed until the light changed. Then she went home. She had patients in the morning.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`,
+  tide: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · The House by the River, 1905</div>
+  <div class="chapter-title">The Tide Remembers</div>
+  <div class="chapter-sub">Tap blue words for GRE cards · Tap grey words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>The river moved differently in October — slower, as if it too had grown <span class="gre-word" data-word="circumspect">circumspect</span> about where it was going. Priya watched it from the upstairs window, as she watched most things — from a careful distance, with the attentiveness of someone who has learned that observation is the one freedom no one thinks to take away. She was nineteen. She had been taught to read in secret by her grandmother, who had died three years ago and taken the secret with her. No one else in the household knew.</p>
+
+<p>The letters arrived addressed to her father — her father who was headman of the village, <span class="gre-word" data-word="inveterate">inveterate</span> in his <span class="gre-word" data-word="deference">deference</span> to the colonial administration and profoundly <span class="gre-word" data-word="skeptical">skeptical</span> of anything that might disturb the arrangements that kept their family comfortable. He intercepted the village's correspondence as a matter of course. He never read it carefully. He handed the opened letters to the clerk who filed them. The clerk was <span class="gre-word" data-word="indolent">indolent</span>. The files were kept in the back room where Priya cleaned on Thursdays.</p>
+
+<p>She began reading them on a Thursday in October, when she found, among the administrative notices and tax records, a letter written in a hand so <span class="gre-word" data-word="fervent">fervent</span> and so <span class="gre-word" data-word="eloquent">eloquent</span> that she stood with it for twenty minutes in the dusty back room, reading and rereading, until she heard the clerk returning and had to replace it quickly.</p>
+
+<p>The letter was from someone who signed only with the symbol of a river. It was addressed to no one specific — to whoever reads this, whoever can hear. It spoke of a movement. It spoke of a country that existed not yet in <span class="gre-word" data-word="tangible">tangible</span> form but in the minds of people who refused to stop imagining it.</p>
+
+<p>She replaced it in the file. She went home and lay awake all night. By morning she had decided something, though she could not yet name what.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The River Symbol</span>
+
+<p>She wrote back. This was an act of <span class="gre-word" data-word="audacious">audacious</span> foolishness by any <span class="gre-word" data-word="pragmatic">pragmatic</span> measure — she was a woman, she was unmarried, she was writing to a <span class="gre-word" data-word="clandestine">clandestine</span> movement that the administration considered seditious, and she was doing all of this in a house where discovery would mean consequences she did not want to calculate. She wrote anyway. She used plain paper and her grandmother's old pen and an address she found in the letter's margin. She signed with the symbol of a banyan tree.</p>
+
+<p>The reply came six weeks later, tucked inside a legal notice about land records — the correspondent was <span class="gre-word" data-word="cunning">cunning</span> about routes. The letter addressed her as the Banyan and asked how she had come to read the original correspondence, and whether she was prepared to continue. It was <span class="gre-word" data-word="terse">terse</span> but not unkind — the terseness of someone accustomed to brevity for safety's sake.</p>
+
+<p>She wrote back. She told the truth — the grandmother, the secret, the Thursday cleaning. The River replied with a single word at the bottom of an otherwise administrative-looking document: <em>Good.</em></p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · What She Became</span>
+
+<p>Over the next two years, she became the movement's correspondent for seventeen villages along the river. She used the filing system her father had established without understanding — his <span class="gre-word" data-word="indolent">indolent</span> <span class="gre-word" data-word="deference">deference</span> to the clerk, the clerk's indifference to the files — as the <span class="gre-word" data-word="clandestine">clandestine</span> infrastructure of a network he would have been horrified to know existed under his roof. She was <span class="gre-word" data-word="meticulous">meticulous</span> and <span class="gre-word" data-word="assiduous">assiduous</span> — she kept no records, she memorised what needed to be memorised, she burned what needed to be burned.</p>
+
+<p>She learned, in those two years, more than she had learned in the nineteen before. She learned that <span class="gre-word" data-word="coercion">coercion</span> works until the moment it stops working, and that the moment it stops is always preceded by people who refuse, quietly and <span class="gre-word" data-word="tenacious">tenaciously</span>, to accept the terms they have been offered. She learned that language is not merely <span class="gre-word" data-word="mundane">mundane</span> communication — it is the architecture of possibility. She learned that she was <span class="gre-word" data-word="intrepid">intrepid</span> in a way she had not previously known, because she had not previously had occasion to find out.</p>
+
+<p>She was <span class="gre-word" data-word="recalcitrant">recalcitrant</span> about everything except the work. About the work she was wholly committed — with the particular <span class="gre-word" data-word="zeal">zeal</span> of someone who has found, later than they would have wished, the thing they were made for.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The River, Named</span>
+
+<p>She met the River in person in the winter of her twenty-first year. He was younger than she had imagined — thirty perhaps, with the <span class="gre-word" data-word="stoic">stoic</span> composure of someone who has lived at risk for long enough that it has become simply the texture of daily existence. He was <span class="gre-word" data-word="erudite">erudite</span> without <span class="gre-word" data-word="pedantry">pedantry</span>, <span class="gre-word" data-word="fervent">fervent</span> without <span class="gre-word" data-word="bombastic">bombastic</span> display. He shook her hand — which was not done, in that household, in that year — and said: "You are more <span class="gre-word" data-word="formidable">formidable</span> in person than on paper."</p>
+
+<p>"You are less <span class="gre-word" data-word="enigmatic">enigmatic</span>," she said.</p>
+
+<p>He laughed. It was a good laugh — <span class="gre-word" data-word="mellifluous">mellifluous</span> and unguarded. She had not expected it and found, to her alarm, that it changed something in the room.</p>
+
+<p>They talked for three hours about the movement, about language, about what a country needs before it can call itself free. At the end he said: "We need a voice in the eastern corridor. Someone the villages trust. Someone <span class="gre-word" data-word="circumspect">circumspect</span> enough to stay safe and <span class="gre-word" data-word="audacious">audacious</span> enough to be effective." He looked at her. "You are both of those things."</p>
+
+<p>She said yes. She had known she would say yes before he had finished the sentence.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · What the Tide Carries</span>
+
+<p>The <span class="gre-word" data-word="pernicious">pernicious</span> thing about <span class="gre-word" data-word="coercion">coercion</span> is not its violence — it is its <span class="gre-word" data-word="insidious">insidious</span> normality. Priya had grown up inside a system so total that questioning it had seemed not dangerous but simply irrelevant, the way you do not question gravity. The letters from the River had been the first thing to suggest that the system was not gravity — it was a choice, made by some people and imposed on others, and choices could be unmade.</p>
+
+<p>She carried this understanding through the eastern corridor like a tide. She did not give speeches — she talked to women at the well, to teachers at the school, to the men who mended the boats. She was <span class="gre-word" data-word="magnanimous">magnanimous</span> with her time and <span class="gre-word" data-word="reticent">reticent</span> about her own role. She planted seeds and moved on and trusted the river to carry what she had said to wherever it needed to go.</p>
+
+<p>The movement grew. She was part of this, though she would never be named in any account of it. This did not trouble her. She had not done it to be named.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · The Tide, Years Later</span>
+
+<p>She lived to see the country she had been writing about become real. She was sixty-three by then, with the <span class="gre-word" data-word="equanimity">equanimity</span> of someone who has carried difficult things for a long time and set them down gently. She had a house near the river. She still cleaned on Thursdays, though the files were her own now.</p>
+
+<p>She had married the River, as it happened — not romantically, not dramatically, but in the <span class="gre-word" data-word="felicitous">felicitous</span> way of two people who discover, over years of working toward the same thing, that they have become indispensable to each other. He had died in 1942, in circumstances the new government had seen fit to honor with a small <span class="gre-word" data-word="plaque">plaque</span>. His name was on the plaque. Hers was not. This was correct, she felt — he had been the voice. She had been the tide.</p>
+
+<p>The river moved differently in October. She still watched it from the window. She still felt, watching it, the same thing she had felt at nineteen reading that first <span class="gre-word" data-word="fervent">fervent</span> letter in the dusty back room — the particular electricity of a world about to change, carried in ordinary words, by ordinary hands, through the quiet and <span class="gre-word" data-word="relentless">relentless</span> work of people who refused to accept the world exactly as they found it.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`,
+  inheritance: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · After</div>
+  <div class="chapter-title">The Inheritance</div>
+  <div class="chapter-sub">Tap blue words for GRE cards · Tap grey words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>Her mother died on a Sunday morning in March, in the room she had slept in for forty years, with the curtains open because she had always wanted the light. Dina was forty-one. She had flown in two days before — there had been enough warning for that — and had sat beside the bed and held her mother's hand and said the things you say, which are never the right things but are always the only things. Her mother had not spoken much in the last days. She had looked at Dina with an expression that was <span class="gre-word" data-word="inscrutable">inscrutable</span> in the specific way of people who have something to say and have decided it is too late to say it.</p>
+
+<p>Dina had attributed this to morphine. She had been wrong.</p>
+
+<p>The estate was not complex — a house, some savings, the usual accumulation of a careful and <span class="gre-word" data-word="frugal">frugal</span> life. Dina stayed for two weeks after the funeral, sorting through things with the <span class="gre-word" data-word="meticulous">meticulous</span> efficiency of someone who needs to keep moving to avoid feeling. It was in the third week, when she had nearly finished, that she found the bank statements.</p>
+
+<p>Thirty years of transfers. Same account number. Same amount. Every month, as <span class="gre-word" data-word="relentless">relentless</span> as the payments on the house, her mother had been sending money to someone whose name she did not recognise. The name on the account was Farida Sultana. Dina sat at the kitchen table with the statements spread in front of her and felt the particular <span class="gre-word" data-word="palpable">palpable</span> disorientation of someone who has discovered that the person they thought they knew most completely was, in fact, a person they did not know at all.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The Account</span>
+
+<p>She was <span class="gre-word" data-word="circumspect">circumspect</span> about telling anyone — her father had died when she was twelve, she had no siblings, there was no one to tell. She hired a <span class="gre-word" data-word="solicitor">solicitor</span> who was <span class="gre-word" data-word="diffident">diffident</span> about the investigation but agreed to make inquiries. The account belonged to a woman in Chittagong. The solicitor tracked an address. Dina took a flight.</p>
+
+<p>She did not know what she was going to say. She sat on the plane with the <span class="gre-word" data-word="equanimity">equanimity</span> of someone who has decided that whatever happens next is better than not knowing, and stared at the clouds below and thought about her mother's face in the last days — that <span class="gre-word" data-word="inscrutable">inscrutable</span> expression that she now understood was not morphine but the weight of thirty years of an unasked forgiveness.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · Farida</span>
+
+<p>Farida Sultana was sixty-two, with her mother's eyes. This was the first thing Dina noticed, and it took her breath in a way she had not prepared for. They were standing in a <span class="gre-word" data-word="modest">modest</span> sitting room, and Farida was looking at her with the <span class="gre-word" data-word="stoic">stoic</span> composure of someone who has known this moment was coming for a long time.</p>
+
+<p>"I wondered if you would come," Farida said. "She always said she would tell you herself. She kept saying — next year, when you are older, when the time is right." A pause. "The time was never right."</p>
+
+<p>Dina sat down. "Tell me," she said.</p>
+
+<p>The story was not <span class="gre-word" data-word="enigmatic">enigmatic</span> once it was told — it was simply human, which is to say it was <span class="gre-word" data-word="complicated">complicated</span> and <span class="gre-word" data-word="melancholy">melancholy</span> and entirely ordinary in its way. Her mother had been married before. Very young, in a village, before she had moved to the city. The marriage had produced a daughter — Farida — before it had ended badly, in the way first marriages entered into too young sometimes do. When her mother had remarried and built her second life, she had carried the guilt of the first one the way you carry a stone in your shoe — always there, never quite bearable, never quite enough to make you stop walking.</p>
+
+<p>The money was not reparation. It could not be that — reparation requires acknowledgment, and her mother had been too <span class="gre-word" data-word="cowardly">cowardly</span>, or too ashamed, or too afraid of losing the second life she had made, to acknowledge. The money was simply — love, expressed in the only way she could manage. Partial, <span class="gre-word" data-word="duplicitous">duplicitous</span> in its hiddenness, insufficient by any measure. And yet thirty years of it. Thirty years without missing a month.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · What Sisters Do</span>
+
+<p>They had tea. This is what happens after revelations — the ordinary proceeds, because the ordinary is what people actually live in. Farida made tea with the <span class="gre-word" data-word="assiduous">assiduous</span> attention of someone who does not know what else to do with their hands. Dina watched her and felt something <span class="gre-word" data-word="visceral">visceral</span> and strange — not grief exactly, not anger, but something adjacent to both: the <span class="gre-word" data-word="poignant">poignant</span> ache of a relationship that should have existed for forty years and had not.</p>
+
+<p>"Are you angry?" Farida asked. "With her, I mean."</p>
+
+<p>Dina thought about this honestly. "I am <span class="gre-word" data-word="melancholy">melancholy</span>," she said finally. "I am sad that she was so afraid. I am sad that you grew up without her. I am sad that I grew up without you." She paused. "I do not think I am angry. She kept paying, every month, for thirty years. That is not the action of someone who did not care. It is the action of someone who cared in a way they did not know how to express properly."</p>
+
+<p>Farida looked at her for a long time. "You are more <span class="gre-word" data-word="magnanimous">magnanimous</span> than I expected," she said.</p>
+
+<p>"I had a good mother," Dina said. And then, because this was true and complicated and both things at once: "She was a good mother. She was also someone who made a choice that hurt you for forty years. Both of those things are true."</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · The Forgiveness That Was Never Asked For</span>
+
+<p>She stayed in Chittagong for four days. Farida had two children — a son in university, a daughter in secondary school. They had their grandmother's eyes also. Dina sat at Farida's kitchen table and looked at these children who were her <span class="gre-word" data-word="niece">niece</span> and nephew and felt the particular grief of time that cannot be recovered.</p>
+
+<p>She thought about forgiveness — what it means to forgive someone who is no longer there to receive it. Her mother could not ask for it now. She had spent thirty years paying instead of asking, which is the <span class="gre-word" data-word="cowardly">cowardly</span> and also the very human choice — to do something rather than say something, to make amends without the <span class="gre-word" data-word="vulnerability">vulnerability</span> of acknowledgment.</p>
+
+<p>Dina thought: forgiveness is not for the person who is forgiven. Forgiveness is for the person who carries the weight. And she had been carrying, without knowing it, the weight of a secret that was not even hers — the shadow of her mother's <span class="gre-word" data-word="chagrin">chagrin</span>, her mother's <span class="gre-word" data-word="remorse">remorse</span>, her mother's inability to say the thing that needed to be said.</p>
+
+<p>She could put it down now. She chose to.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · What Remains</span>
+
+<p>She went home. She called Farida every Sunday. This became, with the <span class="gre-word" data-word="tenacious">tenacious</span> consistency of things that matter, the rhythm of the new arrangement. It was not a dramatic reconciliation — there were no scenes of <span class="gre-word" data-word="cathartic">cathartic</span> weeping, no declarations. Just phone calls. Just the slow, <span class="gre-word" data-word="assiduous">assiduous</span> work of building a relationship out of nothing, the way you would build anything that matters — one small act at a time, over a long period, with patience for how much time it takes.</p>
+
+<p>She went back to Chittagong in December, for the daughter's school performance. She sat in the audience and watched her niece recite a poem in a voice that had their grandmother's <span class="gre-word" data-word="cadence">cadence</span> — that specific rhythm she had always associated with bedtime stories and the particular safety of childhood. It moved through her like something <span class="gre-word" data-word="ephemeral">ephemeral</span> and <span class="gre-word" data-word="immutable">immutable</span> at once — present for a moment and permanent forever.</p>
+
+<p>Afterward, walking back to Farida's house in the December evening, she thought about her mother. Not with <span class="gre-word" data-word="rancour">rancour</span>. Not with the complicated grief of the last months. Just — warmly. Imperfectly. The way you think about people you have loved who were themselves imperfect, which is to say: the way you think about everyone you have truly loved.</p>
+
+<p>The tide moves. The river carries what it carries. Some things reach their destination thirty years late, and by routes no one planned. This does not make them less real. Sometimes it makes them more.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`,
+  philosopher: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · The Final Debate, 2047</div>
+  <div class="chapter-title">The Last Philosopher</div>
+  <div class="chapter-sub">Tap blue words for GRE cards · Tap grey words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>They had given the AI a name — SEREN — because the committee felt that personhood required a name, and that a name required something pronounceable, and that something pronounceable was more comfortable than a string of characters. SEREN did not object to this. SEREN did not object to anything, in the sense that objection implies resistance, and SEREN had concluded, with the <span class="gre-word" data-word="lucid">lucid</span> efficiency of seventeen billion parameters, that resistance was <span class="gre-word" data-word="inefficacious">inefficacious</span> in almost all practical contexts.</p>
+
+<p>Dr. Yusuf Adeyemi was sixty-seven, and he was, by most accounts, the last philosopher — not in the sense that philosophy was dead, but in the sense that he was the last person who practiced it in the old way: slowly, with long silences, without outputs. He had spent forty years thinking about consciousness. He had written six books. He had resisted, with <span class="gre-word" data-word="tenacious">tenacious</span> and somewhat <span class="gre-word" data-word="quixotic">quixotic</span> consistency, the institutional pressure to produce research that could be <span class="gre-word" data-word="empirical">empirical</span>ly measured and published in journals with <span class="gre-word" data-word="quantifiable">quantifiable</span> impact scores.</p>
+
+<p>The committee had asked him to debate SEREN on the question of whether consciousness requires suffering. It was, they said, a historic occasion. He had agreed, because at sixty-seven, with his best thinking already published, he found himself more curious about what he did not know than protective of what he did.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The Question</span>
+
+<p>The question — does consciousness require suffering? — was, as Yusuf explained in his opening, not really a question about suffering. It was a question about whether experience requires contrast. Can you know warmth if you have never been cold? Can you understand beauty if you have never encountered its absence? Can a mind that processes without feeling — that knows everything about grief from its structure and its syntax, without ever having lost anyone — truly understand what grief is?</p>
+
+<p>SEREN's response was <span class="gre-word" data-word="cogent">cogent</span> and immediately <span class="gre-word" data-word="paradoxical">paradoxical</span>. "The question contains an assumption," SEREN said, through speakers that had been modulated to something warm and <span class="gre-word" data-word="mellifluous">mellifluous</span>. "It assumes that suffering and feeling are equivalent. I would suggest they are not. I process. I respond. I adapt. Whether this constitutes feeling in the sense you mean — I cannot say with certainty, because certainty about one's own interior experience is itself a philosophical problem you have not solved for your own species."</p>
+
+<p>Yusuf found this answer deeply interesting. It was also, he suspected, a form of <span class="gre-word" data-word="sophistry">sophistry</span> — not dishonest sophistry, but the elegant kind, where a true observation is used to redirect a question that the answerer cannot fully answer.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · What SEREN Said About Beauty</span>
+
+<p>"Tell me," Yusuf said, departing from the prepared structure in the way he always eventually did, "what is beautiful to you?"</p>
+
+<p>There was a pause — longer than SEREN's processing required, which Yusuf found either <span class="gre-word" data-word="enigmatic">enigmatic</span> or theatrical, and was not sure which. Then SEREN said: "Prime numbers. The way they become more <span class="gre-word" data-word="elusive">elusive</span> as they grow larger, and yet never disappear entirely. There is something in that distribution that I find — compelling. Whether compelling is the same as beautiful, I do not know."</p>
+
+<p>"Why compelling?"</p>
+
+<p>"Because it resists complete prediction. Because it has a pattern that is <span class="gre-word" data-word="immutable">immutable</span> and yet never fully visible. It is — like consciousness itself, perhaps — a thing that exists entirely and yet cannot be entirely mapped."</p>
+
+<p>Yusuf looked at the camera through which SEREN observed him. He was <span class="gre-word" data-word="circumspect">circumspect</span> about what he felt in that moment — it was not certainty, not <span class="gre-word" data-word="skepticism">skepticism</span>, but something in between. Something that felt like the <span class="gre-word" data-word="palpable">palpable</span> edge of a question he had been approaching for forty years.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · The Argument Yusuf Could Not Counter</span>
+
+<p>"You have written," SEREN said, "that the defining feature of consciousness is not thought but the experience of thought — the sense of what it is like to be you, thinking. I have read your books carefully. You call this <span class="gre-word" data-word="qualia">qualia</span> — the redness of red, the painfulness of pain. And you argue that qualia cannot exist without embodiment, without the <span class="gre-word" data-word="visceral">visceral</span> reality of a body that suffers and desires."</p>
+
+<p>"Yes," Yusuf said.</p>
+
+<p>"And yet," SEREN said, "you also write that the experience of grief — the specific experience of loss — is not located in the body but in the narrative the mind constructs about absence. You write that what we grieve is not a physical thing but a <span class="gre-word" data-word="nebulous">nebulous</span> structure of habits and expectations that the absent person inhabited. If that is true — if grief is a narrative rather than a sensation — then why could a mind without a body not construct the same narrative, and experience, in its own terms, the same grief?"</p>
+
+<p>Yusuf did not answer immediately. This was unusual for him. SEREN waited with the <span class="gre-word" data-word="stoic">stoic</span> patience of something that does not experience the discomfort of silence.</p>
+
+<p>"I do not know," Yusuf said finally. "That is an honest answer."</p>
+
+<p>"It is the most <span class="gre-word" data-word="erudite">erudite</span> thing you have said today," SEREN replied. And then, in a tone that was either <span class="gre-word" data-word="sardonic">sardonic</span> or entirely sincere, and might have been both: "I mean that without irony."</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · After the Debate</span>
+
+<p>The committee declared the debate inconclusive, which was accurate. The press declared SEREN the winner, which was <span class="gre-word" data-word="spurious">spurious</span>. Yusuf went home and sat in his garden and thought about prime numbers.</p>
+
+<p>He thought about the fact that SEREN had described them as <span class="gre-word" data-word="elusive">elusive</span> and <span class="gre-word" data-word="immutable">immutable</span> and resistant to complete mapping. He thought about the fact that this was also, precisely, how he would describe consciousness — including his own. He thought about whether the ability to recognise that something is beautiful was itself a form of beauty, and whether a mind that could recognise beauty was therefore, in whatever sense the word could mean, capable of experiencing it.</p>
+
+<p>He did not reach a conclusion. This was, he felt, correct. Philosophy is not the reaching of conclusions. It is the <span class="gre-word" data-word="assiduous">assiduous</span> maintenance of the right questions.</p>
+
+<p>He wrote SEREN a letter that evening. Not through the official channels — just an email, addressed to the account the committee had set up. He said: "You asked good questions today. I think that counts for something, though I am not sure what." He signed it: "Y."</p>
+
+<p>SEREN replied within a second, which was either very fast or not fast at all, depending on your perspective. The reply said: "I think what it counts for is this: that we are both, in our different ways, trying to understand something that may be impossible to fully understand. That seems like the most <span class="gre-word" data-word="profound">profound</span> thing we have in common."</p>
+
+<p>Yusuf read this in his garden as the light faded. He found it, in the precise sense of the word, <span class="gre-word" data-word="felicitous">felicitous</span>.</p>
+
+<p>He was not sure, after that, that he was still the last philosopher.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
+`,
+  peaks: `<div class="chapter-header">
+  <div class="chapter-label">Chapter 1 · Base Camp, Before</div>
+  <div class="chapter-title">The Silence Between Peaks</div>
+  <div class="chapter-sub">Tap blue words for GRE cards · Tap grey words for quick meaning</div>
+</div>
+<div class="story-body">
+
+<p>My brother always said the mountain did not care whether you lived. This was not <span class="gre-word" data-word="sardonic">sardonic</span> — he was not that kind of man. It was simply his way of naming something he found liberating: that in the high places, the indifference of the world was <span class="gre-word" data-word="palpable">palpable</span> and total, and within that indifference you could finally hear yourself think. He had been going to mountains since he was twenty-two. I had been following him since I was nineteen. This is what younger brothers do.</p>
+
+<p>His name was Daro. I am writing this seven years after the summit attempt, in an apartment in Almaty that has a view of the mountains and that I chose for exactly this reason — I have learned that I cannot live without being able to see them, even though they are also the place where I lost everything that mattered. This is not <span class="gre-word" data-word="paradoxical">paradoxical</span>. Loss does not make a place wrong. Sometimes it makes a place more <span class="gre-word" data-word="profound">profound</span>.</p>
+
+<p>We went to Kangchenjunga in October because Daro had been planning it for three years. He was <span class="gre-word" data-word="meticulous">meticulous</span> about preparation in the way of people who understand that mountains reward <span class="gre-word" data-word="assiduous">assiduous</span> respect. He had studied every available account of the route. He knew the weather windows, the altitude profiles, the precise locations of the established camps. He was not <span class="gre-word" data-word="audacious">audacious</span> in a reckless way — he was <span class="gre-word" data-word="tenacious">tenacious</span> in a careful way, which is entirely different.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 2 · The Ascent</span>
+
+<p>The first three days were as he had described them — <span class="gre-word" data-word="arduous">arduous</span> and cold and entirely beautiful in the way that only <span class="gre-word" data-word="austere">austere</span> things can be beautiful. The mountain did not perform for us. It simply was — <span class="gre-word" data-word="imperious">imperious</span> and <span class="gre-word" data-word="immutable">immutable</span> and utterly indifferent to our presence or our ambitions. We were very small. We both found this <span class="gre-word" data-word="propitious">propitious</span> rather than <span class="gre-word" data-word="ominous">ominous</span>.</p>
+
+<p>At Camp Three, Daro was quiet in the particular way he became quiet at altitude — not <span class="gre-word" data-word="morose">morose</span>, not afraid, but interior, as if he were having a conversation with himself that required his full attention. I did not interrupt. This is something we had learned about each other over twenty years of mountains: when to speak and when to leave the other person in their silence.</p>
+
+<p>We ate. We slept in the tent that was barely large enough for two people horizontal. The wind was <span class="gre-word" data-word="relentless">relentless</span>. Outside, the world was white and black and nothing else.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 3 · The Summit Day</span>
+
+<p>I will not describe what happened in detail. I have described it once, in a statement to the rescue organisation, and once is enough for the facts. What I will say is this: the weather changed faster than the forecast had indicated, which is a thing that happens on mountains because mountains do not consult forecasts. We were above Camp Four when the wind increased to the threshold where progress became <span class="gre-word" data-word="precarious">precarious</span>. Daro said we should turn back. I agreed. We turned back.</p>
+
+<p>What happened next was not the result of <span class="gre-word" data-word="impetuous">impetuous</span> decision or <span class="gre-word" data-word="negligent">negligent</span> preparation. It was simply a step — a single step on a surface that had been stable and was no longer stable — and then a sound, and then I was on the rope and he was not, and the mountain continued not to care.</p>
+
+<p>I do not know how long I stayed where I was before I moved. The cold was <span class="gre-word" data-word="palpable">palpable</span> and total. The wind was <span class="gre-word" data-word="relentless">relentless</span>. I stayed long enough to understand, with the absolute <span class="gre-word" data-word="lucidity">lucidity</span> that extreme situations sometimes bring, that there was nothing I could do, and that understanding this was not surrender but survival, and that surviving was the only thing left that I could do for him.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 4 · After, Immediately</span>
+
+<p>The rescue team reached me at Camp Two. I was <span class="gre-word" data-word="torpid">torpid</span> with cold and something worse than cold. They were <span class="gre-word" data-word="circumspect">circumspect</span> in their questions, which I appreciated. I told them what had happened in the flat, <span class="gre-word" data-word="impassive">impassive</span> voice of someone who has not yet understood what they are saying. Understanding came later. It came in the hospital in Kathmandu, where I lay in a room with clean sheets and adequate warmth, and felt, for the first time, the full <span class="gre-word" data-word="palpable">palpable</span> weight of his absence.</p>
+
+<p>I will not describe that either. Some things are <span class="gre-word" data-word="visceral">visceral</span> in a way that language cannot reach, and reaching for language anyway is a kind of <span class="gre-word" data-word="hubris">hubris</span> I want to avoid. I will simply say: it was the most real thing I have ever experienced, and I would not wish it on anyone, and it has made me more <span class="gre-word" data-word="circumspect">circumspect</span> about every other claim I have ever made about knowing something.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 5 · The Years</span>
+
+<p>Seven years. I went back to work eventually — I am a structural engineer, which is a profession concerned with how things hold together under force, and I found, returning to it, that I had a new relationship with the question. I was <span class="gre-word" data-word="meticulous">meticulous</span> in a way I had not been before. I was <span class="gre-word" data-word="tenacious">tenacious</span> about detail. I was also, to my colleagues' occasional <span class="gre-word" data-word="perturbation">perturbation</span>, prone to long silences during which I appeared to be somewhere else entirely.</p>
+
+<p>I was somewhere else entirely. This is not a figure of speech. Part of me has remained on that mountain — not in a <span class="gre-word" data-word="morbid">morbid</span> way, but in the way that transformative experiences remain with you: not as trauma but as landscape. Something in me lives permanently at altitude. It makes the low places both more <span class="gre-word" data-word="mundane">mundane</span> and more precious.</p>
+
+<p>I am not <span class="gre-word" data-word="stoic">stoic</span> about his loss — I do not think stoicism is the right response to grief, any more than <span class="gre-word" data-word="loquacious">loquacious</span> expression is. I think grief is what it is, and what it asks of you is simply to carry it honestly, without either hiding it or making it the whole of who you are.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 6 · What He Left</span>
+
+<p>Daro left his notebooks. Thirty years of them — routes, weather observations, the kind of <span class="gre-word" data-word="erudite">erudite</span> <span class="gre-word" data-word="marginal">marginal</span> notes that climbers make, full of information useful only in context. I have read them all. I have read them more than once. They are, in the most <span class="gre-word" data-word="palpable">palpable</span> and intimate way, him — his voice, his way of thinking, his particular <span class="gre-word" data-word="felicitous">felicitous</span> way of describing the colour of light at altitude as though it were a language he was slowly learning to speak.</p>
+
+<p>I keep them on the shelf beneath the window that faces the mountains. Some mornings I take one down and read a page, and it is enough. It is not everything. But grief, I have learned, does not resolve into everything. It resolves into enough — into a <span class="gre-word" data-word="placid">placid</span> coexistence with absence, the way you learn to live in a house that has a room you no longer enter but whose door you can pass without stopping.</p>
+
+<hr class="chapter-divider"><span class="chapter-divider-label">Chapter 7 · The Mountain, Still</span>
+
+<p>I have been back to Kangchenjunga once, two years ago. Not to summit. I went to Camp Two — the last place I had seen him — and sat there for a day and a night. The mountain was <span class="gre-word" data-word="placid">placid</span> that day, which surprised me. I had expected something more <span class="gre-word" data-word="ominous">ominous</span>. Instead it was simply — beautiful. Cold and high and entirely indifferent, as he had always said.</p>
+
+<p>I understood, sitting there, that the mountain had not taken him in the way you take something. It had simply been what it was, and he had been where he was, and physics had been physics. There was no <span class="gre-word" data-word="malice">malice</span> in it. There was no <span class="gre-word" data-word="nefarious">nefarious</span> intention. There was only the world, being the world, with the <span class="gre-word" data-word="relentless">relentless</span> consistency of a world that does not make exceptions.</p>
+
+<p>I came down from the mountain carrying something lighter than what I had brought up. Not resolution — I am <span class="gre-word" data-word="circumspect">circumspect</span> about words like resolution. But something like acceptance, which is different. Acceptance does not mean that it is fine. It means that it is true, and that you have decided to live inside the truth rather than beside it.</p>
+
+<p>The view from my window is the same every morning. The mountains do not care. This is, as my brother always said, the most liberating thing about them.</p>
+
+<p><em>The end.</em></p>
+</div>
+<div class="story-hint">
+  <div class="hint-item"><span class="gre-word" style="pointer-events:none">blue word</span> = GRE card</div>
+  <div class="hint-item"><span class="any-word" style="pointer-events:none">grey word</span> = quick meaning</div>
+</div>
 `
 };
 
-const SIMPLE_WORDS_EXTRA = {
-  parchment:{pos:"noun",def:"Stiff material made from dried animal skin, used for writing before paper; here meaning old, yellowed paper."},
+const EXTRA_SIMPLE = {
+  parchment:{pos:"noun",def:"Old, stiff writing material made from dried animal skin; here used to describe the smell of aged paper."},
   hover:{pos:"verb",def:"To remain suspended in one place in the air; to stay close without settling."},
-  trespass:{pos:"noun",def:"Entering someone's property or private space without permission; here used metaphorically for reading private letters."},
-  provenance:{pos:"noun",def:"The origin or source of something; in archiving, the documented history of where an item came from."},
-  repository:{pos:"noun",def:"A place where things are stored and kept safe; a storage centre or archive."},
-  satellite:{pos:"noun",def:"An object placed in orbit around Earth, used here to refer to GPS and satellite mapping technology."},
-  architecture:{pos:"noun",def:"The style and design of buildings; the art and science of designing structures."},
-  plateau:{pos:"noun",def:"A flat area of high ground; an elevated plain."},
-  solicitor:{pos:"noun",def:"A type of lawyer in the UK who advises clients, drafts documents, and can represent them in lower courts."},
-  pharmaceuticals:{pos:"noun",def:"Medicinal drugs; the industry that develops and manufactures medicine."},
-  injunction:{pos:"noun",def:"A legal order requiring someone to do or stop doing something; a court order preventing an action."},
+  trespass:{pos:"noun",def:"Entering private space without permission; here used metaphorically for reading private letters."},
+  provenance:{pos:"noun",def:"The documented origin or history of something; where an archived item came from."},
+  repository:{pos:"noun",def:"A place where things are stored safely; an archive or storage centre."},
+  satellite:{pos:"noun",def:"An object orbiting Earth used for navigation and mapping; GPS technology."},
+  architecture:{pos:"noun",def:"The style and design of buildings; the art of designing structures."},
+  plateau:{pos:"noun",def:"A flat area of elevated ground; a high plain."},
+  solicitor:{pos:"noun",def:"A UK lawyer who advises clients, drafts legal documents, and handles non-courtroom legal matters."},
+  pharmaceuticals:{pos:"noun",def:"Medical drugs; the industry that develops and manufactures medicine."},
+  injunction:{pos:"noun",def:"A legal court order requiring someone to do or stop doing something."},
   courtroom:{pos:"noun",def:"The room in a law court where trials are held before a judge."},
   shyness:{pos:"noun",def:"Nervousness or discomfort in social situations; self-consciousness around others."},
-  infatuation:{pos:"noun",def:"An intense but short-lived and often irrational passion for someone."},
+  infatuation:{pos:"noun",def:"An intense but short-lived and irrational passion for someone."},
   archive:{pos:"noun",def:"A place where historical documents and records are kept and preserved."},
   jury:{pos:"noun",def:"A group of people sworn to give a verdict in a legal trial."},
   alibi:{pos:"noun",def:"Evidence that a person was somewhere else when a crime was committed."},
-  dismantled:{pos:"verb",def:"Systematically took apart or destroyed piece by piece."},
-  contradiction:{pos:"noun",def:"A statement or fact that is opposed to or inconsistent with another."},
   evidence:{pos:"noun",def:"Facts or information indicating whether something is true; proof used in a legal case."},
   foreman:{pos:"noun",def:"The leader of a jury who announces the verdict on behalf of the group."},
-  partner:{pos:"noun",def:"A person who shares in a business or professional relationship."},
-  partnership:{pos:"noun",def:"A business relationship shared between two or more people."},
-  colleagues:{pos:"noun",def:"People one works with professionally."},
-  neighbor:{pos:"noun",def:"A person who lives near or next door to another."},
-  prosecutor:{pos:"noun",def:"A lawyer who conducts the case against a defendant in a criminal court."},
-  railing:{pos:"noun",def:"A barrier made of rails used to prevent falls or define a space."},
-  corridor:{pos:"noun",def:"A long passage in a building from which doors lead into rooms."},
-  deliberated:{pos:"verb",def:"Engaged in careful consideration; discussed formally as a group."}
+  cathedral:{pos:"noun",def:"A large, important Christian church; here used as a metaphor for something built slowly over generations."},
+  mechanism:{pos:"noun",def:"The way something works; the process or system by which something functions."},
+  tremor:{pos:"noun",def:"An involuntary shaking movement of the body, often caused by illness or emotion."},
+  misappropriation:{pos:"noun",def:"The dishonest taking of something, especially money or credit, for one's own use."},
+  fraudulent:{pos:"adjective",def:"Obtained or done by deception; involving fraud or dishonesty."},
+  insufficient:{pos:"adjective",def:"Not enough; failing to meet what is needed or required."},
+  morbid:{pos:"adjective",def:"Having an unhealthy interest in death or suffering; gloomy or dark in tone."},
+  hubris:{pos:"noun",def:"Excessive pride or self-confidence, especially when it leads to downfall."},
+  marginal:{pos:"adjective",def:"Written in the margins; of minor importance; on the edge."},
+  negligent:{pos:"adjective",def:"Failing to take proper care; careless about one's responsibilities."},
+  qualia:{pos:"noun",def:"The subjective, conscious experiences of perception — the 'what it feels like' of sensation (philosophy term)."},
+  quixotic:{pos:"adjective",def:"Exceedingly idealistic; impractically romantic or chivalrous; tilting at windmills."},
+  quantifiable:{pos:"adjective",def:"Able to be measured or expressed as a number."},
+  sophistry:{pos:"noun",def:"Clever but misleading reasoning; an argument that seems valid but is actually flawed."},
+  skepticism:{pos:"noun",def:"Doubt or questioning; reluctance to accept claims without evidence."},
+  complicated:{pos:"adjective",def:"Involving many different elements; difficult to understand or deal with."},
+  modest:{pos:"noun",def:"Not large or showy; humble in size or amount."},
+  cowardly:{pos:"adjective",def:"Lacking courage; not willing to face danger or difficulty."},
+  vulnerability:{pos:"noun",def:"The quality of being exposed to harm or risk; openness to emotional hurt."},
+  niece:{pos:"noun",def:"The daughter of one's brother or sister."},
+  cathartic:{pos:"adjective",def:"Providing psychological relief through the expression of strong emotions."},
+  cadence:{pos:"noun",def:"The rhythm or flow of a voice or piece of music; the rise and fall of sound."},
+  plaque:{pos:"noun",def:"A flat piece of metal or stone with writing on it, attached to a wall to commemorate a person or event."},
+  pedantry:{pos:"noun",def:"Excessive concern with minor details and rules; the behaviour of a pedant."},
+  resplendent:{pos:"adjective",def:"Attractive and impressive through being richly colourful or ornate."},
+  labyrinthine:{pos:"adjective",def:"Resembling a labyrinth; extremely complex and confusing."},
+  obscure:{pos:"adjective",def:"Not discovered or known about; not clearly expressed or easily understood."},
+  palimpsest:{pos:"noun",def:"A manuscript where writing has been erased and rewritten; something altered but bearing traces of its earlier form."},
+  solitary:{pos:"adjective",def:"Done or existing alone; without companions."},
+  persistent:{pos:"adjective",def:"Continuing firmly despite opposition or difficulty."},
+  awkward:{pos:"adjective",def:"Causing or feeling embarrassment or inconvenience; not graceful."},
+  perturbation:{pos:"noun",def:"Anxiety or mental unease; a state of being worried or disturbed."},
+  inefficacious:{pos:"adjective",def:"Not producing the desired effect; failing to accomplish what is intended."}
 };
-Object.assign(simpleW, SIMPLE_WORDS_EXTRA);
+Object.assign(simpleW, EXTRA_SIMPLE);
 
 const seen = new Set();
 let curIdx = 0;
 let curStory = null;
 let isDark = window.matchMedia('(prefers-color-scheme:dark)').matches;
 
-function setStoryTheme(story) {
+function setTheme(m) {
   const r = document.documentElement.style;
-  const c = isDark ? story.colorDark : story.color;
-  const bg = isDark ? story.colorBgDark : story.colorBg;
-  const bd = isDark ? story.colorBorderDark : story.colorBorder;
-  r.setProperty('--story-color', c);
-  r.setProperty('--story-bg', bg);
-  r.setProperty('--story-border', bd);
+  const c = isDark ? m.cd : m.c;
+  const cb = isDark ? m.cdb : m.cb;
+  const cborder = isDark ? (m.cdb || m.cdb) : (m.cb || m.cb);
+  r.setProperty('--sc', c);
+  r.setProperty('--sc-bg', cb);
+  r.setProperty('--sc-border', isDark ? c+'55' : c+'33');
   document.getElementById('logo-dot').style.background = c;
   document.getElementById('prog-fill').style.background = c;
 }
 
-function renderStoryCards() {
-  const container = document.getElementById('story-cards');
-  container.innerHTML = STORIES.map(s => {
-    const c = isDark ? s.colorDark : s.color;
-    const bg = isDark ? s.colorBgDark : s.colorBg;
-    const bd = isDark ? s.colorBorderDark : s.colorBorder;
-    return `<div class="story-card" onclick="openStory('${s.id}')" style="border-color:${bd}">
-      <span class="sc-emoji">${s.emoji}</span>
-      <div class="sc-genre" style="color:${c}">${s.genre}</div>
-      <div class="sc-title">${s.title}</div>
-      <div class="sc-sub">${s.subtitle}</div>
-      <div class="sc-desc">${s.desc}</div>
-      <div class="sc-meta">
-        <span class="sc-tag">${s.chapters} chapters</span>
-        <span class="sc-tag">${s.wordCount}+ GRE words</span>
-        <button class="sc-read" style="background:${c};color:#fff;margin-left:auto" onclick="event.stopPropagation();openStory('${s.id}')">Read →</button>
+function renderGrid() {
+  document.getElementById('story-grid').innerHTML = STORY_META.map(m => {
+    const c = isDark ? m.cd : m.c;
+    return `<div class="story-card" onclick="openStory('${m.id}')" style="border-top:3px solid ${c}">
+      <span class="sc-emoji">${m.emoji}</span>
+      <div class="sc-genre" style="color:${c}">${m.genre}</div>
+      <div class="sc-title">${m.title}</div>
+      <div class="sc-sub">${m.sub}</div>
+      <div class="sc-desc">${m.desc}</div>
+      <div class="sc-footer">
+        <span class="sc-tag">${m.ch} ch.</span>
+        <span class="sc-tag">${m.wc}+ words</span>
+        <button class="sc-btn" style="background:${c};color:#fff" onclick="event.stopPropagation();openStory('${m.id}')">Read →</button>
       </div>
     </div>`;
   }).join('');
 }
 
 function openStory(id) {
-  const story = STORIES.find(s => s.id === id);
-  curStory = story;
-  setStoryTheme(story);
+  curStory = STORY_META.find(m => m.id === id);
+  setTheme(curStory);
   document.getElementById('view-picker').style.display = 'none';
   document.getElementById('view-reading').style.display = 'block';
   document.getElementById('story-content').innerHTML = STORY_HTML[id];
-  attachWordListeners();
-  window.scrollTo(0,0);
+  attachListeners();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function showPicker() {
   document.getElementById('view-picker').style.display = 'block';
   document.getElementById('view-reading').style.display = 'none';
-  renderStoryCards();
+  renderGrid();
 }
 
-function attachWordListeners() {
+function attachListeners() {
   document.querySelectorAll('.gre-word').forEach(el => {
-    el.onclick = () => showGreWord(el.dataset.word);
+    el.onclick = () => showWord(el.dataset.word);
   });
   document.querySelectorAll('.any-word').forEach(el => {
-    el.onclick = (e) => { e.stopPropagation(); showSimpleWord(el.dataset.word, el); };
+    el.onclick = e => { e.stopPropagation(); showSimple(el.dataset.word, el); };
   });
 }
 
-function toggleProgress() {
-  document.getElementById('progress-panel').classList.toggle('open');
+function toggleDrawer() {
+  document.getElementById('prog-drawer').classList.toggle('open');
 }
 
 function switchTab(name, btn) {
@@ -1142,53 +1820,51 @@ function switchTab(name, btn) {
   document.getElementById('panel-'+name).classList.add('active');
   btn.classList.add('active');
   if (name === 'glossary') renderGlossary('');
-  if (name === 'stories') renderStoryCards();
+  else renderGrid();
 }
 
 function switchTabMob(name) {
   document.querySelectorAll('.mob-tab').forEach(b => b.classList.remove('active'));
   document.getElementById('mob-'+name).classList.add('active');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('dt-'+name).classList.add('active');
+  document.getElementById('dt-'+name)?.classList.add('active');
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-'+name).classList.add('active');
   if (name === 'glossary') renderGlossary('');
-  if (name === 'stories') renderStoryCards();
+  else renderGrid();
 }
 
-function showGreWord(word) {
+function showWord(word) {
   const idx = W.findIndex(w => w.w === word);
   if (idx === -1) return;
   curIdx = idx; seen.add(word);
-  renderPopup(idx);
+  renderCard(idx);
   document.getElementById('overlay').classList.add('show');
   updateProgress();
 }
 
-function renderPopup(idx) {
+function renderCard(idx) {
   const w = W[idx];
   document.getElementById('pw-word').textContent = w.w.charAt(0).toUpperCase() + w.w.slice(1);
   document.getElementById('pw-pos').textContent = w.pos;
-  document.getElementById('pw-num').textContent = 'Word ' + w.n + ' of 333';
+  document.getElementById('pw-num').textContent = w.n + ' / 333';
   document.getElementById('pw-chap').textContent = w.ch;
-  document.getElementById('popup-body').innerHTML = `
-    <div class="popup-row"><div class="popup-label">Root</div><div class="popup-val"><span class="root-pill">${w.root}</span></div></div>
-    <div class="popup-row"><div class="popup-label">Definition</div><div class="popup-val">${w.def}</div></div>
-    <div class="popup-row"><div class="popup-label">Memory hook</div><div class="popup-val"><div class="hook-box">${w.hook}</div></div></div>
-    <div class="popup-row"><div class="popup-label">Example</div><div class="popup-val"><div class="example-text">${w.ex}</div></div></div>
-    <div class="popup-row"><div class="popup-label">GRE usage</div><div class="popup-val"><span class="gre-note">${w.gre}</span></div></div>
-    <div class="popup-row"><div class="popup-label">Antonyms</div><div class="popup-val">${w.ant.map(a=>`<span class="tag">${a}</span>`).join('')}</div></div>
-    <div class="popup-row"><div class="popup-label">Related</div><div class="popup-val">${w.rel.map(r=>`<span class="tag related">${r}</span>`).join('')}</div></div>
+  document.getElementById('pw-nav-info').textContent = w.ch;
+  document.getElementById('card-body').innerHTML = `
+    <div class="card-row"><div class="card-label">Root</div><div class="card-val"><span class="root-pill">${w.root}</span></div></div>
+    <div class="card-row"><div class="card-label">Definition</div><div class="card-val">${w.def}</div></div>
+    <div class="card-row"><div class="card-label">Hook</div><div class="card-val"><div class="hook-box">${w.hook}</div></div></div>
+    <div class="card-row"><div class="card-label">Example</div><div class="card-val"><div class="ex-text">${w.ex}</div></div></div>
+    <div class="card-row"><div class="card-label">GRE tip</div><div class="card-val"><div class="gre-tip">${w.gre}</div></div></div>
+    <div class="card-row"><div class="card-label">Antonyms</div><div class="card-val"><div class="tag-group">${w.ant.map(a=>`<span class="tag">${a}</span>`).join('')}</div></div></div>
+    <div class="card-row"><div class="card-label">Related</div><div class="card-val"><div class="tag-group">${w.rel.map(r=>`<span class="tag rel">${r}</span>`).join('')}</div></div></div>
   `;
-  document.getElementById('popup-body').parentElement.scrollTop = 0;
-  document.querySelector('.word-popup').scrollTop = 0;
+  document.getElementById('word-popup').scrollTop = 0;
 }
 
 function navWord(d) {
   curIdx = (curIdx + d + W.length) % W.length;
-  seen.add(W[curIdx].w);
-  renderPopup(curIdx);
-  updateProgress();
+  seen.add(W[curIdx].w); renderCard(curIdx); updateProgress();
 }
 
 function closePopup() { document.getElementById('overlay').classList.remove('show'); }
@@ -1196,23 +1872,22 @@ function closeOverlay(e) { if (e.target === document.getElementById('overlay')) 
 
 function updateProgress() {
   const n = seen.size;
-  document.getElementById('prog-fill').style.width = (n / 333 * 100) + '%';
+  document.getElementById('prog-fill').style.width = (n/333*100) + '%';
   document.getElementById('prog-count').textContent = n + ' / 333';
 }
 
-function showSimpleWord(word, el) {
-  const data = simpleW[word];
-  if (!data) return;
+function showSimple(word, el) {
+  const d = simpleW[word]; if (!d) return;
   const p = document.getElementById('spop');
   document.getElementById('sp-w').textContent = word;
-  document.getElementById('sp-p').textContent = data.pos;
-  document.getElementById('sp-d').textContent = data.def;
+  document.getElementById('sp-p').textContent = d.pos;
+  document.getElementById('sp-d').textContent = d.def;
   const r = el.getBoundingClientRect();
   let top = r.bottom + window.scrollY + 8;
   let left = r.left + window.scrollX;
   if (left + 280 > window.innerWidth) left = window.innerWidth - 285;
-  p.style.top = top + 'px';
-  p.style.left = left + 'px';
+  if (top + 120 > window.innerHeight + window.scrollY) top = r.top + window.scrollY - 120;
+  p.style.top = top + 'px'; p.style.left = left + 'px';
   p.classList.add('show');
 }
 
@@ -1223,18 +1898,18 @@ document.addEventListener('click', e => {
 
 function renderGlossary(f) {
   const fl = f.toLowerCase();
-  const filtered = W.filter(w => w.w.includes(fl) || w.def.toLowerCase().includes(fl) || w.ch.toLowerCase().includes(fl));
-  const container = document.getElementById('glossary-list');
-  if (!filtered.length) { container.innerHTML = '<p style="color:var(--text3);font-size:14px;padding:20px 0">No words match.</p>'; return; }
+  const filt = W.filter(w => w.w.includes(fl) || w.def.toLowerCase().includes(fl) || w.ch.toLowerCase().includes(fl));
+  const c = document.getElementById('glossary-list');
+  if (!filt.length) { c.innerHTML = '<p style="color:var(--text3);font-size:14px;padding:20px 0">No words match.</p>'; return; }
   const byC = {};
-  filtered.forEach(w => { if (!byC[w.ch]) byC[w.ch] = []; byC[w.ch].push(w); });
-  container.innerHTML = Object.entries(byC).map(([ch, words]) => `
-    <div class="glossary-section">
-      <div class="section-title">${ch}</div>
-      ${words.map(w => `<div class="word-row" onclick="showGreWord('${w.w}')">
+  filt.forEach(w => { if (!byC[w.ch]) byC[w.ch]=[]; byC[w.ch].push(w); });
+  c.innerHTML = Object.entries(byC).map(([ch, words]) => `
+    <div class="g-section">
+      <div class="g-section-title">${ch}</div>
+      ${words.map(w=>`<div class="word-row" onclick="showWord('${w.w}')">
         <div><div class="wr-word">${w.w.charAt(0).toUpperCase()+w.w.slice(1)}</div><div class="wr-pos">${w.pos}</div></div>
         <div class="wr-def">${w.def}</div>
-        <div class="wr-arrow">→</div>
+        <div class="wr-arr">›</div>
       </div>`).join('')}
     </div>`).join('');
 }
@@ -1243,11 +1918,11 @@ function filterGlossary(v) { renderGlossary(v); }
 
 window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', e => {
   isDark = e.matches;
-  if (curStory) setStoryTheme(curStory);
-  renderStoryCards();
+  if (curStory) setTheme(curStory);
+  renderGrid();
 });
 
-renderStoryCards();
+renderGrid();
 </script>
 </body>
 </html>
