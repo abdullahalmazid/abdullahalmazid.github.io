@@ -67,6 +67,7 @@ h1 span{display:block;font-size:17px;font-weight:500;color:var(--mute);margin-to
     <button class="btn" id="vBD" aria-pressed="true">Bangladesh</button>
     <button class="btn" id="vBasin" aria-pressed="false">To the sources</button>
     <button class="btn" id="vReset" title="Clear selection">Clear</button>
+    <button class="btn" id="vTheme" aria-label="Switch colour theme">Light mode</button>
   </div>
   <div id="scroll">
     <style>
@@ -525,8 +526,12 @@ function applyTheme() {
   junctionPts.material.color.setHex(P.jn); dirPts.material.color.setHex(P.dir); srcPts.material.color.setHex(P.src); beacons.material.color.setHex(P.src);
   R.forEach(r => r.color = P.r[r.rank - 1]); restyle();
 }
-new MutationObserver(applyTheme).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+function themeLabel() { $('vTheme').textContent = isDark() ? 'Light mode' : 'Dark mode'; }
+$('vTheme').onclick = () => { const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('bdr-theme', t); } catch (e) {} themeLabel(); };
+try { const t = localStorage.getItem('bdr-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+themeLabel();
+new MutationObserver(() => { applyTheme(); themeLabel(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); themeLabel(); });
 
 // ---------- loop ----------
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); mats.forEach(m => m.resolution.set(w, h)); }
