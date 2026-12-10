@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Story of Heat</title>
+<meta name="claude:search" content="A long illustrated lesson that tells the whole history and theory of thermodynamics, from fire and Greek ideas to thermometers, caloric, Carnot, Joule, Kelvin, entropy and the modern kelvin. Readers scroll through chapters with detailed experiments, 3D tilting cards, flip cards for the four laws, and hands-on labs: a mixing calculator, Joule's paddle wheel, a gas thermometer, a Carnot engine and a quiz. Like an interactive physics textbook chapter or museum exhibit on heat and temperature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a long but friendly textbook chapter for a student
+   IDEA a museum of heat: each era is a gallery room, each experiment a lab bench card
+   PICTURE a working heat engine: heat falls from a hot body through a turning wheel into a cold body
+   COLOUR white ground, ink, ember red for hot, ice blue for cold, a deep furnace-night hero band
+   TYPE Fraunces display + Source Sans 3 text
+   LAYOUT hero band with title and engine; chapters as text beside lab cards; labs as panels; stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#15171c,#e8ecf1);--mute:light-dark(#4f5662,#a7b0bc);--panel:light-dark(#f3f5f8,#151b24);--panel2:light-dark(#ffffff,#1a2230);--line:light-dark(#d9dee5,#2a3442);--hot:light-dark(#cf3a1c,#ff6b42);--hot2:light-dark(#fde9e3,#3a1a12);--cold:light-dark(#1462b8,#5eaaff);--cold2:light-dark(#e4effb,#11233a);--gold:light-dark(#a86a00,#f2b84b);--night:#0e1726;--sh:light-dark(rgba(20,30,50,.14),rgba(0,0,0,.5))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll,pre{overflow-x:auto}
+.hot{color:var(--hot)}.cold{color:var(--cold)}
+.f{font-family:Fraunces,Georgia,serif}
+.eq{font-family:Fraunces,Georgia,serif;font-size:21px;background:var(--panel);border-radius:10px;padding:10px 16px;display:inline-block;margin:4px 0 14px;white-space:nowrap;max-width:100%;overflow-x:auto}
+.era{display:inline-block;font-weight:700;font-size:15px;color:var(--hot);margin-bottom:6px}
+.tilt{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0!important;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;text-align:left;flex:none;max-width:45%}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--night);color:#eef3fa;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);color:#fff;margin-bottom:.3em}
+.hero p{color:#c9d4e3;font-size:18px}
+.hero .lead b{color:#ffb199}
+.stage{perspective:1100px}
+.engine{background:linear-gradient(160deg,#16243a,#0b1320);border-radius:22px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);transform:rotateX(8deg) rotateY(-10deg)}
+.engine svg{display:block;width:100%;height:auto}
+.wheel{transform-origin:200px 215px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{animation:fall 2.4s linear infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(74px);opacity:0}}
+.lift{animation:lift 6s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(18px)}50%{transform:translateY(-18px)}}
+.qline{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.qline span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px;color:#dfe7f2}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.engine{transform:none}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>The story of heat</h1>
+      <p class="lead">How people went from <b>feeling</b> hot and cold to <b>measuring</b> heat in joules and temperature in kelvins, without ever needing heat to measure heat.</p>
+      <p>This lesson follows every step in order: the ideas, the people, the instruments and each experiment, with the reasoning behind it. Labs along the way let you try the experiments yourself.</p>
+      <div class="qline"><span>About 2,500 years</span><span>40+ scientists</span><span>5 hands-on labs</span><span>4 laws</span></div>
+    </div>
+    <div class="stage">
+      <div class="engine tilt" id="engine">
+        <svg viewBox="0 0 400 430" role="img" aria-label="A heat engine: heat flows from a hot body through a turning wheel into a cold body while a weight is lifted">
+          <defs>
+            <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a4c"/><stop offset="1" stop-color="#d2361a"/></linearGradient>
+            <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#1a4f9c"/></linearGradient>
+            <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e1ec"/><stop offset="1" stop-color="#7d8ba0"/></linearGradient>
+          </defs>
+          <rect x="60" y="30" width="280" height="76" rx="14" fill="url(#gh)"/>
+          <rect x="60" y="30" width="280" height="10" rx="5" fill="#ffd1b8" opacity=".55"/>
+          <text x="200" y="66" text-anchor="middle" fill="#fff" font-size="20" font-family="Fraunces,serif" font-weight="650">Hot body</text>
+          <text x="200" y="89" text-anchor="middle" fill="#ffe5da" font-size="14">gives heat Q in</text>
+          <g fill="#ffb06b">
+            <circle class="dot" cx="185" cy="112" r="5"/><circle class="dot" cx="200" cy="112" r="5" style="animation-delay:.8s"/><circle class="dot" cx="215" cy="112" r="5" style="animation-delay:1.6s"/>
+          </g>
+          <ellipse cx="200" cy="290" rx="78" ry="12" fill="#000" opacity=".35"/>
+          <g class="wheel">
+            <circle cx="200" cy="215" r="58" fill="none" stroke="url(#gm)" stroke-width="12"/>
+            <circle cx="200" cy="215" r="14" fill="url(#gm)"/>
+            <g stroke="#aab6c6" stroke-width="5" stroke-linecap="round">
+              <line x1="200" y1="161" x2="200" y2="269"/><line x1="146" y1="215" x2="254" y2="215"/><line x1="162" y1="177" x2="238" y2="253"/><line x1="238" y1="177" x2="162" y2="253"/>
+            </g>
+          </g>
+          <circle cx="200" cy="215" r="64" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+          <line x1="258" y1="215" x2="318" y2="215" stroke="#f2b84b" stroke-width="4"/>
+          <line x1="330" y1="150" x2="330" y2="215" stroke="#f2b84b" stroke-width="3"/>
+          <g class="lift"><rect x="312" y="150" width="36" height="34" rx="5" fill="#f2b84b"/><rect x="312" y="150" width="36" height="7" rx="3" fill="#ffe2a3"/></g>
+          <text x="330" y="248" text-anchor="middle" fill="#f8d48a" font-size="14">work W</text>
+          <g fill="#7cc0ff">
+            <circle class="dot" cx="185" cy="282" r="5" style="animation-delay:.4s"/><circle class="dot" cx="215" cy="282" r="5" style="animation-delay:1.2s"/>
+          </g>
+          <rect x="60" y="356" width="280" height="62" rx="14" fill="url(#gc)"/>
+          <rect x="60" y="356" width="280" height="9" rx="5" fill="#cfe6ff" opacity=".5"/>
+          <text x="200" y="386" text-anchor="middle" fill="#fff" font-size="20" font-family="Fraunces,serif" font-weight="650">Cold body</text>
+          <text x="200" y="406" text-anchor="middle" fill="#dcecff" font-size="14">receives heat Q out</text>
+          <text x="30" y="222" fill="#c9d4e3" font-size="14">Engine</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:100%}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;background:var(--panel);min-height:40px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--hot2);color:var(--hot);outline:none}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+</style>
+<nav class="nav" aria-label="Chapters"><div class="scroll">
+  <a href="#map">The big picture</a><a href="#ancient">Fire and the Greeks</a><a href="#medieval">Degrees of heat</a><a href="#thermo">First thermometers</a><a href="#scales">Fixed points</a><a href="#gas">Gas laws</a><a href="#black">Heat vs temperature</a><a href="#caloric">Caloric</a><a href="#steam">Steam engines</a><a href="#carnot">Carnot</a><a href="#joule">Energy</a><a href="#kelvin">Kelvin's scale</a><a href="#gasthermo">Gas thermometer</a><a href="#entropy">Second law</a><a href="#atoms">Atoms</a><a href="#cold">Absolute zero</a><a href="#modern">Today</a><a href="#laws">Four laws</a><a href="#timeline">Timeline</a><a href="#formulas">Formulas</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<style>
+.map{background:var(--panel)}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px;counter-reset:c}
+.link{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 24px var(--sh);position:relative}
+.link b{display:block;font-family:Fraunces,serif;font-size:19px;margin-bottom:4px}
+.link small{color:var(--mute);font-size:15px;display:block}
+.link.h{border-top:5px solid var(--hot)}.link.c{border-top:5px solid var(--cold)}.link.g{border-top:5px solid var(--gold)}
+.qbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.qbox{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band map" id="map"><div class="wrap">
+  <div class="qbox">
+    <div>
+      <h2>The puzzle this whole story solves</h2>
+      <p>To calculate heat we use <span class="f">Q = m c ΔT</span>. But to know the specific heat <i>c</i>, we must already measure heat. And to measure temperature, we need a thermometer, which depends on how some material expands. It looks like a circle with no starting point.</p>
+      <p>The way out took 2,500 years to find: <b>heat is measured as energy, using work or electricity</b>, which need no thermal reference at all. <b>Temperature is defined through ideal engines</b>, which do not depend on any material. Everything else is built on these two.</p>
+    </div>
+    <div>
+      <h3>The chain of references today</h3>
+      <p>Each step rests only on the one before it. Nothing loops back.</p>
+    </div>
+  </div>
+  <div class="chain">
+    <div class="link g tilt"><b>Work and electricity</b><small>W = mgh, E = V·I·t. Pure mechanics and electrical standards.</small></div>
+    <div class="link h tilt"><b>Heat in joules</b><small>Joule: heat is energy, so known work makes known heat.</small></div>
+    <div class="link h tilt"><b>Specific heats</b><small>c = energy ÷ (mass × temperature rise), measured directly.</small></div>
+    <div class="link c tilt"><b>Kelvin temperature</b><small>Defined by heat ratios of a perfect engine. No material.</small></div>
+    <div class="link c tilt"><b>Gas thermometer</b><small>Proven to read Kelvin temperature. Calibrates all others.</small></div>
+  </div>
+</div></section>
+
+<style>
+.ch .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.ch .grid{grid-template-columns:minmax(0,1fr)}}
+.ch.alt{background:var(--panel)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:18px 0 6px}
+.who{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 8px 20px var(--sh)}
+.who b{font-family:Fraunces,serif;font-size:19px;display:block}
+.who i{font-style:normal;color:var(--mute);font-size:14px;display:block;margin-bottom:6px}
+.who p{font-size:15.5px;margin:0}
+.lab{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 34px var(--sh);margin-bottom:18px}
+.lab h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lab .tag{font-family:"Source Sans 3",sans-serif;font-size:13px;font-weight:700;color:var(--cold);background:var(--cold2);border-radius:999px;padding:3px 10px;letter-spacing:0}
+.lab dl{margin:0;display:grid;gap:8px}
+.lab dt{font-weight:700;font-size:15px;color:var(--hot)}
+.lab dd{margin:0 0 6px;font-size:15.5px}
+.lab ol{margin:0 0 6px;padding-left:1.2em;font-size:15.5px}
+.lab ol li{margin-bottom:4px}
+.lab svg{width:100%;height:auto;display:block;margin:6px 0 12px;background:var(--panel);border-radius:12px}
+.lab svg text{font-family:"Source Sans 3",sans-serif;font-size:13px;fill:var(--ink)}
+.key{border-left:5px solid var(--hot);border-radius:0;background:var(--hot2);padding:14px 18px;margin:14px 0}
+.key.c{border-color:var(--cold);background:var(--cold2)}
+.key p{margin:0}
+</style>
+
+<section class="band ch" id="ancient"><div class="wrap">
+  <span class="era">Prehistory to 170 AD</span>
+  <h2>Fire, feeling, and the first ideas about heat</h2>
+  <div class="grid">
+    <div>
+      <p>People controlled fire for hundreds of thousands of years before anyone tried to explain it. From daily experience they knew three things: fire warms, cooks and melts; rubbing sticks together makes them hot; and when a hot thing touches a cold thing, the hot one cools, the cold one warms, and after a while both feel <b>the same</b>.</p>
+      <div class="key"><p><b>This last observation is the true starting point of thermodynamics.</b> Two bodies in contact reach a common state and stop changing. That shared state is what we later call "the same temperature". It was first only a label for "equally hot", not a number. Much later it became the zeroth law.</p></div>
+      <p>The Greeks were the first to try to explain heat instead of just using it. Their answers split into two camps that would argue for 2,000 years: heat as a <b>quality or substance</b>, and heat as <b>motion of tiny particles</b>.</p>
+      <div class="people">
+        <div class="who tilt"><b>Heraclitus</b><i>about 500 BC</i><p>Said fire is the basic stuff of the world, always changing. Heat and change were linked from the very beginning.</p></div>
+        <div class="who tilt"><b>Empedocles</b><i>about 450 BC</i><p>Proposed four elements: earth, water, air and fire. A hot body was one with more fire in it.</p></div>
+        <div class="who tilt"><b>Aristotle</b><i>about 350 BC</i><p>Every substance has qualities: hot or cold, wet or dry. Fire is hot and dry, water cold and wet. Hot was a quality like colour, so it could not be counted. This view ruled for 1,900 years.</p></div>
+        <div class="who tilt"><b>Democritus and Lucretius</b><i>about 400 BC and 50 BC</i><p>Everything is made of tiny atoms moving in empty space. Lucretius linked heat to the motion and shape of atoms. This was almost the modern answer, but it was ignored for centuries.</p></div>
+        <div class="who tilt"><b>Philo and Heron</b><i>about 200 BC and 60 AD</i><p>Engineers of Byzantium and Alexandria. Described devices where heated air expands and pushes water along a tube. Heron also built the aeolipile, a ball spun by steam jets.</p></div>
+        <div class="who tilt"><b>Galen</b><i>about 170 AD</i><p>Greek doctor in Rome. Graded heat and cold in four degrees either side of a neutral point, and suggested making that neutral point by mixing equal amounts of boiling water and ice.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>Heron's air-expansion device <span class="tag">Experiment</span></h3>
+        <svg viewBox="0 0 320 190" aria-label="A sealed globe of air in the sun connected by a bent tube to a water vessel">
+          <circle cx="80" cy="80" r="44" fill="var(--hot2)" stroke="var(--hot)" stroke-width="2"/>
+          <text x="80" y="84" text-anchor="middle">air</text>
+          <path d="M124 80 H220 V150" fill="none" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="190" y="120" width="80" height="54" rx="6" fill="var(--cold2)" stroke="var(--cold)" stroke-width="2"/>
+          <text x="230" y="168" text-anchor="middle">water</text>
+          <g stroke="var(--gold)" stroke-width="3" stroke-linecap="round"><line x1="20" y1="20" x2="34" y2="34"/><line x1="80" y1="8" x2="80" y2="24"/><line x1="140" y1="20" x2="126" y2="34"/></g>
+          <text x="40" y="160">sunlight warms the globe</text>
+        </svg>
+        <dl>
+          <dt>Apparatus</dt><dd>A closed metal or glass globe of air, joined by a bent tube to a vessel of water.</dd>
+          <dt>What happened</dt><dd>In sunshine the air in the globe expanded and pushed bubbles or water along the tube. In shade the air shrank and water was drawn back.</dd>
+          <dt>Why it matters</dt><dd>It showed a measurable physical change, a change of volume, caused by heating. It was used as a toy, but 1,500 years later it became the first thermometer.</dd>
+        </dl>
+      </div>
+      <div class="lab">
+        <h3>Galen's neutral mixture <span class="tag">Idea</span></h3>
+        <dl>
+          <dt>Proposal</dt><dd>Mix equal amounts of boiling water and ice. The result is "neutral", neither hot nor cold. Count four degrees of heat above it and four of cold below.</dd>
+          <dt>Why it matters</dt><dd>The first idea of a fixed reference point on a scale of heat, though there was no instrument, so degrees were judged by touch and by a medicine's effect.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch alt" id="medieval"><div class="wrap">
+  <span class="era">1300s</span>
+  <h2>Can hotness be "more"? Medieval degrees of heat</h2>
+  <div class="grid">
+    <div>
+      <p>Medieval scholars inherited Aristotle's view that hot is a quality. They then asked a sharp question: when water becomes hotter, what actually increases? Is "hotness" made of parts that can be added, like length?</p>
+      <p>A group at Merton College, Oxford, now called the <b>Oxford Calculators</b> (Thomas Bradwardine, William Heytesbury, Richard Swineshead, John Dumbleton), studied the "intension and remission of forms": how a quality grows stronger or weaker. They treated degrees of heat as if they could be added and compared, just like speeds.</p>
+      <p>In Paris, <b>Nicole Oresme</b> (about 1350) drew the intensity of a quality as the height of a line standing on a base, making a kind of graph. This was one of the first times anyone drew a physical quantity as a picture with size.</p>
+    </div>
+    <div class="key c"><p><b>The step forward:</b> hotness began to be treated as something with a size, a "how much". But there was still no way to measure it. That needed an instrument, and the instrument came from Heron's old toy.</p></div>
+  </div>
+</div></section>
+
+<section class="band ch" id="thermo"><div class="wrap">
+  <span class="era">1590s to 1660s</span>
+  <h2>From thermoscope to thermometer</h2>
+  <div class="grid">
+    <div>
+      <p>During the Renaissance, the Greek engineering books of Philo and Heron were translated and printed. Scientists in Italy turned the old air-expansion toy into a real instrument.</p>
+      <div class="people">
+        <div class="who tilt"><b>Galileo Galilei</b><i>about 1593, Padua</i><p>Built a thermoscope: a glass bulb of air with a long neck dipping into water. It showed hotter or colder, but had no scale and was also moved by changes in air pressure.</p></div>
+        <div class="who tilt"><b>Santorio Santorio</b><i>1612, Venice</i><p>A doctor who added a numbered scale to the thermoscope to follow patients' fevers. The first attempt to give hotness numbers.</p></div>
+        <div class="who tilt"><b>Ferdinand II de' Medici</b><i>about 1654, Florence</i><p>Grand Duke of Tuscany. Sealed coloured alcohol in a glass tube. Sealing removed the air-pressure error: the first true liquid thermometer. His Accademia del Cimento made many fine ones.</p></div>
+        <div class="who tilt"><b>Francis Bacon</b><i>1620, London</i><p>Studied a long list of hot and cold things in his book Novum Organum and concluded that heat is "a motion" of the small parts of a body.</p></div>
+        <div class="who tilt"><b>Robert Boyle and Robert Hooke</b><i>1660s</i><p>Agreed that heat is the agitation of tiny particles, reviving the atomists' idea. Boyle also pushed for a universal scale.</p></div>
+      </div>
+      <div class="key"><p><b>The new problem:</b> every maker used different marks. A reading of "40" in Florence meant nothing in London. Science now needed <b>fixed points</b> that are the same everywhere on Earth.</p></div>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>Galileo's thermoscope <span class="tag">Experiment</span></h3>
+        <svg viewBox="0 0 320 230" aria-label="An upside-down glass bulb with a long neck dipping into a bowl of water; water rises in the neck">
+          <circle cx="160" cy="44" r="30" fill="var(--hot2)" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="155" y="72" width="10" height="128" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="157" y="120" width="6" height="80" fill="var(--cold)"/>
+          <path d="M100 180 h120 v30 a6 6 0 0 1 -6 6 h-108 a6 6 0 0 1 -6 -6z" fill="var(--cold2)" stroke="var(--cold)" stroke-width="2"/>
+          <line x1="175" y1="120" x2="215" y2="120" stroke="var(--mute)" stroke-dasharray="4 3"/>
+          <text x="220" y="124">water level</text>
+          <text x="200" y="48">warm hand here</text>
+        </svg>
+        <ol>
+          <li>Warm a glass bulb with a long open neck in your hands.</li>
+          <li>Turn it upside down with the neck dipping into water.</li>
+          <li>As the bulb cools, the air inside shrinks and water climbs up the neck.</li>
+          <li>Now warm the bulb again: the air expands and pushes the water <b>down</b>.</li>
+        </ol>
+        <dl><dt>Limits</dt><dd>Hot made the water fall, cold made it rise. It also responded to the weather, because outside air pressure pushes on the open water. This was later understood after Torricelli's barometer (1643).</dd></dl>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch alt" id="scales"><div class="wrap">
+  <span class="era">1660s to 1740s</span>
+  <h2>Fixed points and the famous scales</h2>
+  <div class="grid">
+    <div>
+      <p>Many fixed points were tried: the hottest summer day, the deepest cellar of the Paris Observatory, melting butter, blood heat. Two proved reliable everywhere: <b>melting ice</b> and <b>boiling water</b> at a fixed air pressure. (Boiling depends on pressure, which is why water boils at a lower temperature on a mountain.)</p>
+      <div class="people">
+        <div class="who tilt"><b>Daniel Gabriel Fahrenheit</b><i>1714 to 1724, Amsterdam</i><p>Made the first reliable mercury thermometers, so two of his instruments really agreed. Scale: 0 for a freezing mix of ice, water and ammonium chloride; 32 for ice in water; 96 for body heat. Boiling water later came out at 212.</p></div>
+        <div class="who tilt"><b>René de Réaumur</b><i>1730, Paris</i><p>Alcohol thermometer with 0 at freezing and 80 at boiling, chosen because his alcohol expanded by 80 thousandths between them.</p></div>
+        <div class="who tilt"><b>Anders Celsius</b><i>1742, Uppsala</i><p>100 divisions between ice and boiling water, but upside down: 100 at freezing, 0 at boiling. Reversed around 1744 by Linnaeus and others, and independently by Jean-Pierre Christin in Lyon in 1743.</p></div>
+      </div>
+      <div class="key"><p><b>The hidden assumption.</b> Dividing the gap between 0 and 100 into equal parts assumes the liquid expands equally for every degree. Mercury and alcohol thermometers both read 0 and 100 correctly, because they are forced to, but disagree slightly in between. So which one shows the true temperature? Nobody could say yet.</p></div>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>Calibrating a thermometer <span class="tag">Method</span></h3>
+        <ol>
+          <li>Fill a thin, even glass tube with mercury and seal it.</li>
+          <li>Put the bulb in melting ice. Mark the mercury level: <b>0</b>.</li>
+          <li>Put it in steam above boiling water at standard air pressure. Mark the level: <b>100</b>.</li>
+          <li>Divide the length between the marks into 100 equal parts.</li>
+        </ol>
+        <dl><dt>What step 4 assumes</dt><dd>That mercury expands by the same amount for each degree. Gases would later show which scale is truly even.</dd></dl>
+      </div>
+      <div class="lab">
+        <h3>The same temperatures on four scales</h3>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>Point</th><th>°C</th><th>°F</th><th>°Ré</th><th>K</th></tr></thead>
+          <tbody><tr><td>Water boils</td><td>100</td><td>212</td><td>80</td><td>373.15</td></tr><tr><td>Body heat</td><td>37</td><td>98.6</td><td>29.6</td><td>310.15</td></tr><tr><td>Ice melts</td><td>0</td><td>32</td><td>0</td><td>273.15</td></tr><tr><td>Absolute zero</td><td>−273.15</td><td>−459.67</td><td>−218.52</td><td>0</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tbl{border-collapse:collapse;width:100%;font-size:15.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{font-weight:700}
+.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+
+<section class="band ch" id="gas"><div class="wrap">
+  <span class="era">1660s to 1840s</span>
+  <h2>Gases behave the same, and point to an absolute zero</h2>
+  <div class="grid">
+    <div>
+      <p>Using mercury thermometers to read temperature, scientists studied how gases respond to pressure and heat. Gases turned out to be special: unlike liquids, <b>all gases behave almost identically</b>.</p>
+      <div class="people">
+        <div class="who tilt"><b>Robert Boyle</b><i>1662, Oxford</i><p>At fixed temperature, double the pressure and the volume halves: P × V stays constant. Found independently by Edme Mariotte in 1676.</p></div>
+        <div class="who tilt"><b>Guillaume Amontons</b><i>about 1702, Paris</i><p>Heated air at fixed volume: its pressure rose steadily with temperature. If the line were continued down, pressure would reach zero at an "extreme cold", roughly −240 °C in modern terms. The first hint of absolute zero.</p></div>
+        <div class="who tilt"><b>Jacques Charles</b><i>about 1787</i><p>Found that different gases expand by equal amounts for equal heating at fixed pressure. He did not publish.</p></div>
+        <div class="who tilt"><b>Joseph Louis Gay-Lussac</b><i>1802</i><p>Published careful measurements, crediting Charles: every gas expands by about 1/267 of its volume at 0 °C for each degree. John Dalton found similar results in 1801.</p></div>
+        <div class="who tilt"><b>Henri Victor Regnault</b><i>1840s, Paris</i><p>The most precise experimenter of the century. Refined the figure to about 1/273 per degree and built the precise gas thermometers Kelvin later relied on.</p></div>
+      </div>
+      <p>Their results combine into one law, written with the mercury-thermometer reading <i>t</i> in °C:</p>
+      <div class="eq">P V = constant × (t + 273)</div>
+      <p>People began using <b>θ = t + 273</b>, the "gas temperature", and wrote the ideal gas law <span class="f">PV = nRθ</span>. Notice: this θ is only a gas-thermometer reading. Nobody knew yet <i>why</i> gases were special, or whether θ meant anything deeper. Kelvin's later work answers this.</p>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>Boyle's J-tube <span class="tag">Experiment</span></h3>
+        <svg viewBox="0 0 320 230" aria-label="A J-shaped tube: air trapped in the short sealed arm by mercury poured into the long open arm">
+          <path d="M90 40 V190 a30 30 0 0 0 60 0 V14" fill="none" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="84" y="40" width="12" height="70" fill="var(--hot2)"/>
+          <path d="M84 110 V190 a36 36 0 0 0 72 0 V60" fill="none" stroke="#8a8f98" stroke-width="10" stroke-opacity=".8"/>
+          <line x1="100" y1="110" x2="170" y2="110" stroke="var(--mute)" stroke-dasharray="4 3"/>
+          <line x1="165" y1="60" x2="200" y2="60" stroke="var(--mute)" stroke-dasharray="4 3"/>
+          <text x="20" y="80">trapped air</text>
+          <text x="206" y="64">mercury poured in</text>
+          <text x="180" y="96">height difference</text>
+          <text x="180" y="112">= extra pressure</text>
+        </svg>
+        <ol>
+          <li>Take a J-shaped glass tube, the short arm sealed, the long arm open and over 2 m tall.</li>
+          <li>Pour a little mercury in to trap air in the short arm at ordinary pressure. Note the air column's length.</li>
+          <li>Pour in more mercury. The height difference between the two mercury levels adds pressure on the trapped air.</li>
+          <li>Measure the air length at each pressure, adding air pressure from a barometer.</li>
+        </ol>
+        <dl><dt>Result</dt><dd>When the extra mercury column reached about 29 inches (one atmosphere), total pressure doubled and the air was squeezed to half its length. Pressure × volume stayed constant.</dd></dl>
+      </div>
+    </div>
+  </div>
+  <div class="lab" style="margin-top:8px">
+    <h3>All gases point to the same zero <span class="tag">Interactive chart</span></h3>
+    <p style="font-size:15.5px">Pressure of three gas samples at fixed volume, each starting at a different pressure at 0 °C. Solid lines are the range that can be measured; dashed lines continue the pattern downward. Every line reaches zero pressure at the same point. Drag the slider to read off a temperature.</p>
+    <div class="fig" id="gasfig" style="min-height:330px"><svg id="gassvg" role="img" aria-label="Three straight lines of pressure against temperature meeting at minus 273.15 degrees Celsius"></svg></div>
+    <label for="gt" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px;font-weight:600">Temperature <input type="range" id="gt" min="-273" max="150" value="20" style="flex:1;min-width:180px"> <span id="gtv" style="white-space:nowrap">20 °C</span></label>
+  </div>
+</div></section>
+
+<section class="band ch alt" id="black"><div class="wrap">
+  <span class="era">1740s to 1770s</span>
+  <h2>Heat is not the same as temperature</h2>
+  <div class="grid">
+    <div>
+      <p>Until the 1700s, "heat" and "temperature" were used as one word. Mixing experiments slowly forced them apart.</p>
+      <div class="people">
+        <div class="who tilt"><b>Fahrenheit and Boerhaave</b><i>1730s, Leiden</i><p>Mixed equal volumes of hot water and cold mercury. The final temperature was much closer to the water's starting temperature. So equal volumes of different substances do not carry equal "heat". A first clue to specific heat.</p></div>
+        <div class="who tilt"><b>Georg Wilhelm Richmann</b><i>1740s, St Petersburg</i><p>Mixed water at different temperatures and found the final temperature is the mass-weighted average: (m₁t₁ + m₂t₂) / (m₁ + m₂). This tested whether heat is linear in temperature for water, and it was.</p></div>
+        <div class="who tilt"><b>Joseph Black</b><i>1760s, Glasgow and Edinburgh</i><p>Separated the two ideas clearly. Temperature is how hot; heat is how much flows. Discovered specific heat ("capacity for heat") and latent heat. Taught it in lectures; published later by students.</p></div>
+        <div class="who tilt"><b>Johan Carl Wilcke</b><i>1772, Stockholm</i><p>Independently discovered latent heat while melting snow with hot water, and measured specific heats of many substances.</p></div>
+      </div>
+      <p>From this work came the first unit of heat, defined by water:</p>
+      <div class="eq">1 calorie = heat to warm 1 g of water by 1 °C</div>
+      <p>and the familiar rules <span class="f">Q = m c ΔT</span> for warming and <span class="f">Q = m L</span> for melting or boiling. Water's specific heat was set to 1 cal/g·°C <b>by definition</b>. Other materials were measured relative to it. This is the "relative" measurement that still needed a deeper reference, which came later from Joule.</p>
+      <div class="key c"><p><b>Is heat really linear in temperature?</b> Richmann's mixing showed it is very nearly so for water near room temperature. Measured carefully later, water's specific heat varies by about 1% between 0 and 100 °C (lowest near 35 °C). That is why the calorie was eventually tied to one interval, 14.5 to 15.5 °C. In general the true relation is <span class="f">dQ = m c(T) dT</span>; near absolute zero, solids follow c ∝ T³.</p></div>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>Black's latent heat <span class="tag">Experiment</span></h3>
+        <ol>
+          <li>Take equal masses of ice at 0 °C and ice-cold water at 0 °C, in identical glasses.</li>
+          <li>Leave both in the same warm room and record their temperatures over time.</li>
+          <li>The water warmed by several degrees within half an hour.</li>
+          <li>The ice stayed at 0 °C for many hours while it slowly melted, about twenty times longer.</li>
+        </ol>
+        <dl><dt>Conclusion</dt><dd>The room fed heat into the ice the whole time, yet its temperature did not rise. The heat went into melting. Black called it "latent" (hidden) heat. Modern value: about 80 cal per gram of ice (334 J/g).</dd>
+        <dt>A second version</dt><dd>Mix 1 kg of ice at 0 °C with 1 kg of water at 80 °C. Result: 2 kg of water at <b>0 °C</b>, not 40 °C. All the heat of the hot water went into melting the ice.</dd></dl>
+      </div>
+      <div class="lab">
+        <h3>Specific heats of some materials</h3>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>Material</th><th class="n">J/kg·K</th><th class="n">cal/g·°C</th></tr></thead>
+          <tbody><tr><td>Water</td><td class="n">4186</td><td class="n">1.00</td></tr><tr><td>Aluminium</td><td class="n">900</td><td class="n">0.215</td></tr><tr><td>Iron</td><td class="n">450</td><td class="n">0.108</td></tr><tr><td>Copper</td><td class="n">385</td><td class="n">0.092</td></tr><tr><td>Mercury</td><td class="n">140</td><td class="n">0.033</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+  <style>
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:stretch}
+  @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+  .pane{background:var(--panel);border-radius:14px;padding:14px}
+  .pane h4{margin:0 0 8px;font-size:16px}
+  .fld{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin-bottom:8px;font-size:15px}
+  .fld input,.fld select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:44px;width:8.5em}
+  .fld select{width:9.5em}
+  .res{background:var(--night);color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .res .big{font-family:Fraunces,serif;font-size:clamp(38px,6vw,56px);line-height:1;white-space:nowrap}
+  .res small{color:#c9d4e3;font-size:15px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .btn{font:inherit;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+  .btn:hover,.btn:focus-visible{border-color:var(--hot);color:var(--hot);outline:none}
+  input[type=range]{accent-color:var(--hot);min-height:44px}
+  </style>
+  <div class="lab" id="mixlab" style="margin-top:10px">
+    <h3>Lab 1: the method of mixtures <span class="tag">Try it</span></h3>
+    <p style="font-size:15.5px">Mix two bodies. Heat lost by the hot one equals heat gained by the cold one, so the final temperature is <span class="f">(m₁c₁t₁ + m₂c₂t₂) / (m₁c₁ + m₂c₂)</span>. Try equal masses of water and mercury, as Fahrenheit and Boerhaave did, and see how close the result stays to the water's temperature.</p>
+    <div class="calc">
+      <div class="pane"><h4 class="hot">Body 1</h4>
+        <label class="fld" for="m1">Mass (kg)<input id="m1" type="number" step="0.1" min="0.01" value="1"></label>
+        <label class="fld" for="c1">Material<select id="c1"></select></label>
+        <label class="fld" for="t1">Temperature (°C)<input id="t1" type="number" step="1" value="80"></label>
+      </div>
+      <div class="pane"><h4 class="cold">Body 2</h4>
+        <label class="fld" for="m2">Mass (kg)<input id="m2" type="number" step="0.1" min="0.01" value="1"></label>
+        <label class="fld" for="c2">Material<select id="c2"></select></label>
+        <label class="fld" for="t2">Temperature (°C)<input id="t2" type="number" step="1" value="20"></label>
+      </div>
+      <div class="res"><small>Final temperature</small><div class="big" id="mixT">50.0 °C</div><small id="mixQ"></small></div>
+    </div>
+    <div class="btns"><button class="btn" data-mix="ww">Water + water (Richmann)</button><button class="btn" data-mix="wm">Water + mercury (Boerhaave)</button><button class="btn" data-mix="wc">Hot copper into water</button></div>
+  </div>
+</div></section>
+
+<section class="band ch" id="caloric"><div class="wrap">
+  <span class="era">1780s to 1840s</span>
+  <h2>Caloric: heat as an invisible fluid, and its doubters</h2>
+  <div class="grid">
+    <div>
+      <p>Black's discoveries made heat look like a <b>substance</b> that can be stored, hidden and released. Antoine Lavoisier, founder of modern chemistry, made this official: in his 1789 table of chemical elements he listed <b>caloric</b>, a weightless fluid that flows from hot to cold and can never be created or destroyed.</p>
+      <p>The caloric theory explained a great deal: heat flowing from hot to cold, conservation of heat in mixtures, expansion (caloric pushes particles apart), even latent heat (caloric bound to the particles). It was so successful that most scientists accepted it for 60 years, and Carnot used it in 1824.</p>
+      <div class="people">
+        <div class="who tilt"><b>Lavoisier and Laplace</b><i>1782 to 1783, Paris</i><p>Built the ice calorimeter and measured heat by the mass of ice it melts. Showed that a breathing animal makes about the same heat as burning the same amount of carbon: breathing is a slow combustion.</p></div>
+        <div class="who tilt"><b>Count Rumford</b><i>1798, Munich</i><p>Benjamin Thompson, supervising the boring of cannon barrels, saw that friction made heat without limit. A fluid that cannot be created should run out. It did not. He concluded heat is motion.</p></div>
+        <div class="who tilt"><b>Humphry Davy</b><i>1799, Bristol</i><p>Reported melting two pieces of ice by rubbing them together below freezing, with no source of caloric. Historians doubt the result was clean, but the argument was influential.</p></div>
+      </div>
+      <div class="key"><p>Rumford's facts were hard to answer, but he could not say <b>how much</b> work gives how much heat. Without a number, caloric survived until Joule.</p></div>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>The ice calorimeter <span class="tag">Experiment</span></h3>
+        <svg viewBox="0 0 320 200" aria-label="Three nested chambers: inner chamber holds the hot object, middle chamber holds ice that melts and drains, outer ice jacket shields from the room">
+          <rect x="40" y="20" width="240" height="150" rx="12" fill="var(--cold2)" stroke="var(--cold)" stroke-width="2"/>
+          <rect x="80" y="44" width="160" height="104" rx="10" fill="var(--panel2)" stroke="var(--cold)" stroke-width="2"/>
+          <rect x="120" y="68" width="80" height="56" rx="8" fill="var(--hot2)" stroke="var(--hot)" stroke-width="2"/>
+          <text x="160" y="100" text-anchor="middle">hot object</text>
+          <line x1="160" y1="170" x2="160" y2="188" stroke="var(--cold)" stroke-width="4"/>
+          <text x="172" y="192">melt water collected</text>
+          <text x="44" y="16">outer ice jacket</text>
+          <text x="208" y="40">inner ice</text>
+        </svg>
+        <ol>
+          <li>Pack the middle chamber with crushed ice at 0 °C; pack an outer jacket with ice too, so no room heat can reach the inner ice.</li>
+          <li>Put a hot object (or a live guinea pig, or burning charcoal) in the centre.</li>
+          <li>Collect and weigh the water that drains from the inner ice.</li>
+        </ol>
+        <dl><dt>Measurement</dt><dd>Heat given out = mass of ice melted × latent heat. A clever trick: temperature never has to be read during the experiment.</dd></dl>
+      </div>
+      <div class="lab">
+        <h3>Rumford's cannon <span class="tag">Experiment</span></h3>
+        <ol>
+          <li>Put a deliberately blunt steel borer against a brass cannon blank, turned by horses.</li>
+          <li>Surround the blank with water in a box: about 8.5 kg (nearly 19 pounds).</li>
+          <li>The water warmed steadily and, after about two and a half hours, it boiled, to the astonishment of onlookers.</li>
+          <li>The metal chips weighed the same as before and had the same specific heat as the bulk metal.</li>
+        </ol>
+        <dl><dt>Argument</dt><dd>Heat kept coming as long as the horses kept working. Something that can be produced without limit cannot be a conserved material. Heat must be a form of motion.</dd></dl>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch alt" id="steam"><div class="wrap">
+  <span class="era">1679 to 1800s</span>
+  <h2>Steam engines: the practical push</h2>
+  <div class="grid">
+    <div>
+      <p>While scientists argued about what heat is, engineers used it to do work. Mines flooded with water, and pumping by horses was slow and costly. Steam engines took over, and they drove the Industrial Revolution. But they were built by trial and error. Nobody knew the answer to a simple question: <b>how much work can a given amount of heat possibly give?</b> That question created thermodynamics, whose name means "heat" plus "motion".</p>
+      <div class="scroll"><table class="tbl stack">
+        <thead><tr><th>Year</th><th>Who</th><th>Machine</th><th>How it worked</th><th class="n">Efficiency</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Year">about 60 AD</td><td data-l="Who">Heron</td><td data-l="Machine">Aeolipile</td><td data-l="How it worked">Steam jets spin a ball. A toy.</td><td class="n" data-l="Efficiency">tiny</td></tr>
+          <tr><td data-l="Year">1679</td><td data-l="Who">Denis Papin</td><td data-l="Machine">Steam digester</td><td data-l="How it worked">Pressure cooker with a safety valve; later sketched a piston engine.</td><td class="n" data-l="Efficiency">none</td></tr>
+          <tr><td data-l="Year">1698</td><td data-l="Who">Thomas Savery</td><td data-l="Machine">The Miner's Friend</td><td data-l="How it worked">Steam fills a vessel, is cooled, and the vacuum sucks water up.</td><td class="n" data-l="Efficiency">under 1%</td></tr>
+          <tr><td data-l="Year">1712</td><td data-l="Who">Thomas Newcomen</td><td data-l="Machine">Atmospheric engine</td><td data-l="How it worked">Steam under a piston is condensed by a cold water spray; air pressure pushes the piston down.</td><td class="n" data-l="Efficiency">about 0.5 to 1%</td></tr>
+          <tr><td data-l="Year">1765 to 1776</td><td data-l="Who">James Watt</td><td data-l="Machine">Separate condenser</td><td data-l="How it worked">Condense steam in a separate cold vessel so the cylinder stays hot.</td><td class="n" data-l="Efficiency">about 3 to 4%</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="key c"><p><b>Watt's insight</b> came from repairing a model Newcomen engine in 1763 to 1765: it wasted most of its steam reheating a cylinder that had just been cooled. Keeping the hot part hot and the cold part cold quadrupled the efficiency. Without knowing it, Watt had found that an engine needs a hot place and a cold place, kept separate. Carnot would explain why.</p></div>
+  </div>
+</div></section>
+
+<style>
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.pv{grid-template-columns:minmax(0,1fr)}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{position:relative;padding:12px 14px 12px 52px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;font-size:15.5px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps li.h::before{background:var(--hot);color:#fff}.steps li.c::before{background:var(--cold);color:#fff}
+</style>
+<section class="band ch" id="carnot"><div class="wrap">
+  <span class="era">1824</span>
+  <h2>Carnot: the waterwheel of heat</h2>
+  <div class="grid">
+    <div>
+      <p>Sadi Carnot, a young French army engineer, published one short book in 1824, <i>Reflections on the Motive Power of Fire</i>. It was almost unnoticed. He died of cholera in 1832, aged 36. Yet the book founded thermodynamics.</p>
+      <h3>His analogy</h3>
+      <p>A waterwheel turns when water <b>falls</b> from a high pond to a low one. The water is not used up; the work depends on <b>how much water</b> falls and <b>how far</b>. If both ponds are at the same height, there is no work, however much water you have.</p>
+      <p>Carnot saw a heat engine the same way: heat "falls" from a hot body to a cold body, and the engine catches some work on the way. With no temperature difference, there is no work. <b>Temperature plays the part of height.</b> (Carnot believed in caloric, so he thought all the heat reached the cold body. Joule later showed some heat is used up and becomes the work. The reasoning still holds.)</p>
+      <h3>The perfect engine</h3>
+      <p>Carnot imagined an engine with no friction, no leaks and no heat flowing across any temperature gap. Such an engine is <b>reversible</b>: run backwards, it becomes a refrigerator that uses the same work to push the same heat back up from cold to hot.</p>
+      <div class="key"><p><b>Carnot's theorem.</b> No engine working between two given temperatures can beat a reversible one, and <b>all reversible engines between the same two temperatures are equally efficient, whatever they use</b>: steam, air, alcohol or anything else.</p></div>
+      <h3>The proof, step by step</h3>
+      <ol class="steps">
+        <li>Suppose a reversible steam engine were better than a reversible air engine between the same hot and cold bodies.</li>
+        <li>Run the steam engine forwards. It takes heat from the hot body and makes work.</li>
+        <li>Use part of that work to run the air engine backwards as a refrigerator, returning all the heat to the hot body.</li>
+        <li>Because steam is better, some work is left over, while both bodies end exactly as they started.</li>
+        <li>That is work from nothing, a perpetual motion machine. Experience says it never happens, so the engines must be equally good.</li>
+      </ol>
+      <p>The conclusion is deep: the best possible efficiency depends <b>only on the two temperatures</b>, not on any material. That fact is the seed of Kelvin's absolute scale.</p>
+      <p>In 1834 <b>Émile Clapeyron</b> rewrote Carnot's ideas with mathematics and drew the cycle as a closed loop on a pressure–volume graph, where the enclosed area equals the work done. That is how Kelvin and Clausius learned of Carnot.</p>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>The Carnot cycle <span class="tag">Four steps</span></h3>
+        <svg viewBox="0 0 320 240" aria-label="Pressure-volume graph of a Carnot cycle with two isotherms and two adiabats">
+          <line x1="40" y1="20" x2="40" y2="210" stroke="var(--ink)" stroke-width="1.5"/><line x1="40" y1="210" x2="305" y2="210" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="10" y="30">P</text><text x="296" y="228">V</text>
+          <path d="M70 40 Q120 70 170 92 L262 170 Q190 156 130 132 L70 40Z" fill="var(--gold)" opacity=".22"/>
+          <path d="M70 40 Q120 70 170 92" fill="none" stroke="var(--hot)" stroke-width="4"/>
+          <path d="M170 92 L262 170" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <path d="M262 170 Q190 156 130 132" fill="none" stroke="var(--cold)" stroke-width="4"/>
+          <path d="M130 132 L70 40" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="120" y="52">1 hot, expand</text><text x="222" y="118">2 insulated</text><text x="170" y="186">3 cold, compress</text><text x="46" y="100">4</text>
+          <text x="140" y="118" fill="var(--gold)">work</text>
+        </svg>
+        <ol class="steps">
+          <li class="h">Touching the hot body, the gas expands slowly at constant temperature, absorbing heat Q in.</li>
+          <li>Insulated, the gas keeps expanding and cools to the cold body's temperature.</li>
+          <li class="c">Touching the cold body, the gas is compressed slowly at constant temperature, giving out heat Q out.</li>
+          <li>Insulated, the gas is compressed further and warms back to the hot temperature. The cycle closes.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch alt" id="joule"><div class="wrap">
+  <span class="era">1840s</span>
+  <h2>Heat is energy: the first law</h2>
+  <div class="grid">
+    <div>
+      <p>In the 1840s three people, working apart, concluded that heat and work are two forms of one thing, now called <b>energy</b>, and that a fixed amount of work always gives the same amount of heat.</p>
+      <div class="people">
+        <div class="who tilt"><b>Julius Robert Mayer</b><i>1842, Heilbronn</i><p>A ship's doctor on a voyage to Java in 1840. Sailors' venous blood looked unusually red in the tropics: their bodies burned less to keep warm. He argued heat and work are interchangeable and, from gas heat capacities, estimated the conversion rate (about 3.6 J per calorie). Largely ignored at first.</p></div>
+        <div class="who tilt"><b>James Prescott Joule</b><i>1843 to 1850, Manchester</i><p>A brewer's son and meticulous experimenter. Measured the rate in many different ways and always found nearly the same number. His paddle-wheel result: about 4.15 J per calorie (modern value 4.186).</p></div>
+        <div class="who tilt"><b>Hermann von Helmholtz</b><i>1847, Berlin</i><p>Stated in general mathematical form that energy is never created or destroyed in any process, only changed in form: mechanical, heat, electrical, chemical.</p></div>
+      </div>
+      <p>Clausius (1850) wrote it as the <b>first law of thermodynamics</b>: the energy U stored inside a system changes by the heat put in minus the work it does.</p>
+      <div class="eq">ΔU = Q − W</div>
+      <div class="key c"><p><b>Why this solves the original puzzle.</b> Heat no longer needs water as its reference. A known amount of work (mgh) or electrical energy (V·I·t) produces a known amount of heat, measured in joules. Even water's own specific heat, 4186 J/kg·K, is now a measured number, found by heating water electrically.</p></div>
+      <h3>Joule's other experiments</h3>
+      <ul style="font-size:16px;padding-left:1.2em">
+        <li><b>Electrical heating (1840 to 1843):</b> current through a wire heats water by an amount proportional to I²R (Joule's law). He drove a small generator by falling weights and measured both the work and the heat.</li>
+        <li><b>Compressing air (1845):</b> pumped air into a strong copper vessel under water and measured the warming, comparing it with the pumping work.</li>
+        <li><b>Free expansion (1845):</b> two copper vessels joined by a tap, one with air at about 22 atmospheres, the other evacuated, both in a water bath. Opening the tap let the air rush into the empty vessel. The water temperature did not measurably change. So a gas's internal energy depends (almost) only on its temperature, not its volume. This fact is needed later in Kelvin's proof.</li>
+        <li><b>Water through narrow tubes (1845):</b> forcing water through small holes warmed it, again in proportion to the work.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>Joule's paddle wheel <span class="tag">Experiment</span></h3>
+        <svg viewBox="0 0 320 230" aria-label="Two falling weights on cords turn a drum and a paddle wheel inside an insulated vessel of water with a thermometer">
+          <rect x="100" y="110" width="120" height="100" rx="10" fill="var(--cold2)" stroke="var(--cold)" stroke-width="2"/>
+          <line x1="160" y1="40" x2="160" y2="196" stroke="var(--ink)" stroke-width="3"/>
+          <g fill="var(--mute)"><rect x="122" y="140" width="76" height="8" rx="2"/><rect x="122" y="170" width="76" height="8" rx="2"/></g>
+          <rect x="140" y="34" width="40" height="16" rx="5" fill="var(--gold)"/>
+          <path d="M140 42 H60 V64 M180 42 H260 V64" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+          <circle cx="60" cy="40" r="7" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="260" cy="40" r="7" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="46" y="64" width="28" height="34" rx="4" fill="var(--hot)"/><rect x="246" y="64" width="28" height="34" rx="4" fill="var(--hot)"/>
+          <line x1="206" y1="96" x2="206" y2="160" stroke="var(--hot)" stroke-width="3"/><circle cx="206" cy="162" r="5" fill="var(--hot)"/>
+          <text x="20" y="118">falling weights</text><text x="214" y="104">thermometer</text><text x="104" y="226">water + paddles</text>
+        </svg>
+        <ol>
+          <li>Two lead weights hang on cords wound round a drum on a vertical shaft.</li>
+          <li>As they fall, the shaft turns brass paddles inside a copper vessel of water. Fixed vanes stop the water simply spinning along, so it churns.</li>
+          <li>Measure the drop height, weights and number of falls: work = mgh per fall. Rewind and repeat about 20 times.</li>
+          <li>Measure the tiny rise in water temperature with a very fine thermometer (a fraction of a degree).</li>
+          <li>Correct for friction in the pulleys, the weights' speed at the bottom, and heat lost to the room.</li>
+        </ol>
+        <dl><dt>Result (1850)</dt><dd>772 foot-pounds of work per British thermal unit, which is about 4.15 joules per calorie. Every method he tried agreed within a few percent.</dd></dl>
+      </div>
+    </div>
+  </div>
+  <div class="lab" id="joulelab">
+    <h3>Lab 2: run Joule's paddle wheel <span class="tag">Try it</span></h3>
+    <p style="font-size:15.5px">Work done by the falling weights is <span class="f">W = M g h × n</span>. All of it ends up as heat in the water, so the temperature rise is <span class="f">ΔT = W / (m × 4186)</span>. The starting values are close to the scale of Joule's own apparatus.</p>
+    <div class="calc">
+      <div class="pane"><h4>Weights</h4>
+        <label class="fld" for="jM">Total mass (kg)<input id="jM" type="number" min="0.1" step="0.5" value="26"></label>
+        <label class="fld" for="jh">Drop height (m)<input id="jh" type="number" min="0.1" step="0.1" value="1.6"></label>
+        <label class="fld" for="jn">Number of drops<input id="jn" type="number" min="1" step="1" value="20"></label>
+      </div>
+      <div class="pane"><h4>Water</h4>
+        <label class="fld" for="jm">Water mass (kg)<input id="jm" type="number" min="0.1" step="0.1" value="6.3"></label>
+        <p style="font-size:15px;margin:6px 0 0">Work done: <b id="jW" style="white-space:nowrap"></b><br>In calories: <b id="jC" style="white-space:nowrap"></b></p>
+      </div>
+      <div class="res"><small>Temperature rise</small><div class="big" id="jT"></div><small>Joule had to read changes this small, so his thermometers were among the most precise of his time.</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch" id="kelvin"><div class="wrap">
+  <span class="era">1848 to 1854</span>
+  <h2>Kelvin's absolute temperature</h2>
+  <div class="grid">
+    <div>
+      <p>William Thomson, later Lord Kelvin, was a professor at Glasgow at 22. He faced the problem left open since Fahrenheit: mercury, alcohol and even gas scales each depend on some material. Is any of them the true temperature?</p>
+      <p>His key was Carnot's theorem: perfect engines do not depend on material. So he decided to <b>use the perfect engine itself to define temperature</b>. His first version (1848) still assumed caloric. After Joule's work and Clausius's correction of Carnot, he gave the modern form in 1854.</p>
+      <h3>Step 1: the heat ratio depends only on the two bodies</h3>
+      <p>A perfect engine takes heat Q in from the hot body and gives Q out to the cold body. By Carnot's theorem the ratio Q in / Q out is the same for every perfect engine between those two bodies, so it depends only on how hot each one is.</p>
+      <h3>Step 2: the chain argument</h3>
+      <p>Take three bodies, A hot, B medium, C cold, and two perfect engines:</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Engine</th><th class="n">Heat in</th><th class="n">Heat out</th><th class="n">Ratio</th></tr></thead>
+        <tbody><tr><td>A to B</td><td class="n">300 J from A</td><td class="n">200 J to B</td><td class="n">1.5</td></tr><tr><td>B to C</td><td class="n">200 J from B</td><td class="n">100 J to C</td><td class="n">2</td></tr><tr><td>Both together, A to C</td><td class="n">300 J from A</td><td class="n">100 J to C</td><td class="n">3</td></tr></tbody>
+      </table></div>
+      <p style="margin-top:12px">Body B receives 200 J and gives away 200 J, so it ends unchanged. Together the two engines are one perfect engine between A and C, so any perfect A-to-C engine has ratio 3. And <b>1.5 × 2 = 3</b>: ratios multiply along a chain. Whenever ratios multiply like this, each body can be given one number so that every ratio is one number divided by another: A = 300, B = 200, C = 100.</p>
+      <h3>Step 3: the definition</h3>
+      <p>Kelvin called that number the <b>absolute temperature T</b>:</p>
+      <div class="eq">T hot / T cold = Q in / Q out</div>
+      <p>Only heat, which is energy, appears. No mercury, no gas, no water. It is universal.</p>
+      <h3>Step 4: absolute zero falls out</h3>
+      <p>T cold = T hot × (Q out / Q in). The coldest possible body is one to which a perfect engine gives <b>no</b> heat at all. Then T = 0. Nothing can be colder, because an engine cannot deliver less than zero heat. The efficiency of a perfect engine follows directly:</p>
+      <div class="eq">η = W / Q in = 1 − T cold / T hot</div>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>Step 5: is this T the same as the gas temperature? <span class="tag">Proof</span></h3>
+        <p style="font-size:15.5px">Kelvin calculated a perfect engine whose working substance is a gas, using only facts already known from experiment with θ, the gas-thermometer reading: PV = nRθ, and Joule's result that a gas's energy depends only on θ.</p>
+        <ol class="steps">
+          <li class="h">Hot step: the energy stays fixed, so heat in = work done by the gas = nRθ hot × ln(V₂/V₁).</li>
+          <li class="c">Cold step: heat out = nRθ cold × ln(V₃/V₄).</li>
+          <li>The two insulated steps force V₂/V₁ = V₃/V₄, so the logarithms cancel when you divide.</li>
+          <li>Result: Q in / Q out = θ hot / θ cold, which is exactly the rule that defines T.</li>
+        </ol>
+        <div class="key c"><p><b>So T = θ.</b> Kelvin's engine temperature equals the ideal-gas thermometer reading. This is not circular: the gas law used was the old experimental one with θ, and T was defined separately. The calculation discovered that they match. That is why we now write PV = nRT with Kelvin's T.</p></div>
+      </div>
+      <div class="lab">
+        <h3>Where 273.15 comes from <span class="tag">Worked out</span></h3>
+        <ol class="steps">
+          <li>Measure with a gas thermometer, extrapolated to zero pressure: T boil / T ice = <b>1.3661</b>. This is from experiment.</li>
+          <li>Choose degrees the size of Celsius degrees: T boil − T ice = <b>100</b>. This is a choice.</li>
+          <li>Substitute: 1.3661 T ice − T ice = 100, so 0.3661 T ice = 100.</li>
+          <li>T ice = 100 ÷ 0.3661 = <b>273.15 K</b>, and T boil = <b>373.15 K</b>.</li>
+        </ol>
+        <p style="font-size:15.5px;margin:0">Only one solution exists, because the gap 0.3661 × T ice grows steadily and hits 100 exactly once. Choose a gap of 180 instead (Fahrenheit-sized degrees) and the same method gives 491.67, the Rankine scale. Nature fixes the ratio and the zero; people fix the size of a degree.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
+.sim svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:14px}
+.sim svg text{font-family:"Source Sans 3",sans-serif;font-size:14px;fill:var(--ink)}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin:10px 0}
+.read div{background:var(--panel);border-radius:12px;padding:10px 12px}
+.read small{display:block;color:var(--mute);font-size:14px}
+.read b{font-family:Fraunces,serif;font-size:24px;white-space:nowrap}
+</style>
+<section class="band ch alt" id="gasthermo"><div class="wrap">
+  <span class="era">1840s to 1862</span>
+  <h2>The gas thermometer, and the Joule–Kelvin experiment</h2>
+  <div class="grid">
+    <div>
+      <p>A perfect engine cannot be built, so Kelvin's T cannot be measured directly. But Step 5 proved that an ideal gas reads T exactly. Real gases at low pressure are nearly ideal. So the <b>constant-volume gas thermometer</b> became the master instrument that measures the Kelvin scale. Everyday thermometers are calibrated against it.</p>
+      <h3>How it is built</h3>
+      <ul style="font-size:16px;padding-left:1.2em">
+        <li><b>Gas bulb:</b> glass, or platinum for high temperatures, holding a fixed amount of dry gas (air, then hydrogen, now helium). This is the part placed in the bath being measured.</li>
+        <li><b>Capillary:</b> a very thin tube to the gauge, so little gas sits outside the bath at room temperature.</li>
+        <li><b>Mercury U-tube:</b> the left arm has a fixed mark; the mercury is always brought back to it so the gas volume never changes. The right arm is open to the air and slides up or down on a flexible tube.</li>
+        <li><b>Scale:</b> a ruler or cathetometer reads the height difference h. Gas pressure P = P air + ρ g h.</li>
+      </ul>
+      <h3>Corrections for precise work</h3>
+      <p>Regnault and later workers corrected for the glass bulb expanding, the gas in the capillary ("dead space"), mercury density changing with temperature, and real gases not being ideal. The last is removed by repeating with less and less gas and extrapolating to zero pressure, where all gases agree.</p>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>The porous plug <span class="tag">Joule and Kelvin, 1852 to 1862</span></h3>
+        <ol>
+          <li>Pump gas steadily through a tube containing a tight plug of cotton wool or silk, from high pressure on one side to low pressure on the other.</li>
+          <li>Insulate everything so no heat enters or leaves.</li>
+          <li>Measure the gas temperature just before and just after the plug.</li>
+        </ol>
+        <dl><dt>What an ideal gas would do</dt><dd>Nothing: its temperature would not change.</dd>
+        <dt>What real gases did</dt><dd>Air and carbon dioxide cooled slightly; air by roughly a quarter of a degree for each atmosphere of pressure drop. Hydrogen at room temperature warmed very slightly.</dd>
+        <dt>Why it matters</dt><dd>The size of the change measures how far each gas is from ideal. With it, gas thermometer readings were corrected onto the true absolute scale to within small fractions of a degree. The same cooling effect is used today to liquefy gases and in refrigerators.</dd></dl>
+      </div>
+    </div>
+  </div>
+  <div class="lab" id="gaslab">
+    <h3>Lab 3: use a constant-volume gas thermometer <span class="tag">Try it</span></h3>
+    <div class="sim">
+      <svg id="gtsvg" viewBox="0 0 420 320" role="img" aria-label="Gas bulb in a bath connected to a mercury U-tube; the open arm rises or falls with temperature"></svg>
+      <div>
+        <p style="font-size:15.5px">The bulb starts at 760 mm of mercury in melting ice. Move the bath temperature. Raise the right arm until the left mercury is back on the red mark, then read h. The thermometer reports <span class="f">T = 273.15 × P / P ice</span>.</p>
+        <label for="gts" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:600">Bath <input id="gts" type="range" min="-150" max="500" value="100" style="flex:1;min-width:160px"> <span id="gtsv" style="white-space:nowrap"></span></label>
+        <div class="read"><div><small>Gas pressure</small><b id="gP"></b></div><div><small>Height difference h</small><b id="gH"></b></div><div><small>Reading</small><b id="gK"></b></div></div>
+        <div class="btns"><button class="btn" data-g="0">Melting ice</button><button class="btn" data-g="100">Boiling water</button><button class="btn" data-g="-78">Dry ice</button><button class="btn" data-g="327">Melting lead</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch" id="entropy"><div class="wrap">
+  <span class="era">1850 to 1865</span>
+  <h2>The second law and entropy</h2>
+  <div class="grid">
+    <div>
+      <p>Carnot's theorem assumed heat is conserved; Joule showed it is not. <b>Rudolf Clausius</b> in Berlin (1850) kept both: energy is conserved (first law), <b>and</b> there is a separate rule about which way heat can go (second law). Kelvin (1851) and W. J. M. Rankine reached the same results at almost the same time.</p>
+      <div class="people">
+        <div class="who tilt"><b>Clausius statement, 1850</b><i>direction of heat flow</i><p>Heat does not flow by itself from a colder body to a hotter one. A refrigerator can do it, but only by using work.</p></div>
+        <div class="who tilt"><b>Kelvin statement, 1851</b><i>limits of engines</i><p>No engine working in a cycle can take heat from one body and turn all of it into work. Some must go to a colder body. Planck later refined it, so it is often called the Kelvin–Planck statement.</p></div>
+      </div>
+      <p>The two statements are equivalent: break one and you can break the other. Together with Carnot's reasoning they prove that no engine can beat <span class="f">1 − T cold / T hot</span>.</p>
+      <h3>Entropy</h3>
+      <p>For a perfect engine, Q in / T hot = Q out / T cold. So the quantity <b>heat ÷ temperature</b> taken from the hot body equals that given to the cold one. Clausius saw that Q/T is the conserved thing in perfect processes and grows in real ones. In 1865 he named it <b>entropy</b>, from Greek for "transformation":</p>
+      <div class="eq">dS = δQ reversible / T</div>
+      <p>When heat Q leaks directly from hot to cold, the hot body loses entropy Q/T hot and the cold body gains the larger Q/T cold. The total rises. Clausius summed it up: the energy of the universe is constant; its entropy tends to a maximum.</p>
+    </div>
+    <div>
+      <div class="lab" id="carnotlab">
+        <h3>Lab 4: design a perfect engine <span class="tag">Try it</span></h3>
+        <label class="fld" for="cTh" style="grid-template-columns:minmax(0,1fr)">Hot body: <b id="cThv"></b><input id="cTh" type="range" min="300" max="1500" value="800" style="width:100%"></label>
+        <label class="fld" for="cTc" style="grid-template-columns:minmax(0,1fr)">Cold body: <b id="cTcv"></b><input id="cTc" type="range" min="50" max="1400" value="300" style="width:100%"></label>
+        <label class="fld" for="cQ" style="grid-template-columns:minmax(0,1fr)">Heat taken in: <b id="cQv"></b><input id="cQ" type="range" min="100" max="3000" step="50" value="1000" style="width:100%"></label>
+        <style>.bar{height:30px;border-radius:8px;display:flex;align-items:center;padding:0 10px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;min-width:3.2em;transition:width .3s}.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:15px}</style>
+        <div class="brow"><span>Heat in</span><div class="bar" id="bQin" style="background:var(--hot)"></div></div>
+        <div class="brow"><span>Work out</span><div class="bar" id="bW" style="background:var(--gold)"></div></div>
+        <div class="brow"><span>Heat to cold</span><div class="bar" id="bQout" style="background:var(--cold)"></div></div>
+        <div class="read"><div><small>Efficiency</small><b id="cEff"></b></div><div><small>Entropy in</small><b id="cS1"></b></div><div><small>Entropy out</small><b id="cS2"></b></div></div>
+        <p style="font-size:15px;margin:0">Entropy in equals entropy out: a perfect engine creates none. Newcomen's engine reached about 1%, Watt's about 3 to 4%, a modern power station about 40%, each below its own Carnot limit.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch alt" id="atoms"><div class="wrap">
+  <span class="era">1738 to 1908</span>
+  <h2>Why it works: heat is the motion of atoms</h2>
+  <div class="grid">
+    <div>
+      <p>Thermodynamics works without knowing what matter is made of. But the old atomists' idea finally explained <b>why</b> temperature behaves as it does, and why gases are so simple.</p>
+      <div class="people">
+        <div class="who tilt"><b>Daniel Bernoulli</b><i>1738, Hydrodynamica</i><p>Showed that gas pressure could come from countless particles striking the container walls. Ignored for over a century.</p></div>
+        <div class="who tilt"><b>Herapath and Waterston</b><i>1820 and 1845</i><p>Developed the same idea further. Waterston's paper was rejected by the Royal Society and only published in 1892.</p></div>
+        <div class="who tilt"><b>Krönig and Clausius</b><i>1856 to 1858</i><p>Revived kinetic theory. Clausius linked temperature to the average energy of molecular motion and introduced the mean free path, the average distance between collisions.</p></div>
+        <div class="who tilt"><b>James Clerk Maxwell</b><i>1860, 1867</i><p>Found the distribution of molecular speeds in a gas: most move near an average, a few very fast or slow. Imagined a "demon" sorting fast from slow molecules to probe the second law.</p></div>
+        <div class="who tilt"><b>Ludwig Boltzmann</b><i>1872 to 1877, Vienna</i><p>Explained entropy as counting: S = k ln W, where W is the number of microscopic arrangements that look the same from outside. Disorder is overwhelmingly more likely than order. The formula is carved on his grave.</p></div>
+        <div class="who tilt"><b>Einstein and Perrin</b><i>1905 and 1908</i><p>Einstein explained the jiggling of pollen grains (Brownian motion) by molecular impacts; Perrin measured it, proving atoms are real and fixing their size.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>Temperature as particle energy</h3>
+        <p style="font-size:15.5px">For a simple gas, the average kinetic energy of each molecule is</p>
+        <div class="eq">½ m v² average = (3/2) k T</div>
+        <p style="font-size:15.5px">with k = 1.380649 × 10⁻²³ J/K, the Boltzmann constant. Doubling the absolute temperature doubles the average energy of motion. At low pressure the molecules are far apart and hardly pull on each other, so all gases follow PV = nRT. That is why the gas thermometer is universal while liquids each behave differently: in a liquid the forces between close-packed molecules differ for every substance.</p>
+        <p style="font-size:15.5px;margin:0">Air molecules at room temperature (about 293 K) move at roughly 500 m/s on average, faster than sound, colliding billions of times a second.</p>
+      </div>
+      <div class="lab">
+        <h3>Gibbs and free energy</h3>
+        <p style="font-size:15.5px;margin:0">Josiah Willard Gibbs at Yale (1873 to 1878) extended thermodynamics to chemistry and mixtures: free energy decides whether a reaction or change of phase happens by itself, and the phase rule counts how many phases can coexist. Helmholtz (1882) defined the related free energy for fixed volume. Max Planck's study of heat radiation (1900) led from thermodynamics into quantum physics.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch" id="cold"><div class="wrap">
+  <span class="era">1877 to 1930s</span>
+  <h2>Chasing absolute zero: the third law</h2>
+  <div class="grid">
+    <div>
+      <p>Once absolute zero was known to exist, scientists raced toward it, usually by letting compressed gases expand and cool, using the Joule–Kelvin effect.</p>
+      <div class="scroll"><table class="tbl stack">
+        <thead><tr><th>Year</th><th>Who</th><th>Achievement</th><th class="n">Temperature</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Year">1877</td><td data-l="Who">Louis Cailletet, Raoul Pictet</td><td data-l="Achievement">First droplets of liquid oxygen</td><td class="n" data-l="Temperature">about 90 K</td></tr>
+          <tr><td data-l="Year">1898</td><td data-l="Who">James Dewar</td><td data-l="Achievement">Liquid hydrogen; invented the vacuum flask to hold it</td><td class="n" data-l="Temperature">20 K</td></tr>
+          <tr><td data-l="Year">1908</td><td data-l="Who">Heike Kamerlingh Onnes</td><td data-l="Achievement">Liquid helium, Leiden</td><td class="n" data-l="Temperature">4.2 K</td></tr>
+          <tr><td data-l="Year">1911</td><td data-l="Who">Kamerlingh Onnes</td><td data-l="Achievement">Discovered superconductivity in mercury</td><td class="n" data-l="Temperature">4.2 K</td></tr>
+          <tr><td data-l="Year">1995</td><td data-l="Who">Cornell, Wieman, Ketterle</td><td data-l="Achievement">Bose–Einstein condensate with laser and evaporative cooling</td><td class="n" data-l="Temperature">under 1 μK</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="lab tilt">
+        <h3>The third law</h3>
+        <p style="font-size:15.5px"><b>Walther Nernst</b> (1906) studied chemical reactions at ever lower temperatures and found that entropy changes shrink toward zero as T approaches 0 K. <b>Max Planck</b> (1911) sharpened it: the entropy of a perfect crystal is zero at absolute zero.</p>
+        <p style="font-size:15.5px;margin:0">A consequence (Nernst, 1912): absolute zero cannot be reached in any finite number of steps. Each cooling step removes a smaller share of what is left. We can get within billionths of a kelvin, but never to 0.</p>
+      </div>
+      <div class="lab">
+        <h3>The zeroth law, named last</h3>
+        <p style="font-size:15.5px;margin:0">In the 1930s Ralph Fowler noticed that every thermometer relies on an unstated rule: if A is in equilibrium with C, and B is in equilibrium with C, then A and B are in equilibrium with each other. It is more basic than the other three laws, so rather than renumber them it was called the <b>zeroth law</b>. It is the formal version of the oldest observation in this story.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band ch alt" id="modern"><div class="wrap">
+  <span class="era">1954 to today</span>
+  <h2>How temperature is defined today</h2>
+  <div class="grid">
+    <div>
+      <div class="scroll"><table class="tbl stack">
+        <thead><tr><th>Year</th><th>Change</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Year">1954</td><td data-l="Change">Kelvin scale fixed by one point: the triple point of water, where ice, liquid and vapour coexist, is exactly 273.16 K.</td><td data-l="Why">Much more reproducible than melting ice in air. Ordinary melting ice is 0.01 degree colder, so it sits at 273.15 K.</td></tr>
+          <tr><td data-l="Year">1968</td><td data-l="Change">The unit becomes "kelvin" (K), not "degree Kelvin".</td><td data-l="Why">It measures an absolute quantity, like the metre.</td></tr>
+          <tr><td data-l="Year">1990</td><td data-l="Change">International Temperature Scale (ITS-90): fixed points of melting and triple points of metals and gases, plus platinum resistance thermometers.</td><td data-l="Why">A practical scale labs can reproduce closely; boiling water comes out near 99.97 °C.</td></tr>
+          <tr><td data-l="Year">2019</td><td data-l="Change">The kelvin is defined by fixing the Boltzmann constant at exactly 1.380649 × 10⁻²³ J/K.</td><td data-l="Why">Temperature is tied directly to energy per particle, with no special material at all.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="key c"><p><b>Celsius today</b> is defined from Kelvin: t in °C = T in K − 273.15. Primary measurements are made in national laboratories with acoustic gas thermometers (the speed of sound in helium depends on temperature), and with methods based on electrical noise and gas properties, each tied to the fixed Boltzmann constant. These calibrate the platinum resistance thermometers and thermocouples used everywhere else.</p></div>
+  </div>
+</div></section>
+
+<style>
+.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px}
+.flip{perspective:1000px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:300px;display:block;width:100%}
+.flip .in{position:relative;width:100%;height:100%;min-height:300px;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:20px;box-shadow:0 16px 34px var(--sh);display:flex;flex-direction:column;gap:8px}
+.flip .fa{color:#fff}
+.flip .fa b{font-family:Fraunces,serif;font-size:30px;line-height:1.05}
+.flip .fa span{font-size:16px;opacity:.95}
+.flip .fa em{margin-top:auto;font-style:normal;font-size:14px;opacity:.85}
+.flip .fb{transform:rotateY(180deg);background:var(--panel2);border:1px solid var(--line);font-size:15.5px}
+.flip:focus-visible{outline:3px solid var(--hot);outline-offset:4px;border-radius:18px}
+</style>
+<section class="band" id="laws"><div class="wrap">
+  <h2>The four laws on one table</h2>
+  <p>Tap a card to turn it over. They are numbered in logical order, not in the order they were found.</p>
+  <div class="laws">
+    <button class="flip" aria-pressed="false"><div class="in"><div class="fa" style="background:linear-gradient(150deg,#55606f,#2b333e)"><b>Zeroth law</b><span>Equilibrium is shared</span><em>Named in the 1930s · tap to turn</em></div><div class="fb"><b>If A and B are each in equilibrium with C, they are in equilibrium with each other.</b><span>This is what lets a thermometer (C) compare two bodies it never brings together. It gives "same temperature" a meaning.</span><span><i>From the oldest observation: touching bodies end up equally hot.</i></span></div></div></button>
+    <button class="flip" aria-pressed="false"><div class="in"><div class="fa" style="background:linear-gradient(150deg,#e0782a,#a8430f)"><b>First law</b><span>Energy is conserved</span><em>Mayer, Joule, Helmholtz, Clausius · 1840s to 1850</em></div><div class="fb"><b>ΔU = Q − W</b><span>Heat put in raises the internal energy or comes out as work. Energy is never created or destroyed.</span><span><i>No machine can make work from nothing. Heat is measured in joules, like work.</i></span></div></div></button>
+    <button class="flip" aria-pressed="false"><div class="in"><div class="fa" style="background:linear-gradient(150deg,#d84a2a,#7c1d0c)"><b>Second law</b><span>Heat runs downhill; entropy grows</span><em>Carnot, Clausius, Kelvin · 1824 to 1865</em></div><div class="fb"><b>Heat never flows by itself from cold to hot. No cycle turns all heat into work. The entropy of an isolated system never decreases.</b><span>Best possible efficiency: 1 − T cold / T hot. It also gives the absolute temperature scale.</span></div></div></button>
+    <button class="flip" aria-pressed="false"><div class="in"><div class="fa" style="background:linear-gradient(150deg,#2f86e0,#123f7a)"><b>Third law</b><span>Absolute zero is out of reach</span><em>Nernst, Planck · 1906 to 1912</em></div><div class="fb"><b>The entropy of a perfect crystal approaches zero as T approaches 0 K.</b><span>Absolute zero cannot be reached in a finite number of steps, though we can get within billionths of a kelvin.</span></div></div></button>
+  </div>
+</div></section>
+
+<style>
+.tl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 24px;perspective:1200px}
+.tl .card{flex:0 0 min(78vw,280px);scroll-snap-align:start;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 30px var(--sh);transform:rotateY(-6deg);transition:transform .3s}
+.tl .card:hover{transform:rotateY(0) translateZ(20px)}
+.tl .yr{font-family:Fraunces,serif;font-size:30px;line-height:1;color:var(--hot);white-space:nowrap}
+.tl .card b{display:block;margin:8px 0 4px;font-size:17px}
+.tl .card p{font-size:15px;margin:0;color:var(--mute)}
+.tlbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+</style>
+<section class="band ch alt" id="timeline"><div class="wrap">
+  <div class="tlbar"><h2 style="margin:0">The whole journey</h2><div class="btns" style="margin:0"><button class="btn" id="tlp" aria-label="Earlier">Earlier</button><button class="btn" id="tln" aria-label="Later">Later</button></div></div>
+  <div class="tl" id="tl" tabindex="0" aria-label="Timeline of thermodynamics"></div>
+</div></section>
+
+<section class="band" id="formulas"><div class="wrap">
+  <h2>Every formula in this story</h2>
+  <div class="scroll"><table class="tbl stack">
+    <thead><tr><th>Formula</th><th>Meaning</th><th>From</th></tr></thead>
+    <tbody id="ftab"></tbody>
+  </table></div>
+</div></section>
+
+<style>
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:18px}
+.qq{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 24px var(--sh)}
+.qq b{display:block;margin-bottom:10px}
+.qq button{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;cursor:pointer}
+.qq button:hover,.qq button:focus-visible{border-color:var(--cold);outline:none}
+.qq button.ok{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+.qq button.no{background:var(--hot);border-color:var(--hot);color:#fff}
+.qq .ex{font-size:15px;color:var(--mute);margin:8px 0 0;min-height:1em}
+.score{font-family:Fraunces,serif;font-size:28px}
+</style>
+<section class="band ch alt" id="quiz"><div class="wrap">
+  <div class="tlbar"><h2 style="margin:0">Check yourself</h2><div style="display:flex;gap:12px;align-items:center"><span class="score" id="score">0 / 10</span><button class="btn" id="qreset">Start again</button></div></div>
+  <div class="quiz" id="qz"></div>
+</div></section>
+
+<footer class="band" style="background:var(--night);color:#c9d4e3;font-size:15px">
+  <div class="wrap"><p style="margin:0;max-width:80ch">Dates before 1700 are approximate, and some early figures (such as Amontons's extreme cold or Black's timings) are rounded. Lab results use modern values: water 4186 J/kg·K, g = 9.81 m/s², 1 calorie = 4.186 J.</p></div>
+</footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (x, d=1) => Number(x).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+
+/* 3D tilt */
+document.querySelectorAll('.tilt').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    if (reduce || e.pointerType !== 'mouse') return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) translateZ(6px)`;
+  });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+});
+
+/* flip cards */
+document.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => {
+  const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on);
+}));
+
+/* gas extrapolation chart */
+const gsvg = $('#gassvg'), gt = $('#gt');
+const gases = [{n:'Gas A', p:1.0, c:'var(--hot)'},{n:'Gas B', p:0.7, c:'var(--gold)'},{n:'Gas C', p:0.4, c:'var(--cold)'}];
+const drawGas = () => {
+  const W = gsvg.clientWidth, H = gsvg.clientHeight; if (!W || !H) return;
+  const narrow = W < 520;
+  const m = {l: narrow?38:52, r: narrow?56:90, t:16, b:40};
+  const x0=-300, x1=150, pmax=1.6;
+  const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = p => H - m.b - p / pmax * (H - m.t - m.b);
+  const P = (p0,t) => p0 * (1 + t/273.15);
+  let s = '';
+  const ticks = narrow ? [-300,-150,0,150] : [-300,-200,-100,0,100];
+  ticks.forEach(t => { s += `<line x1="${X(t)}" y1="${m.t}" x2="${X(t)}" y2="${H-m.b}" stroke="var(--line)"/><text x="${X(t)}" y="${H-m.b+22}" text-anchor="middle" font-size="13" fill="var(--mute)">${t} °C</text>`; });
+  [0,0.5,1,1.5].forEach(p => { s += `<line x1="${m.l}" y1="${Y(p)}" x2="${W-m.r}" y2="${Y(p)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(p)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${p}</text>`; });
+  s += `<text x="${m.l}" y="${m.t+2}" font-size="13" fill="var(--mute)" dx="6" dy="10">pressure (atm)</text>`;
+  s += `<rect x="${X(0)}" y="${m.t}" width="${X(100)-X(0)}" height="${H-m.t-m.b}" fill="var(--cold2)" opacity=".7"/>`;
+  s += `<text x="${(X(0)+X(100))/2}" y="${H-m.b-8}" text-anchor="middle" font-size="13" fill="var(--cold)">measured</text>`;
+  gases.forEach(g => {
+    s += `<line x1="${X(-273.15)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(g.p)}" stroke="${g.c}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+    s += `<line x1="${X(0)}" y1="${Y(g.p)}" x2="${X(x1)}" y2="${Y(P(g.p,x1))}" stroke="${g.c}" stroke-width="3.5"/>`;
+    s += `<text x="${X(x1)+6}" y="${Y(P(g.p,x1))+4}" font-size="13" fill="${g.c}" font-weight="700">${g.n}</text>`;
+  });
+  s += `<circle cx="${X(-273.15)}" cy="${Y(0)}" r="6" fill="var(--ink)"/><text x="${X(-273.15)+10}" y="${Y(0)-10}" font-size="14" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel2);stroke-width:4px">−273.15 °C</text>`;
+  const t = +gt.value;
+  s += `<line x1="${X(t)}" y1="${m.t}" x2="${X(t)}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  gases.forEach(g => { const p = P(g.p,t); s += `<circle cx="${X(t)}" cy="${Y(p)}" r="5" fill="${g.c}" stroke="var(--panel2)" stroke-width="2"/>`; });
+  gsvg.innerHTML = s;
+  $('#gtv').textContent = `${t} °C = ${fmt(t+273.15,2)} K · Gas A ${fmt(P(1,t),3)} atm`;
+};
+const gasRO = new ResizeObserver(drawGas); gasRO.observe(gsvg);
+gt.addEventListener('input', drawGas);
+
+/* mixing lab */
+const mats = [['Water',4186],['Aluminium',900],['Iron',450],['Copper',385],['Mercury',140]];
+['#c1','#c2'].forEach(id => { $(id).innerHTML = mats.map(([n,c]) => `<option value="${c}">${n}</option>`).join(''); });
+const mix = () => {
+  const m1=+$('#m1').value, c1=+$('#c1').value, t1=+$('#t1').value, m2=+$('#m2').value, c2=+$('#c2').value, t2=+$('#t2').value;
+  if (!(m1>0 && m2>0)) { $('#mixT').textContent = 'Enter masses'; $('#mixQ').textContent=''; return; }
+  const tf = (m1*c1*t1 + m2*c2*t2) / (m1*c1 + m2*c2);
+  const q = Math.abs(m1*c1*(t1-tf));
+  $('#mixT').textContent = fmt(tf,1) + ' °C';
+  $('#mixQ').textContent = `Heat passed from hotter to colder body: ${fmt(q/1000,1)} kJ (${fmt(q/4.186/1000,1)} kcal)`;
+};
+['#m1','#c1','#t1','#m2','#c2','#t2'].forEach(id => $(id).addEventListener('input', mix));
+const presets = {ww:[1,4186,80,1,4186,20], wm:[1,4186,20,1,140,80], wc:[0.5,385,100,1,4186,20]};
+document.querySelectorAll('[data-mix]').forEach(b => b.addEventListener('click', () => {
+  const v = presets[b.dataset.mix]; ['#m1','#c1','#t1','#m2','#c2','#t2'].forEach((id,i) => $(id).value = v[i]); mix();
+}));
+mix();
+
+/* Joule lab */
+const joule = () => {
+  const M=+$('#jM').value, h=+$('#jh').value, n=+$('#jn').value, m=+$('#jm').value;
+  if (!(M>0 && h>0 && n>0 && m>0)) { $('#jT').textContent = 'Enter values'; return; }
+  const W = M*9.81*h*n;
+  $('#jW').textContent = fmt(W,0) + ' J';
+  $('#jC').textContent = fmt(W/4.186,0) + ' cal';
+  $('#jT').textContent = fmt(W/(m*4186),3) + ' °C';
+};
+['#jM','#jh','#jn','#jm'].forEach(id => $(id).addEventListener('input', joule));
+joule();
+
+/* gas thermometer sim */
+const gts = $('#gts'), gtsvg = $('#gtsvg');
+const gthermo = () => {
+  const t = +gts.value, T = t + 273.15, P = 760 * T / 273.15, h = P - 760;
+  const k = 0.085, mark = 150, ry = Math.max(28, Math.min(292, mark - h*k));
+  const hotness = Math.max(0, Math.min(1, (t+150)/650));
+  const bath = `color-mix(in srgb, var(--hot) ${Math.round(hotness*100)}%, var(--cold))`;
+  gtsvg.innerHTML = `
+    <rect x="24" y="150" width="140" height="150" rx="12" fill="${bath}" opacity=".35"/>
+    <rect x="24" y="150" width="140" height="150" rx="12" fill="none" stroke="${bath}" stroke-width="2"/>
+    <circle cx="94" cy="225" r="34" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/>
+    <text x="94" y="230" text-anchor="middle">gas</text>
+    <path d="M94 191 V60 H250 V${mark}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+    <rect x="244" y="60" width="12" height="240" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+    <rect x="246" y="${mark}" width="8" height="${300-mark}" fill="#8a8f98"/>
+    <rect x="334" y="20" width="12" height="280" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+    <rect x="336" y="${ry}" width="8" height="${300-ry}" fill="#8a8f98"/>
+    <line x1="228" y1="${mark}" x2="244" y2="${mark}" stroke="#e0281a" stroke-width="3"/>
+    <line x1="256" y1="${mark}" x2="334" y2="${mark}" stroke="var(--mute)" stroke-dasharray="4 3"/>
+    <line x1="346" y1="${ry}" x2="372" y2="${ry}" stroke="var(--mute)" stroke-dasharray="4 3"/>
+    <line x1="366" y1="${mark}" x2="366" y2="${ry}" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="372" y="${(mark+ry)/2+5}">h</text>
+    <text x="350" y="14" text-anchor="middle">open to air</text>
+    <text x="94" y="140" text-anchor="middle">bath ${t} °C</text>`;
+  $('#gtsv').textContent = `${t} °C`;
+  $('#gP').textContent = fmt(P,0) + ' mm';
+  $('#gH').textContent = (h>=0?'+':'') + fmt(h,0) + ' mm';
+  $('#gK').textContent = fmt(T,1) + ' K';
+};
+gts.addEventListener('input', gthermo);
+document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { gts.value = b.dataset.g; gthermo(); }));
+gthermo();
+
+/* Carnot lab */
+const carnot = () => {
+  let Th=+$('#cTh').value, Tc=+$('#cTc').value; const Q=+$('#cQ').value;
+  if (Tc >= Th) { Tc = Th - 10; $('#cTc').value = Tc; }
+  const eff = 1 - Tc/Th, W = Q*eff, Qo = Q - W;
+  $('#cThv').textContent = `${Th} K (${Th-273} °C)`;
+  $('#cTcv').textContent = `${Tc} K (${Tc-273} °C)`;
+  $('#cQv').textContent = `${Q} J`;
+  const mx = 3000;
+  [['#bQin',Q],['#bW',W],['#bQout',Qo]].forEach(([id,v]) => { const b=$(id); b.style.width = Math.max(10, v/mx*100) + '%'; b.textContent = fmt(v,0) + ' J'; });
+  $('#cEff').textContent = fmt(eff*100,1) + '%';
+  $('#cS1').textContent = fmt(Q/Th,3) + ' J/K';
+  $('#cS2').textContent = fmt(Qo/Tc,3) + ' J/K';
+};
+['#cTh','#cTc','#cQ'].forEach(id => $(id).addEventListener('input', carnot));
+carnot();
+
+/* timeline */
+const tl = [
+ ['500 BC','Heraclitus','Fire as the basic, ever-changing stuff of the world.'],
+ ['400 BC','Democritus','Atoms in motion; heat later linked to atomic motion by Lucretius.'],
+ ['350 BC','Aristotle','Hot, cold, wet, dry as qualities. Dominant for 1,900 years.'],
+ ['60 AD','Heron','Air expands when heated; the steam-driven aeolipile.'],
+ ['170','Galen','Degrees of heat around a neutral point of ice and boiling water.'],
+ ['1350','Oresme','Draws the intensity of qualities like heat as lengths.'],
+ ['1593','Galileo','Air thermoscope: shows hotter or colder.'],
+ ['1612','Santorio','Adds a numbered scale to measure fevers.'],
+ ['1620','Bacon','Heat is a motion of small particles.'],
+ ['1654','Ferdinand II','Sealed liquid thermometer, free of air-pressure errors.'],
+ ['1662','Boyle','PV = constant at fixed temperature.'],
+ ['1702','Amontons','Air pressure falls steadily with cold: hint of absolute zero.'],
+ ['1712','Newcomen','First practical steam engine.'],
+ ['1724','Fahrenheit','Reliable mercury thermometers and his scale.'],
+ ['1742','Celsius','100 degrees between ice and boiling water.'],
+ ['1747','Richmann','Law of mixtures.'],
+ ['1761','Black','Heat differs from temperature; latent and specific heat.'],
+ ['1769','Watt','Separate condenser quadruples efficiency.'],
+ ['1783','Lavoisier and Laplace','Ice calorimeter; respiration is slow combustion.'],
+ ['1789','Lavoisier','Caloric listed as an element.'],
+ ['1798','Rumford','Cannon boring: heat without limit from friction.'],
+ ['1802','Gay-Lussac','All gases expand alike, about 1/267 per degree.'],
+ ['1824','Carnot','Perfect engines depend only on the two temperatures.'],
+ ['1834','Clapeyron','Carnot cycle drawn on a pressure–volume graph.'],
+ ['1842','Mayer','Heat and work are interchangeable.'],
+ ['1845','Joule','Paddle wheel and free expansion experiments.'],
+ ['1847','Helmholtz','Conservation of energy stated generally.'],
+ ['1848','Kelvin','First absolute temperature scale.'],
+ ['1850','Clausius','First and second laws together.'],
+ ['1852','Joule and Kelvin','Porous plug experiments begin.'],
+ ['1854','Kelvin','Modern ratio definition of absolute temperature.'],
+ ['1860','Maxwell','Distribution of molecular speeds.'],
+ ['1865','Clausius','Names entropy.'],
+ ['1877','Boltzmann','S = k ln W.'],
+ ['1878','Gibbs','Free energy and the phase rule.'],
+ ['1906','Nernst','The third law.'],
+ ['1908','Kamerlingh Onnes','Liquid helium at 4.2 K.'],
+ ['1930s','Fowler','Zeroth law named.'],
+ ['1954','International','Triple point of water = 273.16 K.'],
+ ['2019','International','Kelvin defined by the Boltzmann constant.']
+];
+const tlEl = $('#tl');
+tlEl.innerHTML = tl.map(([y,w,d]) => `<div class="card"><div class="yr">${esc(y)}</div><b>${esc(w)}</b><p>${esc(d)}</p></div>`).join('');
+const step = () => (tlEl.querySelector('.card')?.offsetWidth || 280) + 16;
+$('#tlp').addEventListener('click', () => tlEl.scrollBy({left:-step()*2, behavior: reduce?'auto':'smooth'}));
+$('#tln').addEventListener('click', () => tlEl.scrollBy({left:step()*2, behavior: reduce?'auto':'smooth'}));
+tlEl.addEventListener('keydown', e => { if (e.key==='ArrowRight'){e.preventDefault();tlEl.scrollBy({left:step()});} if (e.key==='ArrowLeft'){e.preventDefault();tlEl.scrollBy({left:-step()});} });
+
+/* formulas */
+const fs = [
+ ['Q = m c ΔT','Heat to warm mass m by ΔT (c nearly constant)','Black, 1760s'],
+ ['dQ = m c(T) dT','General form when c changes with temperature','Later precise work'],
+ ['Q = m L','Heat to melt or boil mass m (latent heat L)','Black, 1761'],
+ ['t final = (m₁c₁t₁ + m₂c₂t₂)/(m₁c₁ + m₂c₂)','Final temperature of a mixture','Richmann, Black'],
+ ['P V = constant','Gas at fixed temperature','Boyle, 1662'],
+ ['P V = n R T','Ideal gas, T in kelvins','Boyle, Charles, Gay-Lussac, Clapeyron'],
+ ['W = m g h','Work done by a falling weight','Mechanics; Joule'],
+ ['E = V I t','Electrical energy turned to heat','Joule, 1840s'],
+ ['1 cal = 4.186 J','Mechanical equivalent of heat','Joule, 1850'],
+ ['ΔU = Q − W','First law: energy is conserved','Clausius, 1850'],
+ ['T hot / T cold = Q in / Q out','Definition of absolute temperature','Kelvin, 1854'],
+ ['η = 1 − T cold / T hot','Best possible engine efficiency','Carnot, Kelvin, Clausius'],
+ ['T = 273.15 × P / P ice','Constant-volume gas thermometer','Regnault, Kelvin'],
+ ['dS = δQ rev / T','Entropy change','Clausius, 1865'],
+ ['S = k ln W','Entropy as counting arrangements','Boltzmann, 1877'],
+ ['½ m v² average = (3/2) k T','Temperature as molecular energy','Clausius, Maxwell, Boltzmann'],
+ ['t (°C) = T (K) − 273.15','Celsius from Kelvin','Modern definition'],
+ ['k = 1.380649 × 10⁻²³ J/K','Boltzmann constant, exact since 2019','SI, 2019']
+];
+$('#ftab').innerHTML = fs.map(([f,m,w]) => `<tr><td data-l="Formula" class="f" style="white-space:nowrap;font-size:17px">${esc(f)}</td><td data-l="Meaning">${esc(m)}</td><td data-l="From">${esc(w)}</td></tr>`).join('');
+
+/* quiz */
+const qs = [
+ ['Who first clearly separated heat from temperature?',['Galileo','Joseph Black','Carnot','Boltzmann'],1,'Black showed melting ice absorbs heat without warming, and that different materials need different heat for the same rise.'],
+ ['What did Rumford’s cannon boring suggest?',['Heat is a fluid','Heat can be made without limit, so it is motion','Metal chips hold caloric','Water boils faster in Munich'],1,'Friction kept producing heat as long as the horses worked, which a conserved fluid could not do.'],
+ ['The efficiency of a reversible engine depends on…',['The working substance','The size of the engine','Only the two temperatures','The fuel'],2,'Carnot’s theorem: all reversible engines between the same two temperatures are equally efficient.'],
+ ['Joule’s mechanical equivalent of heat is about…',['1 J per calorie','4.18 J per calorie','273 J per calorie','100 J per calorie'],1,'His 1850 paddle-wheel result was about 4.15; the modern value is 4.186.'],
+ ['Why is the gas thermometer trusted over mercury?',['Gas is cheaper','All gases agree at low pressure, and ideal-gas temperature equals Kelvin’s','Mercury is poisonous','Gas never expands'],1,'Liquids each expand differently; dilute gases all agree, and Kelvin proved an ideal gas reads absolute temperature.'],
+ ['The number 273.15 comes from…',['A guess by Kelvin','The ratio 1.3661 plus 100 degrees between ice and boiling','The speed of sound','Fahrenheit’s scale'],1,'0.3661 × T ice = 100 gives T ice = 273.15.'],
+ ['Clausius’s statement of the second law says…',['Energy is conserved','Heat does not flow by itself from cold to hot','Entropy is zero at 0 K','Gases expand equally'],1,'A refrigerator can move heat uphill only by using work.'],
+ ['In S = k ln W, W is…',['Work','Weight','The number of microscopic arrangements','Watts'],2,'Boltzmann: entropy counts how many particle arrangements look the same from outside.'],
+ ['1 kg of ice at 0 °C mixed with 1 kg of water at 80 °C ends at…',['40 °C','0 °C','80 °C','20 °C'],1,'All the water’s heat goes into melting the ice: latent heat is about 80 cal per gram.'],
+ ['Since 2019 the kelvin is defined by…',['Melting ice','The triple point of water','Fixing the Boltzmann constant','A platinum bar'],2,'k = 1.380649 × 10⁻²³ J/K exactly, tying temperature to energy per particle.']
+];
+const qz = $('#qz'); let score = 0;
+const renderQuiz = () => {
+  score = 0; $('#score').textContent = `0 / ${qs.length}`;
+  qz.innerHTML = qs.map(([q,o],i) => `<div class="qq" data-i="${i}"><b>${i+1}. ${esc(q)}</b>${o.map((a,j) => `<button data-j="${j}">${esc(a)}</button>`).join('')}<p class="ex"></p></div>`).join('');
+};
+qz.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const box = b.closest('.qq'); if (box.dataset.done) return;
+  const [, , ans, ex] = qs[+box.dataset.i]; const j = +b.dataset.j;
+  box.dataset.done = 1;
+  box.querySelectorAll('button')[ans].classList.add('ok');
+  if (j === ans) score++; else b.classList.add('no');
+  box.querySelector('.ex').textContent = (j===ans ? 'Correct. ' : 'Not quite. ') + ex;
+  $('#score').textContent = `${score} / ${qs.length}`;
+});
+$('#qreset').addEventListener('click', renderQuiz);
+renderQuiz();
+}
+</script>
+</body>
+</html>
